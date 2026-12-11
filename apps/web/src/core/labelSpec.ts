@@ -3,7 +3,7 @@ import { getEdgeBandMaterialCode, isJHandleDoor, isPanelShaped } from './oversiz
 import { routeWorkOrderToProductionBatch, type RoutedPanelInstance } from './productionRouter';
 import type { EdgeSide, PanelRecipe, WorkOrder } from './types';
 
-export type LabelPrintMode = 'single_per_page' | 'roll';
+export type LabelPrintMode = 'single_per_page' | 'roll' | 'roll_70x100';
 
 export type HandleMarkerPrefix = '' | '◣' | 'S' | 'U' | 'J';
 

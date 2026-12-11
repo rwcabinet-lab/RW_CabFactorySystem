@@ -219,12 +219,17 @@ const SinglePanelLabelCard: React.FC<{
   isLast: boolean;
 }> = ({ label, printMode, isLast }) => {
   const breakClass = isLast ? '' : 'print-label-break';
+  const isRotatedRoll = printMode === 'roll_70x100';
   const modeClass =
-    printMode === 'roll' ? 'print-label-card-roll' : 'print-label-card-single';
+    printMode === 'roll'
+      ? 'print-label-card-roll'
+      : isRotatedRoll
+        ? 'print-label-card-roll-70x100'
+        : 'print-label-card-single';
 
-  return (
+  const cardElement = (
     <div
-      className={`bg-white text-slate-950 border border-slate-400 shadow-md print:shadow-none print:border-slate-800 relative box-border overflow-hidden ${modeClass} ${breakClass}`}
+      className={`bg-white text-slate-950 border border-slate-400 shadow-md print:shadow-none print:border-slate-800 relative box-border overflow-hidden ${modeClass} ${isRotatedRoll ? '' : breakClass}`}
       style={{
         width: '100mm',
         height: '70mm',
@@ -308,11 +313,16 @@ const SinglePanelLabelCard: React.FC<{
       </div>
     </div>
   );
+
+  if (isRotatedRoll) {
+    return <div className={`print-label-slot-70x100 ${breakClass}`}>{cardElement}</div>;
+  }
+  return cardElement;
 };
 
 export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => {
   const labels = useMemo(() => buildOrderLabels(order), [order]);
-  const [printMode, setPrintMode] = useState<LabelPrintMode>('roll');
+  const [printMode, setPrintMode] = useState<LabelPrintMode>('roll_70x100');
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(
     () => new Set(labels.map((l) => l.key)),
   );
@@ -342,23 +352,59 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
   const invertAll = () =>
     setSelectedKeys((prev) => new Set(labels.filter((l) => !prev.has(l.key)).map((l) => l.key)));
 
+  const pageRule =
+    printMode === 'roll_70x100'
+      ? 'size: 70mm 100mm; margin: 0;'
+      : printMode === 'roll'
+        ? 'size: 100mm 70mm; margin: 0;'
+        : 'size: A4 portrait; margin: 10mm;';
+
+  const rollBodyRule =
+    printMode === 'roll_70x100'
+      ? `
+        html, body, #root, #root > div, main { margin: 0 !important; padding: 0 !important; width: 70mm !important; min-width: 0 !important; height: auto !important; overflow: visible !important; }
+        .print-labels-root, .print-labels-list { width: 70mm !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+      `
+      : printMode === 'roll'
+        ? `
+        html, body, #root, #root > div, main { margin: 0 !important; padding: 0 !important; width: 100mm !important; min-width: 0 !important; height: auto !important; overflow: visible !important; }
+        .print-labels-root, .print-labels-list { width: 100mm !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+      `
+        : '';
+
   return (
-    <div className="w-full max-w-[1180px] mx-auto">
-      {/* 動態列印 CSS：依「一張一頁 (A4)」或「捲筒式 (100×70mm)」切換 @page */}
+    <div className="w-full max-w-[1180px] mx-auto print-labels-root">
+      {/* 動態列印 CSS：依「捲筒 70×100 (直向旋轉)」、「捲筒 100×70 (橫向)」或「一張一頁 (A4)」切換 @page */}
       <style media="print">{`
         @page {
-          ${printMode === 'roll' ? 'size: 100mm 70mm; margin: 0;' : 'size: A4 portrait; margin: 10mm;'}
+          ${pageRule}
         }
-        ${
-          printMode === 'roll'
-            ? `html, body { margin: 0 !important; padding: 0 !important; width: 100mm !important; }`
-            : ''
-        }
+        ${rollBodyRule}
         .print-label-card-roll {
           width: 100mm !important;
           height: 70mm !important;
           margin: 0 !important;
           border: none !important;
+        }
+        .print-label-slot-70x100 {
+          width: 70mm !important;
+          height: 100mm !important;
+          position: relative !important;
+          overflow: hidden !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-sizing: border-box !important;
+        }
+        .print-label-card-roll-70x100 {
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: 100mm !important;
+          height: 70mm !important;
+          margin: 0 !important;
+          border: none !important;
+          transform-origin: top left !important;
+          transform: translateX(70mm) rotate(90deg) !important;
         }
         .print-label-card-single {
           width: 100mm !important;
@@ -382,6 +428,17 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
           <div className="flex items-center bg-slate-900 rounded-md p-0.5 border border-slate-700">
             <button
               type="button"
+              onClick={() => setPrintMode('roll_70x100')}
+              className={`px-2.5 py-1 rounded text-[11px] transition ${
+                printMode === 'roll_70x100'
+                  ? 'bg-sky-600 text-white font-semibold'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              捲筒 70×100 (直向旋轉)
+            </button>
+            <button
+              type="button"
               onClick={() => setPrintMode('roll')}
               className={`px-2.5 py-1 rounded text-[11px] transition ${
                 printMode === 'roll'
@@ -389,7 +446,7 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              捲筒式 (100×70mm)
+              捲筒 100×70 (橫向)
             </button>
             <button
               type="button"
@@ -502,8 +559,8 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
 
         {/* 右側 / 列印本體：標籤預覽與輸出區 */}
         <div
-          className={`lg:col-span-7 print:col-span-12 ${
-            printMode === 'roll'
+          className={`lg:col-span-7 print:col-span-12 print-labels-list ${
+            printMode === 'roll' || printMode === 'roll_70x100'
               ? 'flex flex-col items-center gap-2 print:block print:gap-0'
               : 'flex flex-col items-center gap-6 print:block print:gap-0'
           }`}
