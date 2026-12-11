@@ -1621,7 +1621,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                                 value={activeBayType}
                                 onChange={(e) =>
                                   updateZoneBay(z, activeBayIdx, {
-                                    type: e.target.value as CabinetZoneType,
+                                    type: e.target.value as 'doors' | 'drawers' | 'open',
                                   })
                                 }
                                 className="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-[11px] text-slate-200"

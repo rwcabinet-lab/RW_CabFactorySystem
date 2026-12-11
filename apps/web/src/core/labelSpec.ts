@@ -183,7 +183,7 @@ function hasAnyHandleProcessing(recipe: PanelRecipe): boolean {
   ) {
     return true;
   }
-  const remarkText = `${recipe.remarks?.auto_remark ?? ''} ${recipe.remarks?.manual_remark ?? ''}`;
+  const remarkText = `${recipe.remarks?.auto_remark ?? ''} ${recipe.remarks?.manual_override_remark ?? ''}`;
   return /把手|斜背|斜型/.test(remarkText);
 }
 
@@ -238,7 +238,7 @@ function buildDiagramGeometry(
       const nx = hingeSide === 'right' ? 0.92 : 0.08;
       const count = L >= 1500 ? 4 : L >= 900 ? 3 : 2;
       for (let i = 0; i < count; i++) {
-        const ny = count === 1 ? 0.5 : 0.12 + (i * 0.76) / (count - 1);
+        const ny = 0.12 + (i * 0.76) / (count - 1);
         holes.push({
           nx,
           ny,
@@ -272,7 +272,8 @@ export function buildOrderLabels(order: WorkOrder): PanelLabelData[] {
     const hasDrills = drillOps.length > 0;
     const isNameAbdEligible =
       recipe.part_name.includes('抽') || recipe.part_name.includes('橫');
-    const allAbd = hasDrills && drillOps.every((o) => o.isAbdEndJoint);
+    const allAbd =
+      hasDrills && drillOps.every((o) => 'isAbdEndJoint' in o && Boolean(o.isAbdEndJoint));
     const drillCode: '6S' | 'ABD' | 'N' = !hasDrills
       ? 'N'
       : isNameAbdEligible && allAbd

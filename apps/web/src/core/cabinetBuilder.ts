@@ -766,7 +766,7 @@ export function buildCabinetPanels(
     bayIdx: number,
   ): CabinetZoneBay => {
     const b = z.bays?.[bayIdx];
-    const fallbackType: CabinetZoneType =
+    const fallbackType: CabinetZoneBay['type'] =
       z.type === 'open' ? 'open' : z.type === 'drawers' ? 'drawers' : 'doors';
     return {
       id: b?.id ?? `${z.id}-bay-${bayIdx}`,
