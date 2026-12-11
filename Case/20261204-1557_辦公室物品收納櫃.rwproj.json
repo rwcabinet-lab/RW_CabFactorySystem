@@ -1,0 +1,1460 @@
+{
+  "format": "rw-cabinet-project",
+  "version": 1,
+  "savedAt": "2026-12-10T23:59:03.370Z",
+  "order": {
+    "header": {
+      "orderId": "20261204-1557",
+      "projectName": "辦公室物品收納櫃",
+      "contactPhone": "",
+      "splitterStaff": "",
+      "customerName": "正道工業系統櫃事業部",
+      "orderType": "訂單",
+      "defaultDoorMaterial": "ER708_18mm_純白",
+      "dueDate": "2026/12/14",
+      "defaultCarcassMaterial": "ER708_18mm_純白",
+      "shipmentStage": "備料",
+      "defaultJointMethod": "K1",
+      "deliveryAddress": "",
+      "deliveryContact": "",
+      "deliveryPhone": "",
+      "orderRemark": ""
+    },
+    "units": [
+      {
+        "id": "u-mx8oy431",
+        "unitIndex": "01",
+        "title": "基本櫃",
+        "kind": "parametric_cabinet",
+        "widthMm": 550,
+        "depthMm": 394,
+        "heightMm": 930,
+        "unitQty": 1,
+        "cabinetConfig": {
+          "preset": "base_double_door",
+          "cabinetShape": "standard",
+          "armDepthMm": 500,
+          "widthMm": 550,
+          "heightMm": 930,
+          "depthMm": 394,
+          "carcassThicknessMm": 18,
+          "doorThicknessMm": 18,
+          "doorCount": 2,
+          "drawerCount": 0,
+          "doorStyle": "solid",
+          "shelfCount": 1,
+          "hasBackPanel": true,
+          "hasCountertop": false,
+          "countertopThicknessMm": 30,
+          "countertopOverhangMm": 20,
+          "plinthHeightMm": 100,
+          "includePlinthInCabinet": true,
+          "carcassMaterialCode": "ER417",
+          "doorMaterialCode": "ER417",
+          "patternMatchDoors": false,
+          "jointMethod": "K1",
+          "hingeBrand": "BLUM_45",
+          "hingeDowel": "doweled_10",
+          "doorOverlay": "full_overlay_6fen",
+          "doorDrillPreset": "platform_78_78",
+          "zones": [
+            {
+              "id": "z-mxcjm66k-1",
+              "type": "open",
+              "heightMm": 200,
+              "doorCount": 2,
+              "doorStyle": "solid",
+              "drawerCount": 2,
+              "shelfCount": 0
+            },
+            {
+              "id": "z-mxcjm66k-2",
+              "type": "doors",
+              "heightMm": 624,
+              "doorCount": 2,
+              "doorStyle": "solid",
+              "drawerCount": 1,
+              "shelfCount": 1,
+              "verticalDividerCount": 1
+            }
+          ],
+          "assemblyMode": "top_bottom_overlay",
+          "cornerJoints": {
+            "topLeft": "horiz_over",
+            "topRight": "horiz_over",
+            "bottomLeft": "side_over",
+            "bottomRight": "side_over"
+          },
+          "backPanelMode": "grooved_8mm",
+          "backPanelThicknessMm": 8,
+          "backPanelRearOffsetMm": 18,
+          "extensions": {
+            "leftSideBottom": 100
+          },
+          "excludedPartIds": [
+            "04-RL1"
+          ],
+          "auxiliaryPanels": [
+            {
+              "id": "09-AUX-1",
+              "preset": "plinth_front",
+              "partName": "18mm封板",
+              "partRole": "filler",
+              "orientation": "front_vertical",
+              "widthMode": "inner_w",
+              "widthMm": 500,
+              "lengthMm": 100,
+              "materialSource": "carcass",
+              "edgeBandingMode": "4P",
+              "yRef": "floor",
+              "zRef": "recess_40",
+              "offsetMm": [
+                0,
+                0,
+                -336
+              ],
+              "joinToSides": false
+            }
+          ]
+        },
+        "panelOverrides": {
+          "01-L": {
+            "part_id": "01-L",
+            "part_name": "左側板",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 912,
+              "width": 394,
+              "thickness": 18
+            },
+            "grain": "vertical",
+            "groove_code": "8",
+            "has_shaping": false,
+            "has_drilling": true,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 1,
+              "right": 1,
+              "codes": {
+                "top": "P",
+                "bottom": "P",
+                "left": "P",
+                "right": "P"
+              }
+            },
+            "features": [],
+            "remarks": {
+              "auto_remark": "下凸100/背溝不洗破"
+            },
+            "hardware_groups": [
+              {
+                "id": "hw-joint_k1_horiz-py04a4",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (left)",
+                "edge": "top",
+                "face": "front",
+                "params": {
+                  "front_offset": 37,
+                  "rear_offset": 65,
+                  "dowel_spacing": 32,
+                  "backset": 24.5,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 7.8,
+                  "bolt_side_depth": 20,
+                  "dowel_dia": 7.8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 456,
+                  "z_from_face": 8.7
+                }
+              },
+              {
+                "id": "mate-05-PL-left-hw-joint_k1_horiz-vjxz79-0",
+                "kind": "custom_hole",
+                "label": "18mm封板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 9,
+                  "y": 37,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-05-PL-left-hw-joint_k1_horiz-vjxz79-1",
+                "kind": "custom_hole",
+                "label": "18mm封板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 9,
+                  "y": 69,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-09-AUX-1-left-hw-joint_k1_horiz-2w9xnh-0",
+                "kind": "custom_hole",
+                "label": "18mm封板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 385.3,
+                  "y": 37,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-09-AUX-1-left-hw-joint_k1_horiz-2w9xnh-1",
+                "kind": "custom_hole",
+                "label": "18mm封板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 385.3,
+                  "y": 69,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-B-left-hw-joint_k1_horiz-tgk40h-0",
+                "kind": "custom_hole",
+                "label": "底板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 37,
+                  "y": 108.7,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-B-left-hw-joint_k1_horiz-tgk40h-1",
+                "kind": "custom_hole",
+                "label": "底板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 329,
+                  "y": 108.7,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-B-left-hw-joint_k1_horiz-tgk40h-2",
+                "kind": "custom_hole",
+                "label": "底板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 69,
+                  "y": 108.7,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-B-left-hw-joint_k1_horiz-tgk40h-3",
+                "kind": "custom_hole",
+                "label": "底板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 297,
+                  "y": 108.7,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              }
+            ],
+            "is_produce": true,
+            "custom_dimensions": false,
+            "groove_spec": {
+              "edge": "right",
+              "face": "front",
+              "offset_from_edge": 18,
+              "groove_width": 10,
+              "groove_depth": 6.1
+            }
+          },
+          "05-PL": {
+            "part_id": "05-PL",
+            "part_name": "18mm封板",
+            "part_role": "filler",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 100,
+              "width": 514,
+              "thickness": 18
+            },
+            "grain": "horizontal",
+            "has_drilling": false,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 1,
+              "right": 1,
+              "codes": {
+                "top": "P",
+                "bottom": "P",
+                "left": "P",
+                "right": "P"
+              }
+            },
+            "features": [],
+            "hardware_groups": [
+              {
+                "id": "hw-joint_k1_horiz-vjxz79",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (left)",
+                "edge": "left",
+                "face": "back",
+                "params": {
+                  "front_offset": 37,
+                  "rear_offset": 37,
+                  "dowel_spacing": 32,
+                  "backset": 32,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 8,
+                  "bolt_side_depth": 24,
+                  "dowel_dia": 7.8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 50
+                }
+              },
+              {
+                "id": "hw-joint_k1_horiz-nbgig8",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (right)",
+                "edge": "right",
+                "face": "back",
+                "params": {
+                  "front_offset": 37,
+                  "rear_offset": 37,
+                  "dowel_spacing": 32,
+                  "backset": 32,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 8,
+                  "bolt_side_depth": 24,
+                  "dowel_dia": 7.8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 50
+                }
+              }
+            ],
+            "remarks": {
+              "auto_remark": "前踢腳板"
+            },
+            "is_produce": true,
+            "custom_dimensions": true,
+            "position_offset_mm": [
+              0,
+              0,
+              40
+            ]
+          },
+          "01-R": {
+            "part_id": "01-R",
+            "part_name": "右側板",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 912,
+              "width": 394,
+              "thickness": 18
+            },
+            "grain": "vertical",
+            "groove_code": "8",
+            "has_shaping": false,
+            "has_drilling": true,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 1,
+              "right": 1,
+              "codes": {
+                "top": "P",
+                "bottom": "P",
+                "left": "P",
+                "right": "P"
+              }
+            },
+            "features": [],
+            "remarks": {
+              "auto_remark": ""
+            },
+            "hardware_groups": [
+              {
+                "id": "hw-joint_k1_horiz-7wh83p",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (right)",
+                "edge": "top",
+                "face": "front",
+                "params": {
+                  "front_offset": 65,
+                  "rear_offset": 37,
+                  "dowel_spacing": 32,
+                  "backset": 24.5,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 7.8,
+                  "bolt_side_depth": 20,
+                  "dowel_dia": 7.8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 456,
+                  "z_from_face": 8.7
+                }
+              },
+              {
+                "id": "mate-05-PL-right-hw-joint_k1_horiz-nbgig8-0",
+                "kind": "custom_hole",
+                "label": "18mm封板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 385,
+                  "y": 37,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-05-PL-right-hw-joint_k1_horiz-nbgig8-1",
+                "kind": "custom_hole",
+                "label": "18mm封板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 385,
+                  "y": 69,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-09-AUX-1-right-hw-joint_k1_horiz-a1bbap-0",
+                "kind": "custom_hole",
+                "label": "18mm封板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 9,
+                  "y": 37,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-09-AUX-1-right-hw-joint_k1_horiz-a1bbap-1",
+                "kind": "custom_hole",
+                "label": "18mm封板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 9,
+                  "y": 69,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-B-right-hw-joint_k1_horiz-5jqxd0-0",
+                "kind": "custom_hole",
+                "label": "底板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 357,
+                  "y": 108.7,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-B-right-hw-joint_k1_horiz-5jqxd0-1",
+                "kind": "custom_hole",
+                "label": "底板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 65,
+                  "y": 108.7,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-B-right-hw-joint_k1_horiz-5jqxd0-2",
+                "kind": "custom_hole",
+                "label": "底板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 325,
+                  "y": 108.7,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-B-right-hw-joint_k1_horiz-5jqxd0-3",
+                "kind": "custom_hole",
+                "label": "底板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 97,
+                  "y": 108.7,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              }
+            ],
+            "is_produce": true,
+            "custom_dimensions": true,
+            "position_offset_mm": [
+              0,
+              -50,
+              0
+            ],
+            "groove_spec": {
+              "edge": "left",
+              "face": "front",
+              "offset_from_edge": 18,
+              "groove_width": 10,
+              "groove_depth": 6.1
+            }
+          },
+          "06-Z2-DR": {
+            "part_id": "06-Z2-DR",
+            "part_name": "DR門板",
+            "part_role": "door",
+            "door_style": "solid",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 624,
+              "width": 272,
+              "thickness": 18
+            },
+            "grain": "vertical",
+            "has_drilling": false,
+            "edge_banding": {
+              "top": 2,
+              "bottom": 2,
+              "left": 2,
+              "right": 2,
+              "codes": {
+                "top": "A",
+                "bottom": "A",
+                "left": "A",
+                "right": "A"
+              }
+            },
+            "features": [
+              {
+                "id": "HOLE_CIRCLE-mxe98y94",
+                "feature_code": "HOLE_CIRCLE",
+                "target": {
+                  "face": "front"
+                },
+                "params": {
+                  "cx": 35,
+                  "cy": 578,
+                  "diameter": 18
+                },
+                "cut_banding": "P"
+              },
+              {
+                "id": "EDGE_BEVEL_45-mxi7xbj6",
+                "feature_code": "EDGE_BEVEL_45",
+                "target": {
+                  "edge": "top"
+                },
+                "params": {
+                  "depth": 14
+                },
+                "cut_banding": "P"
+              }
+            ],
+            "hardware_groups": [
+              {
+                "id": "hw-hinge_cup-wkpcdj",
+                "kind": "hinge_cup",
+                "label": "↓78mm 鉸鍊",
+                "edge": "right",
+                "face": "back",
+                "params": {
+                  "hinge_anchor": 1,
+                  "hinge_offset_from_end": 78,
+                  "edge_margin": 5.5,
+                  "cup_dia": 35,
+                  "cup_depth": 13.1,
+                  "pitch_b": 52,
+                  "small_offset_x": 6,
+                  "small_dia": 10,
+                  "small_depth": 12.1
+                }
+              },
+              {
+                "id": "hw-hinge_cup-aq2qhw",
+                "kind": "hinge_cup",
+                "label": "↑68mm 鉸鍊",
+                "edge": "right",
+                "face": "back",
+                "params": {
+                  "hinge_anchor": 0,
+                  "hinge_offset_from_end": 68,
+                  "edge_margin": 5.5,
+                  "cup_dia": 35,
+                  "cup_depth": 13.1,
+                  "pitch_b": 52,
+                  "small_offset_x": 6,
+                  "small_dia": 10,
+                  "small_depth": 12.1
+                }
+              }
+            ],
+            "remarks": {
+              "auto_remark": "↓78 ↑68"
+            },
+            "is_produce": true,
+            "custom_dimensions": true,
+            "position_offset_mm": [
+              0.7,
+              -32,
+              0
+            ]
+          },
+          "06-Z2-DL": {
+            "part_id": "06-Z2-DL",
+            "part_name": "DL門板",
+            "part_role": "door",
+            "door_style": "solid",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 624,
+              "width": 272,
+              "thickness": 18
+            },
+            "grain": "vertical",
+            "has_drilling": false,
+            "edge_banding": {
+              "top": 2,
+              "bottom": 2,
+              "left": 2,
+              "right": 2,
+              "codes": {
+                "top": "A",
+                "bottom": "A",
+                "left": "A",
+                "right": "A"
+              }
+            },
+            "features": [
+              {
+                "id": "HOLE_CIRCLE-mxe9eiiw",
+                "feature_code": "HOLE_CIRCLE",
+                "target": {
+                  "face": "front"
+                },
+                "params": {
+                  "cx": 237,
+                  "cy": 578,
+                  "diameter": 18
+                },
+                "cut_banding": "P"
+              },
+              {
+                "id": "EDGE_BEVEL_45-mxi7xdkq",
+                "feature_code": "EDGE_BEVEL_45",
+                "target": {
+                  "edge": "top"
+                },
+                "params": {
+                  "depth": 14
+                },
+                "cut_banding": "P"
+              }
+            ],
+            "hardware_groups": [
+              {
+                "id": "hw-hinge_cup-ya705q",
+                "kind": "hinge_cup",
+                "label": "↓78mm 鉸鍊",
+                "edge": "left",
+                "face": "back",
+                "params": {
+                  "hinge_anchor": 1,
+                  "hinge_offset_from_end": 78,
+                  "edge_margin": 5.5,
+                  "cup_dia": 35,
+                  "cup_depth": 13.1,
+                  "pitch_b": 52,
+                  "small_offset_x": 6,
+                  "small_dia": 10,
+                  "small_depth": 12.1
+                }
+              },
+              {
+                "id": "hw-hinge_cup-m99bq8",
+                "kind": "hinge_cup",
+                "label": "↑68mm 鉸鍊",
+                "edge": "left",
+                "face": "back",
+                "params": {
+                  "hinge_anchor": 0,
+                  "hinge_offset_from_end": 68,
+                  "edge_margin": 5.5,
+                  "cup_dia": 35,
+                  "cup_depth": 13.1,
+                  "pitch_b": 52,
+                  "small_offset_x": 6,
+                  "small_dia": 10,
+                  "small_depth": 12.1
+                }
+              }
+            ],
+            "remarks": {
+              "auto_remark": "↓78 ↑68"
+            },
+            "is_produce": true,
+            "custom_dimensions": true,
+            "position_offset_mm": [
+              0,
+              -32,
+              0
+            ]
+          },
+          "04-RL1": {
+            "part_id": "04-RL1",
+            "part_name": "橫板",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 100,
+              "width": 514,
+              "thickness": 18
+            },
+            "grain": "horizontal",
+            "has_drilling": true,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 0,
+              "right": 0,
+              "codes": {
+                "top": "P",
+                "bottom": "P",
+                "left": "none",
+                "right": "none"
+              }
+            },
+            "features": [],
+            "hardware_groups": [],
+            "is_produce": true,
+            "custom_dimensions": false
+          },
+          "02-Z2-V1": {
+            "part_id": "02-Z2-V1",
+            "part_name": "中立板",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 576,
+              "width": 365,
+              "thickness": 18
+            },
+            "grain": "vertical",
+            "has_drilling": true,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 1,
+              "right": 0,
+              "codes": {
+                "top": "P",
+                "bottom": "P",
+                "left": "P",
+                "right": "none"
+              }
+            },
+            "features": [],
+            "remarks": {
+              "auto_remark": "分區2 中立板；上下端 K1 結合孔 (KD朝右)"
+            },
+            "hardware_groups": [
+              {
+                "id": "hw-joint_k1_horiz-pxfyrl",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (top)",
+                "edge": "top",
+                "face": "front",
+                "params": {
+                  "front_offset": 37,
+                  "rear_offset": 37,
+                  "dowel_spacing": 32,
+                  "backset": 32,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 8,
+                  "bolt_side_depth": 24,
+                  "dowel_dia": 7.8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 288
+                }
+              },
+              {
+                "id": "hw-joint_k1_horiz-2cxpmr",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (right)",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "front_offset": 37,
+                  "rear_offset": 37,
+                  "dowel_spacing": 32,
+                  "backset": 32,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 8,
+                  "bolt_side_depth": 24,
+                  "dowel_dia": 8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 288
+                }
+              }
+            ],
+            "is_produce": true,
+            "custom_dimensions": true,
+            "position_offset_mm": [
+              0,
+              -24,
+              0
+            ]
+          },
+          "03-Z2-S1-C1": {
+            "part_id": "03-Z2-S1-C1",
+            "part_name": "活隔",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 361,
+              "width": 247,
+              "thickness": 18
+            },
+            "grain": "horizontal",
+            "has_drilling": false,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 1,
+              "right": 0
+            },
+            "features": [],
+            "hardware_groups": [],
+            "is_produce": true,
+            "custom_dimensions": false
+          },
+          "03-Z2-S1-C2": {
+            "part_id": "03-Z2-S1-C2",
+            "part_name": "活隔",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 361,
+              "width": 247,
+              "thickness": 18
+            },
+            "grain": "horizontal",
+            "has_drilling": false,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 1,
+              "right": 0
+            },
+            "features": [],
+            "hardware_groups": [],
+            "is_produce": true,
+            "custom_dimensions": false
+          },
+          "04-BK": {
+            "part_id": "04-BK",
+            "part_name": "背板",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 804,
+              "width": 524,
+              "thickness": 8
+            },
+            "grain": "vertical",
+            "has_drilling": false,
+            "edge_banding": {
+              "top": 0,
+              "bottom": 0,
+              "left": 0,
+              "right": 0,
+              "codes": {
+                "top": "none",
+                "bottom": "none",
+                "left": "none",
+                "right": "none"
+              }
+            },
+            "features": [],
+            "hardware_groups": [],
+            "remarks": {
+              "auto_remark": "厚8mm/離後緣18mm"
+            },
+            "is_produce": true,
+            "custom_dimensions": false
+          },
+          "02-T": {
+            "part_id": "02-T",
+            "part_name": "頂板",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 394,
+              "width": 550,
+              "thickness": 18
+            },
+            "grain": "horizontal",
+            "groove_code": "8",
+            "has_drilling": true,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 1,
+              "right": 1,
+              "codes": {
+                "top": "P",
+                "bottom": "P",
+                "left": "P",
+                "right": "P"
+              }
+            },
+            "features": [],
+            "remarks": {
+              "auto_remark": ""
+            },
+            "hardware_groups": [
+              {
+                "id": "mate-01-R-top-hw-joint_k1_horiz-7wh83p-0",
+                "kind": "custom_hole",
+                "label": "右側板 K1連桿孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 540.7,
+                  "y": 329,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-01-R-top-hw-joint_k1_horiz-7wh83p-1",
+                "kind": "custom_hole",
+                "label": "右側板 K1連桿孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 540.7,
+                  "y": 37,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-01-R-top-hw-joint_k1_horiz-7wh83p-2",
+                "kind": "custom_hole",
+                "label": "右側板 木榫孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 540.7,
+                  "y": 297,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-01-R-top-hw-joint_k1_horiz-7wh83p-3",
+                "kind": "custom_hole",
+                "label": "右側板 木榫孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 540.7,
+                  "y": 69,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-01-L-top-hw-joint_k1_horiz-py04a4-0",
+                "kind": "custom_hole",
+                "label": "左側板 K1連桿孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 9.3,
+                  "y": 37,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-01-L-top-hw-joint_k1_horiz-py04a4-1",
+                "kind": "custom_hole",
+                "label": "左側板 K1連桿孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 9.3,
+                  "y": 329,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-01-L-top-hw-joint_k1_horiz-py04a4-2",
+                "kind": "custom_hole",
+                "label": "左側板 木榫孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 9.3,
+                  "y": 69,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-01-L-top-hw-joint_k1_horiz-py04a4-3",
+                "kind": "custom_hole",
+                "label": "左側板 木榫孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 9.3,
+                  "y": 297,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-Z2-V1-top-hw-joint_k1_horiz-pxfyrl-0",
+                "kind": "custom_hole",
+                "label": "中立板 K1連桿孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 275,
+                  "y": 38,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-Z2-V1-top-hw-joint_k1_horiz-pxfyrl-1",
+                "kind": "custom_hole",
+                "label": "中立板 K1連桿孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 275,
+                  "y": 329,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-Z2-V1-top-hw-joint_k1_horiz-pxfyrl-2",
+                "kind": "custom_hole",
+                "label": "中立板 木榫孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 275,
+                  "y": 70,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-Z2-V1-top-hw-joint_k1_horiz-pxfyrl-3",
+                "kind": "custom_hole",
+                "label": "中立板 木榫孔",
+                "edge": "bottom",
+                "face": "back",
+                "params": {
+                  "x": 275,
+                  "y": 297,
+                  "diameter": 7.8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              }
+            ],
+            "is_produce": true,
+            "custom_dimensions": false,
+            "groove_spec": {
+              "edge": "top",
+              "face": "back",
+              "offset_from_edge": 18,
+              "groove_width": 10,
+              "groove_depth": 6.1
+            },
+            "has_shaping": true
+          },
+          "09-AUX-1": {
+            "part_id": "09-AUX-1",
+            "part_name": "18mm封板",
+            "part_role": "filler",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 100,
+              "width": 514,
+              "thickness": 18
+            },
+            "grain": "horizontal",
+            "has_drilling": false,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 1,
+              "right": 1,
+              "codes": {
+                "top": "P",
+                "bottom": "P",
+                "left": "P",
+                "right": "P"
+              }
+            },
+            "features": [],
+            "hardware_groups": [
+              {
+                "id": "hw-joint_k1_horiz-2w9xnh",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (left)",
+                "edge": "left",
+                "face": "back",
+                "params": {
+                  "front_offset": 37,
+                  "rear_offset": 37,
+                  "dowel_spacing": 32,
+                  "backset": 32,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 8,
+                  "bolt_side_depth": 24,
+                  "dowel_dia": 7.8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 50,
+                  "z_from_face": 8.7
+                }
+              },
+              {
+                "id": "hw-joint_k1_horiz-a1bbap",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (right)",
+                "edge": "right",
+                "face": "back",
+                "params": {
+                  "front_offset": 37,
+                  "rear_offset": 37,
+                  "dowel_spacing": 32,
+                  "backset": 32,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 8,
+                  "bolt_side_depth": 24,
+                  "dowel_dia": 7.8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 50
+                }
+              }
+            ],
+            "remarks": {
+              "auto_remark": "附加板件"
+            },
+            "is_produce": true,
+            "custom_dimensions": false
+          },
+          "02-B": {
+            "part_id": "02-B",
+            "part_name": "底板",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 394,
+              "width": 514,
+              "thickness": 18
+            },
+            "grain": "horizontal",
+            "groove_code": "8",
+            "has_drilling": true,
+            "edge_banding": {
+              "top": 1,
+              "bottom": 1,
+              "left": 0,
+              "right": 0,
+              "codes": {
+                "top": "P",
+                "bottom": "P",
+                "left": "none",
+                "right": "none"
+              }
+            },
+            "features": [],
+            "remarks": {
+              "auto_remark": ""
+            },
+            "hardware_groups": [
+              {
+                "id": "hw-joint_k1_horiz-tgk40h",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (left)",
+                "edge": "left",
+                "face": "back",
+                "params": {
+                  "front_offset": 37,
+                  "rear_offset": 65,
+                  "dowel_spacing": 32,
+                  "backset": 24.5,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 7.8,
+                  "bolt_side_depth": 20,
+                  "dowel_dia": 7.8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 197,
+                  "z_from_face": 8.7
+                }
+              },
+              {
+                "id": "hw-joint_k1_horiz-5jqxd0",
+                "kind": "joint_k1_horiz",
+                "label": "K1 橫板 (right)",
+                "edge": "right",
+                "face": "back",
+                "params": {
+                  "front_offset": 37,
+                  "rear_offset": 65,
+                  "dowel_spacing": 32,
+                  "backset": 24.5,
+                  "cam_dia": 15,
+                  "cam_depth": 14,
+                  "bolt_side_dia": 7.8,
+                  "bolt_side_depth": 20,
+                  "dowel_dia": 7.8,
+                  "dowel_side_depth": 20,
+                  "dowel_face_depth": 14,
+                  "side_main_dia": 5,
+                  "side_main_depth": 14,
+                  "eq_count": 3,
+                  "row_y": 197,
+                  "z_from_face": 8.7
+                }
+              }
+            ],
+            "is_produce": true,
+            "groove_spec": {
+              "edge": "top",
+              "face": "front",
+              "offset_from_edge": 18,
+              "groove_width": 10,
+              "groove_depth": 6.1
+            }
+          },
+          "02-M1": {
+            "part_id": "02-M1",
+            "part_name": "中橫固定板 #1",
+            "part_role": "carcass",
+            "material_code": "ER417",
+            "base_shape": "rectangle",
+            "dimensions": {
+              "length": 365,
+              "width": 514,
+              "thickness": 18
+            },
+            "grain": "horizontal",
+            "has_drilling": true,
+            "edge_banding": {
+              "top": 0,
+              "bottom": 1,
+              "left": 0,
+              "right": 0
+            },
+            "features": [],
+            "remarks": {
+              "auto_remark": "分區分隔固定板；左右端 K1 結合孔"
+            },
+            "hardware_groups": [
+              {
+                "id": "mate-02-Z2-V1-bottom-hw-joint_k1_horiz-2cxpmr-0",
+                "kind": "custom_hole",
+                "label": "中立板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 257,
+                  "y": 37,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-Z2-V1-bottom-hw-joint_k1_horiz-2cxpmr-1",
+                "kind": "custom_hole",
+                "label": "中立板 K1連桿孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 257,
+                  "y": 328,
+                  "diameter": 5,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-Z2-V1-bottom-hw-joint_k1_horiz-2cxpmr-2",
+                "kind": "custom_hole",
+                "label": "中立板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 257,
+                  "y": 69,
+                  "diameter": 8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "mate-02-Z2-V1-bottom-hw-joint_k1_horiz-2cxpmr-3",
+                "kind": "custom_hole",
+                "label": "中立板 木榫孔",
+                "edge": "bottom",
+                "face": "front",
+                "params": {
+                  "x": 257,
+                  "y": 296,
+                  "diameter": 8,
+                  "depth": 14,
+                  "is_through": 0
+                }
+              },
+              {
+                "id": "hw-fixed_shelf_connector-7ax8pe",
+                "kind": "fixed_shelf_connector",
+                "label": "固隔器 (雙端)",
+                "edge": "left",
+                "face": "back",
+                "params": {
+                  "edge_offset": 9.7,
+                  "front_offset": 36,
+                  "rear_offset": 36,
+                  "hole_dia": 20,
+                  "hole_depth": 13.5
+                }
+              }
+            ],
+            "is_produce": true,
+            "custom_dimensions": true
+          }
+        }
+      }
+    ]
+  }
+}

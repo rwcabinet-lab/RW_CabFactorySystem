@@ -1,0 +1,85 @@
+TPA\ALBATROS\EDICAD\02.00:1311:r0w0h0s1
+::SIDE=1;5;
+::UNm DL=514 DH=394 DS=18
+'tcn version=2.8.9
+'code=unicode
+EXE{
+#0=0
+#1=0
+#2=0
+#3=0
+#4=0
+}EXE
+OFFS{
+#0=0|0
+#1=0|0
+#2=0|0
+#3=0|0
+#4=0|0
+#5=0|0
+#6=0|0
+#7=0|0
+}OFFS
+VARV{
+#0=0|0
+#1=0|0
+#2=0|0
+#3=0|0
+#4=0|0
+#5=0|0
+#6=0|0
+#7=0|0
+}VARV
+VAR{
+}VAR
+SPEC{
+}SPEC
+INFO{
+}INFO
+OPTI{
+:: OPTIMIZE=%;0 SEQSIDE11=%;1 SEQSIDE12=%;3 SEQSIDE13=%;4 SEQSIDE14=%;5 SEQSIDE15=%;6 SEQSIDE16=%;0 SEQCODE11=%;3 SEQCODE12=%;1 SEQCODE13=%;0 SEQCODE14=%;0 MINCHTOOL=%;0 ORDX11=%;0
+}OPTI
+LINK{
+}LINK
+::DX=0 XY=1
+
+SIDE#1{ 
+$=Upper face ID=28633791
+W#81{ ::WTp WS=2  #8015=0 #1=24.50 #2=37.00  #3=-14.00  #1002=15.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633793
+W#81{ ::WTp WS=4  #8015=0 #1=24.50 #2=329.00  #3=-14.00  #1002=15.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633797
+W#81{ ::WTp WS=8  #8015=0 #1=489.50 #2=37.00  #3=-14.00  #1002=15.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633799
+W#81{ ::WTp WS=10  #8015=0 #1=489.50 #2=329.00  #3=-14.00  #1002=15.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Up Slot ID=28633802
+W#1030{ ::WT2 WS=13  #8098=rect.tmcr #6=1 #8015=0 #8020=257.00 #8021=371.00 #8101=0 #8103=0 #8104=0 #8140=1 #8149=1 #8141=0 #8142=0 #8169=1 #8143=10 #8144=-6.10 #8148=0 #8147=1 #8131=89 #8150=1 #8151=1 #8152=0 #8153=1001 #8154=100 #8174=0 #8175=0 #8500=1 #8509=514.00 #8510=10.00 #8511=0 #8512=0 #8513=0 #8530=0 }W
+}SIDE
+
+SIDE#5{ 
+}SIDE
+
+SIDE#3{ 
+}SIDE
+
+SIDE#4{ 
+$=Side face ID=28633796
+W#81{ ::WTp WS=7  #8015=0 #1=37.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633798
+W#81{ ::WTp WS=9  #8015=0 #1=329.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633800
+W#81{ ::WTp WS=11  #8015=0 #1=69.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633801
+W#81{ ::WTp WS=12  #8015=0 #1=297.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+}SIDE
+
+SIDE#6{ 
+$=Side face ID=28633790
+W#81{ ::WTp WS=1  #8015=0 #1=37.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633792
+W#81{ ::WTp WS=3  #8015=0 #1=329.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633794
+W#81{ ::WTp WS=5  #8015=0 #1=69.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633795
+W#81{ ::WTp WS=6  #8015=0 #1=297.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+}SIDE

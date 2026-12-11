@@ -1,0 +1,314 @@
+{
+  "catalog_version": "2026.12",
+  "description": "加工造型規則與計價目錄（涵蓋 3D 把手銑型、全斜角、洗燈溝、2D 缺角/凹槽/順R變徑與內孔）",
+  "features": [
+    {
+      "feature_code": "EDGE_BEVEL_45",
+      "name": "單邊 45° 斜把手（全邊）",
+      "category": "edge_profile_3d",
+      "supported_thickness": [18, 19],
+      "geometry_spec": {
+        "mode": "full_edge",
+        "profile_points_mm": [[0, 18], [0, 14], [14, 0], [14, 18]]
+      },
+      "ui_params": [
+        { "key": "depth", "label": "銑削深度 D (mm)", "default": 14, "min": 5, "max": 16 }
+      ],
+      "constraints": [
+        { "rule": "thickness == 18 || thickness == 19", "message": "此斜把手僅支援 18/19mm 板材" },
+        { "rule": "depth >= 5 && depth <= 16", "message": "45°斜把手銑削深度需介於 5mm ~ 16mm（預設 14mm，留邊 4mm）" }
+      ],
+      "pricing": {
+        "mode": "per_cai",
+        "unit_price": 90,
+        "min_cai": 2
+      }
+    },
+    {
+      "feature_code": "EDGE_CHAMFER_FULL",
+      "name": "切全斜角（45° 收邊/斜接）",
+      "category": "edge_profile_3d",
+      "supported_thickness": [18, 19, 25, 30, 40],
+      "geometry_spec": {
+        "mode": "full_edge",
+        "profile_points_mm": [[0, 18], [0, 2], [16, 0], [16, 18]]
+      },
+      "ui_params": [
+        { "key": "lip", "label": "正面留邊厚 (mm)", "default": 2, "min": 0, "max": 8 }
+      ],
+      "constraints": [
+        { "rule": "lip >= 0 && lip <= 8", "message": "全斜角留邊需介於 0mm ~ 8mm" }
+      ],
+      "pricing": {
+        "mode": "per_cai",
+        "unit_price": 90,
+        "min_cai": 2
+      }
+    },
+    {
+      "feature_code": "EDGE_J_HANDLE_PARTIAL",
+      "name": "局部保留段斜切把手槽",
+      "category": "edge_profile_3d",
+      "supported_thickness": [18],
+      "geometry_spec": {
+        "mode": "offset_from_start",
+        "profile_points_mm": [[0, 18], [0, 13], [8, 13], [17, 0], [25, 0], [25, 18]]
+      },
+      "ui_params": [
+        { "key": "offset_start", "label": "留邊長度 A (mm)", "default": 60, "min": 51 },
+        { "key": "cut_length", "label": "加工長度 (mm)", "default": 200, "min": 150, "max": 300 }
+      ],
+      "constraints": [
+        { "rule": "thickness == 18", "message": "此加工僅支援 18mm 板材" },
+        { "rule": "offset_start > 50", "message": "保留段 A 必須大於 50mm" },
+        { "rule": "cut_length >= 150 && cut_length <= 300", "message": "加工長度需介於 150mm ~ 300mm" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 720,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "EDGE_CURVE_HANDLE",
+      "name": "單邊圓弧把手（全邊）",
+      "category": "edge_profile_3d",
+      "supported_thickness": [18],
+      "geometry_spec": {
+        "mode": "full_edge",
+        "profile_points_mm": [[0, 18], [0, 13], [4, 6], [9, 2], [13, 0], [13, 18]]
+      },
+      "ui_params": [],
+      "constraints": [
+        { "rule": "thickness == 18", "message": "圓弧把手僅支援 18mm 板材" }
+      ],
+      "pricing": {
+        "mode": "per_cai",
+        "unit_price": 140,
+        "min_cai": 2
+      }
+    },
+    {
+      "feature_code": "EDGE_U_GROOVE",
+      "name": "單邊 U 型槽把手（全邊）",
+      "category": "edge_profile_3d",
+      "supported_thickness": [18],
+      "geometry_spec": {
+        "mode": "full_edge",
+        "profile_points_mm": [[0, 18], [0, 15], [8, 15], [8, 4], [0, 4], [0, 0], [12, 0], [12, 18]]
+      },
+      "ui_params": [],
+      "constraints": [
+        { "rule": "thickness == 18", "message": "U型槽把手僅支援 18mm 板材" }
+      ],
+      "pricing": {
+        "mode": "per_cai",
+        "unit_price": 140,
+        "min_cai": 2
+      }
+    },
+    {
+      "feature_code": "EDGE_J_HANDLE_FULL",
+      "name": "單邊 J 型槽把手（全邊）",
+      "category": "edge_profile_3d",
+      "supported_thickness": [18],
+      "geometry_spec": {
+        "mode": "full_edge",
+        "profile_points_mm": [[0, 18], [0, 15], [20, 15], [20, 5], [12, 5], [12, 0], [22, 0], [22, 18]]
+      },
+      "ui_params": [],
+      "constraints": [
+        { "rule": "thickness == 18", "message": "J型槽把手僅支援 18mm 板材" }
+      ],
+      "pricing": {
+        "mode": "per_cai",
+        "unit_price": 140,
+        "min_cai": 2
+      }
+    },
+    {
+      "feature_code": "EDGE_NOTCH_RECT",
+      "name": "切凹槽直角（免把手C/L槽·卡槽）",
+      "category": "edge_profile_3d",
+      "supported_thickness": [8, 18, 19, 25, 30, 40],
+      "ui_params": [
+        { "key": "offset_start", "label": "距起點/距底 (mm)", "default": 179, "min": 0, "max": 2200 },
+        { "key": "slot_span", "label": "凹槽寬度/高度 (mm)", "default": 61, "min": 15, "max": 600 },
+        { "key": "depth", "label": "切入深度 (mm)", "default": 19, "min": 5, "max": 300 }
+      ],
+      "constraints": [
+        { "rule": "depth <= 300", "message": "凹槽切入深度需 ≤ 300mm" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 600,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "EDGE_NOTCH_ARC",
+      "name": "邊緣弧形缺口",
+      "category": "edge_profile_3d",
+      "supported_thickness": [18, 25],
+      "ui_params": [
+        { "key": "w", "label": "缺口寬度 (mm)", "default": 160, "min": 40, "max": 300 },
+        { "key": "depth", "label": "弧深 (mm)", "default": 50, "min": 15, "max": 150 }
+      ],
+      "constraints": [
+        { "rule": "w <= 300", "message": "弧形缺口寬度需 ≤ 300mm" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 600,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "EDGE_STEP_TANGENT_R",
+      "name": "大小深順 R 變徑（檯面順弧過渡）",
+      "category": "edge_profile_3d",
+      "supported_thickness": [18, 25, 30, 40, 50],
+      "ui_params": [
+        { "key": "left_span", "label": "深段長度 (mm)", "default": 918, "min": 100, "max": 2400 },
+        { "key": "trans_span", "label": "順R過渡長 (mm)", "default": 358, "min": 60, "max": 1200 },
+        { "key": "step_depth", "label": "退縮深度差 ΔD (mm)", "default": 70, "min": 10, "max": 400 }
+      ],
+      "constraints": [
+        { "rule": "trans_span >= step_depth", "message": "順R過渡長度需大於或等於退縮深度差" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 1200,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "CORNER_RADIUS",
+      "name": "單角導 R 圓角（支援貼合厚板）",
+      "category": "contour_2d",
+      "supported_thickness": [18, 19, 25, 30, 40, 50],
+      "ui_params": [
+        { "key": "radius", "label": "圓角半徑 R (mm)", "default": 82, "min": 20, "max": 300 }
+      ],
+      "constraints": [
+        { "rule": "radius >= 20 && radius <= 300", "message": "圓角半徑需介於 20mm ~ 300mm" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 500,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "CORNER_NOTCH_RECT",
+      "name": "切 L 直角缺角（可標註清直角）",
+      "category": "contour_2d",
+      "supported_thickness": [8, 18, 19, 25, 30, 40],
+      "ui_params": [
+        { "key": "w", "label": "缺角寬 W (mm)", "default": 200, "min": 15, "max": 400 },
+        { "key": "h", "label": "缺角高 H (mm)", "default": 40, "min": 15, "max": 400 }
+      ],
+      "constraints": [
+        { "rule": "w <= 400 && h <= 400", "message": "L缺角加工長度需 ≤ 400mm" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 600,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "CORNER_CHAMFER",
+      "name": "單角斜切角",
+      "category": "contour_2d",
+      "supported_thickness": [18, 25, 30, 40],
+      "ui_params": [
+        { "key": "w", "label": "斜切寬 W (mm)", "default": 100, "min": 20, "max": 300 },
+        { "key": "h", "label": "斜切高 H (mm)", "default": 100, "min": 20, "max": 300 }
+      ],
+      "constraints": [
+        { "rule": "w <= 300 && h <= 300", "message": "斜切角加工長度需 ≤ 300mm" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 600,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "HOLE_RECT",
+      "name": "板內矩形挖孔（四邊距定位）",
+      "category": "cutout_2d",
+      "supported_thickness": [8, 18, 19, 25, 30, 40],
+      "ui_params": [
+        { "key": "margin_left", "label": "距左邊 (mm)", "default": 120, "min": 30 },
+        { "key": "margin_bottom", "label": "距前/底邊 (mm)", "default": 120, "min": 30 },
+        { "key": "w", "label": "孔寬 W (mm)", "default": 160, "min": 20 },
+        { "key": "h", "label": "孔高 H (mm)", "default": 100, "min": 20 }
+      ],
+      "constraints": [
+        { "rule": "margin_left >= 30 && margin_bottom >= 30", "message": "板內方孔須距邊至少 30mm" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 720,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "HOLE_CIRCLE",
+      "name": "板內圓形挖孔",
+      "category": "cutout_2d",
+      "supported_thickness": [18, 25],
+      "ui_params": [
+        { "key": "cx", "label": "中心 X (mm)", "default": 200 },
+        { "key": "cy", "label": "中心 Y (mm)", "default": 200 },
+        { "key": "diameter", "label": "圓孔直徑 (mm)", "default": 120, "min": 20, "max": 400 }
+      ],
+      "constraints": [
+        { "rule": "diameter >= 20 && diameter <= 400", "message": "圓孔直徑需介於 20mm ~ 400mm" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 1000,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "FACE_GROOVE_LINEAR",
+      "name": "板面洗燈溝 / 線性洗槽 (W×D)",
+      "category": "cutout_2d",
+      "supported_thickness": [18, 19, 25, 30, 40, 50],
+      "ui_params": [
+        { "key": "offset_from_edge", "label": "前離/距邊距離 (mm)", "default": 15, "min": 5, "max": 500 },
+        { "key": "groove_width", "label": "洗溝寬度 W (mm)", "default": 11, "min": 3, "max": 40 },
+        { "key": "groove_depth", "label": "洗溝深度 D (mm)", "default": 11, "min": 2, "max": 25 },
+        { "key": "margin_ends", "label": "左右兩端留邊 (mm)", "default": 0, "min": 0, "max": 300 }
+      ],
+      "constraints": [
+        { "rule": "groove_depth <= thickness - 4", "message": "洗溝深度不可超過 板厚-4mm" }
+      ],
+      "pricing": {
+        "mode": "per_unit",
+        "unit_price": 450,
+        "min_cai": 1
+      }
+    },
+    {
+      "feature_code": "BASE_CIRCLE",
+      "name": "全圓形板",
+      "category": "base_shape",
+      "supported_thickness": [18, 25, 50],
+      "constraints": [
+        { "rule": "diameter >= 150 && diameter <= 1200", "message": "圓板直徑需介於 150mm ~ 1200mm" }
+      ],
+      "pricing": {
+        "mode": "matrix_lookup",
+        "tiers": [
+          { "min_size": 150, "max_size": 600, "prices_by_thickness": { "18": 1200, "25": 1800, "50": 2400 } },
+          { "min_size": 601, "max_size": 1200, "prices_by_thickness": { "18": 2000, "25": 2600, "50": 3200 } }
+        ]
+      }
+    }
+  ]
+}

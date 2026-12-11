@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<Root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Application="WoodMachine" ApplicationVersion="2.0">
+  <Project Name="2026120415">
+    <Panels>
+      <Panel IsProduce="true" Thickness="18" ID="02256565" Name="DR門板" Material="RW_ER417_18mm_灰色布紋" Type="1" Length="624" Width="272" CutLength="623" CutWidth="271" Qty="1" MachiningPoint="1" Memo="↓78 ↑68" Grain="L" BatchNo="2026120415" BatchIndex="1-1" OrderNo="20261204-1557" ProdutionNo="1" ProductionName="基本櫃" OrderDescription="新專案案件" OrderDate="2026/12/14" DeliveryDate="2026/12/14" Customer="" AssembleAdress="" Face5ID="N022565655" Face6ID="N022565656" EBL1="RW_A23_ER417" EBL2="RW_A23_ER417" EBW1="RW_A23_ER417" EBW2="RW_A23_ER417" PanelNo="11" Info1="01" Info7="" Info8="訂單" Info9="L">
+        <Machines>
+          <Machining ID="28633902" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="546" Y="23" Diameter="35" Depth="13.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633903" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="520" Y="29" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633904" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="572" Y="29" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633905" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="68" Y="23" Diameter="35" Depth="13.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633906" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="42" Y="29" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633907" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="94" Y="29" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633908" Type="3" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="46" Y="237" Z="-1" Depth="19" ToolName="Q12" ToolOffset="右">
+            <Lines>
+              <Line LineID="1" EndX="55.5" EndY="237" EndZ="-19" Angle="0" />
+              <Line LineID="2" EndX="36.5" EndY="237" EndZ="-19" Angle="180" />
+              <Line LineID="3" EndX="55.5" EndY="237" EndZ="-19" Angle="180" />
+              <Line LineID="4" EndX="46" EndY="227.5" EndZ="-19" Angle="90" />
+            </Lines>
+          </Machining>
+        </Machines>
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="1" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="1" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="1" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="1" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02256566" Name="DL門板" Material="RW_ER417_18mm_灰色布紋" Type="1" Length="624" Width="272" CutLength="623" CutWidth="271" Qty="1" MachiningPoint="1" Memo="↓78 ↑68" Grain="L" BatchNo="2026120415" BatchIndex="1-1" OrderNo="20261204-1557" ProdutionNo="1" ProductionName="基本櫃" OrderDescription="新專案案件" OrderDate="2026/12/14" DeliveryDate="2026/12/14" Customer="" AssembleAdress="" Face5ID="N022565665" Face6ID="N022565666" EBL1="RW_A23_ER417" EBL2="RW_A23_ER417" EBW1="RW_A23_ER417" EBW2="RW_A23_ER417" PanelNo="12" Info1="01" Info7="" Info8="訂單" Info9="L">
+        <Machines>
+          <Machining ID="28633909" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="546" Y="249" Diameter="35" Depth="13.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633910" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="520" Y="243" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633911" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="572" Y="243" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633912" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="68" Y="249" Diameter="35" Depth="13.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633913" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="42" Y="243" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633914" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="94" Y="243" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" />
+          <Machining ID="28633915" Type="3" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="46" Y="35" Z="-1" Depth="19" ToolName="Q12" ToolOffset="右">
+            <Lines>
+              <Line LineID="1" EndX="55.5" EndY="35" EndZ="-19" Angle="0" />
+              <Line LineID="2" EndX="36.5" EndY="35" EndZ="-19" Angle="180" />
+              <Line LineID="3" EndX="55.5" EndY="35" EndZ="-19" Angle="180" />
+              <Line LineID="4" EndX="46" EndY="25.5" EndZ="-19" Angle="90" />
+            </Lines>
+          </Machining>
+        </Machines>
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="1" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="1" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="1" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="1" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+    </Panels>
+  </Project>
+</Root>

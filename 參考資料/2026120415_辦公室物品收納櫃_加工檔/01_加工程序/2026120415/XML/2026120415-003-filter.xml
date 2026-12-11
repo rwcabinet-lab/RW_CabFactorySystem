@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<Root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Application="WoodMachine" ApplicationVersion="2.0">
+  <Project Name="2026120415">
+    <Panels>
+      <Panel IsProduce="true" Thickness="8" ID="02256560" Name="背板" Material="RW_ER708_8mm_淺灰橡木" Type="1" Length="804" Width="524" CutLength="804" CutWidth="524" Qty="1" MachiningPoint="1" Memo="厚8mm/離後緣18mm" Grain="L" BatchNo="2026120415" BatchIndex="1-1" OrderNo="20261204-1557" ProdutionNo="1" ProductionName="基本櫃" OrderDescription="新專案案件" OrderDate="2026/12/14" DeliveryDate="2026/12/14" Customer="" AssembleAdress="" Face5ID="" Face6ID="" EBL1="" EBL2="" EBW1="" EBW2="" PanelNo="6" Info1="01" Info7="" Info8="訂單" Info9="L">
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+    </Panels>
+  </Project>
+</Root>

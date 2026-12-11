@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<Root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Application="WoodMachine" ApplicationVersion="2.0">
+  <Project Name="B261126011">
+    <Panels>
+      <Panel IsProduce="true" Thickness="8" ID="02269418" Name="背板" Material="RW_ER928_8mm_優質白" Type="1" Length="804" Width="524" CutLength="804" CutWidth="524" Qty="1" MachiningPoint="1" Memo="$4.681066666667$" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="" Face6ID="" EBL1="" EBL2="" EBW1="" EBW2="" PanelNo="1-1" Info1="01" Info2="PS-B" Info3="0" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+    </Panels>
+  </Project>
+</Root>

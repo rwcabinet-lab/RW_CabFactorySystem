@@ -1,0 +1,415 @@
+<?xml version="1.0"?>
+<Root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Application="WoodMachine" ApplicationVersion="2.0">
+  <Project Name="B261126011">
+    <Panels>
+      <Panel IsProduce="true" Thickness="8" ID="02269418" Name="背板" Material="RW_ER928_8mm_優質白" Type="1" Length="804" Width="524" CutLength="804" CutWidth="524" Qty="1" MachiningPoint="1" Memo="$4.681066666667$" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="" Face6ID="" EBL1="" EBL2="" EBW1="" EBW2="" PanelNo="15-1" Info1="01" Info2="PS-B" Info3="0" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269419" Name="DL門板" Material="RW_ER928_18mm_優質白" Type="1" Length="624" Width="272" CutLength="623" CutWidth="271" Qty="1" MachiningPoint="1" Memo="↓78↑68\n門上挖同好鎖孔-依檔案CNC加工_不用封邊$1.885866666667$#CNC|R#" Grain="L" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694195" Face6ID="N022694196" EBL1="RW_A23_ER928" EBL2="RW_A23_ER928" EBW1="RW_A23_ER928" EBW2="RW_A23_ER928" PanelNo="15-2" Info1="01" Info2="PS-EB-DR-CNC-ZD-B" Info3="1" Info4="Y" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28820930" Type="3" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="46" Y="237" Z="-2" Depth="20" ToolName="Q6" ToolOffset="右" EdgeABThickness="0" MachineDir="0 0 -1">
+            <Lines>
+              <Line LineID="1" EndX="37" EndY="237" EndZ="-2" Angle="0" />
+              <Line LineID="2" EndX="46" EndY="246" EndZ="-2" Angle="90" />
+              <Line LineID="3" EndX="55" EndY="237" EndZ="-2" Angle="90" />
+              <Line LineID="4" EndX="46" EndY="228" EndZ="-2" Angle="90" />
+              <Line LineID="5" EndX="37" EndY="237" EndZ="-2" Angle="90" />
+              <Line LineID="6" EndX="46" EndY="246" EndZ="-2" Angle="90" />
+            </Lines>
+          </Machining>
+          <Machining ID="28820931" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="556" Y="23" Diameter="35" Depth="13.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820932" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="530" Y="29" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820933" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="582" Y="29" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820934" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="78" Y="23" Diameter="35" Depth="13.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820935" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="52" Y="29" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820936" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="104" Y="29" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="1" Pre_Milling="0.5" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="1" Pre_Milling="0.5" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="1" Pre_Milling="0.5" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="1" Pre_Milling="0.5" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269420" Name="DR門板" Material="RW_ER928_18mm_優質白" Type="1" Length="624" Width="272" CutLength="623" CutWidth="271" Qty="1" MachiningPoint="1" Memo="↓78↑68\n門上挖同好鎖孔-依檔案CNC加工_不用封邊$1.885866666667$#CNC|R#" Grain="L" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694205" Face6ID="N022694206" EBL1="RW_A23_ER928" EBL2="RW_A23_ER928" EBW1="RW_A23_ER928" EBW2="RW_A23_ER928" PanelNo="15-3" Info1="01" Info2="PS-EB-DR-CNC-ZD-B" Info3="1" Info4="Y" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28820937" Type="3" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="46" Y="35" Z="-2" Depth="20" ToolName="Q6" ToolOffset="右" EdgeABThickness="0" MachineDir="0 0 -1">
+            <Lines>
+              <Line LineID="1" EndX="37" EndY="35" EndZ="-2" Angle="0" />
+              <Line LineID="2" EndX="46" EndY="44" EndZ="-2" Angle="90" />
+              <Line LineID="3" EndX="55" EndY="35" EndZ="-2" Angle="90" />
+              <Line LineID="4" EndX="46" EndY="26" EndZ="-2" Angle="90" />
+              <Line LineID="5" EndX="37" EndY="35" EndZ="-2" Angle="90" />
+              <Line LineID="6" EndX="46" EndY="44" EndZ="-2" Angle="90" />
+            </Lines>
+          </Machining>
+          <Machining ID="28820938" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="556" Y="249" Diameter="35" Depth="13.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820939" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="582" Y="243" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820940" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="530" Y="243" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820941" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="78" Y="249" Diameter="35" Depth="13.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820942" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="104" Y="243" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+          <Machining ID="28820943" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="52" Y="243" Diameter="10" Depth="12.1" ToolName="" ToolOffset="中" MachineDir="0 -6.123032E-17 1" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="1" Pre_Milling="0.5" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="1" Pre_Milling="0.5" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="1" Pre_Milling="0.5" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="1" Pre_Milling="0.5" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269421" Name="左側板KD內" Material="RW_ER928_18mm_優質白" Type="1" Length="912" Width="394" CutLength="911" CutWidth="393" Qty="1" MachiningPoint="1" Memo="下凸100$3.99$#CNC|K5-S366-W10-D6.1-L912-X0Φ#" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694215" Face6ID="N022694216" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="RW_P23_ER928" EBW2="RW_P23_ER928" HasHorizontalHole="有水平孔" PanelNo="15-4" Info1="01" Info2="PS-EB-DR-B" Info3="1" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28820944" Type="4" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="0" Y="366" Z="11.9" Diameter="10" Depth="6.1" Width="10.0000" ToolName="yxxd_1" ToolOffset="左" EndX="912" EndY="366" EndZ="11.9" MachineDir="0 0 -1" />
+          <Machining ID="28820945" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="46" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820946" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="46" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820947" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="78" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820948" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="78" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820949" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="110" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820950" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="110" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820951" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="142" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820952" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="142" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820953" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="174" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820954" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="174" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820955" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="206" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820956" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="206" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820957" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="238" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820958" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="238" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820959" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="270" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820960" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="270" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820961" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="302" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820962" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="302" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820963" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="334" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820964" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="334" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820965" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="366" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820966" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="366" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820967" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="398" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820968" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="398" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820969" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="430" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820970" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="430" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820971" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="462" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820972" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="462" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820973" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="494" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820974" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="494" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820975" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="526" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820976" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="526" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820977" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="24.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28820978" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28820979" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="24.5" Y="329" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28820980" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="329" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28820981" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="875" Y="9.3" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 1.224606E-16 -1" />
+          <Machining ID="28820982" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="843" Y="9.3" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 1.224606E-16 -1" />
+          <Machining ID="28820983" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="802.7" Y="37" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820984" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="802.7" Y="329" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820985" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28820986" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="297" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28820987" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="802.7" Y="69" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820988" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="802.7" Y="297" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28820989" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="875" Y="386.3" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 1.224606E-16 -1" />
+          <Machining ID="28820990" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="843" Y="386.3" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 1.224606E-16 -1" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269422" Name="右側板KD內" Material="RW_ER928_18mm_優質白" Type="1" Length="912" Width="394" CutLength="911" CutWidth="393" Qty="1" MachiningPoint="8" Memo="下凸100$3.99$#CNC|K6-S366-W10-D6.1-L912-X0Φ#" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694225" Face6ID="N022694226" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="RW_P23_ER928" EBW2="RW_P23_ER928" HasHorizontalHole="有水平孔" PanelNo="15-5" RotateAngle="0" Info1="01" Info2="PS-EB-DR-B" Info3="1" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28820991" Type="4" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="912" Y="366" Z="11.9" Diameter="10" Depth="6.1" Width="10.0000" ToolName="yxxd_1" ToolOffset="右" EndX="0" EndY="366" EndZ="6.1" MachineDir="0 0 1" />
+          <Machining ID="28820992" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="866" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28820993" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="866" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28820994" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="834" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28820995" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="834" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28820996" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="802" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28820997" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="802" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28820998" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="770" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28820999" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="770" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821000" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="738" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821001" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="738" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821002" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="706" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821003" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="706" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821004" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="674" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821005" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="674" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821006" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="642" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821007" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="642" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821008" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="610" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821009" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="610" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821010" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="578" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821011" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="578" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821012" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="546" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821013" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="546" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821014" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="514" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821015" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="514" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821016" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="482" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821017" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="482" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821018" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="450" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821019" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="450" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821020" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="418" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821021" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="418" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821022" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="386" Y="37" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821023" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="386" Y="330" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821024" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="37" Y="9.3" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821025" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="69" Y="9.3" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821026" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="887.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 1.224606E-16 1" />
+          <Machining ID="28821027" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="912" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821028" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="887.5" Y="329" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 1.224606E-16 1" />
+          <Machining ID="28821029" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="912" Y="329" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821030" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="109.29999999999996" Y="37" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821031" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="109.29999999999996" Y="329" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821032" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="912" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821033" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="912" Y="297" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821034" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="109.29999999999996" Y="69" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821035" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="109.29999999999996" Y="297" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821036" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="37" Y="386.3" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821037" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="69" Y="386.3" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269423" Name="頂板" Material="RW_ER928_18mm_優質白" Type="1" Length="550" Width="394" CutLength="549" CutWidth="393" Qty="1" MachiningPoint="8" Memo="$2.407777777778$#CNC|K6-S366-W10-D6.1-L550-X0Φ#" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694235" Face6ID="N022694236" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="RW_P23_ER928" EBW2="RW_P23_ER928" PanelNo="15-6" RotateAngle="0" Info1="01" Info2="PS-EB-DR-B" Info3="1" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28821038" Type="4" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="550" Y="366" Z="11.9" Diameter="10" Depth="6.1" Width="10.0000" ToolName="yxxd_1" ToolOffset="右" EndX="0" EndY="366" EndZ="6.1" MachineDir="0 0 1" />
+          <Machining ID="28821039" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="540.7" Y="37" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821040" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="540.7" Y="329" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821041" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="9.2999999999999545" Y="37" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821042" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="9.2999999999999545" Y="329" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821043" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="540.7" Y="69" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821044" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="540.7" Y="297" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821045" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="9.2999999999999545" Y="69" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821046" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="9.2999999999999545" Y="297" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821047" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="275" Y="38" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821048" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="275" Y="329" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821049" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="275" Y="70" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+          <Machining ID="28821050" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="275" Y="297" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 1" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269424" Name="底板" Material="RW_ER928_18mm_優質白" Type="1" Length="514" Width="394" CutLength="514" CutWidth="393" Qty="1" MachiningPoint="1" Memo="$2.250177777778$#CNC|K5-S366-W10-D6.1-L514-X0Φ#" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694245" Face6ID="N022694246" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="" EBW2="" HasHorizontalHole="有水平孔" PanelNo="15-7" Info1="01" Info2="PS-EB-DR-B" Info3="0" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28821051" Type="4" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="0" Y="366" Z="11.9" Diameter="10" Depth="6.1" Width="10.0000" ToolName="yxxd_1" ToolOffset="左" EndX="514" EndY="366" EndZ="11.9" MachineDir="0 0 -1" />
+          <Machining ID="28821052" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="24.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 1.224606E-16 1" />
+          <Machining ID="28821053" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821054" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="24.5" Y="329" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 1.224606E-16 1" />
+          <Machining ID="28821055" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="329" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821056" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="489.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="-1.499661E-32 -1.224606E-16 1" />
+          <Machining ID="28821057" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="514" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 0" />
+          <Machining ID="28821058" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="489.5" Y="329" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="-1.499661E-32 -1.224606E-16 1" />
+          <Machining ID="28821059" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="514" Y="329" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 0" />
+          <Machining ID="28821060" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821061" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="297" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821062" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="514" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 0" />
+          <Machining ID="28821063" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="514" Y="297" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 0" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269425" Name="前橫板" Material="RW_ER928_18mm_優質白" Type="1" Length="514" Width="100" CutLength="514" CutWidth="99" Qty="1" MachiningPoint="1" Memo="$1$#CNC#" Grain="L" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694255" Face6ID="N022694256" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="" EBW2="" HasHorizontalHole="有水平孔" PanelNo="15-8" Info1="01" Info2="PS-EB-DR-B" Info3="0" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28821064" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="24.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28821065" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821066" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821067" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="489.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28821068" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="514" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 7.498304E-33" />
+          <Machining ID="28821069" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="514" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 7.498304E-33" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269426" Name="前橫板" Material="RW_ER928_18mm_優質白" Type="1" Length="514" Width="100" CutLength="514" CutWidth="99" Qty="1" MachiningPoint="1" Memo="$1$#CNC#" Grain="L" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694265" Face6ID="N022694266" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="" EBW2="" HasHorizontalHole="有水平孔" PanelNo="15-9" Info1="01" Info2="PS-EB-DR-B" Info3="0" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28821070" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="24.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28821071" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821072" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821073" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="489.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28821074" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="514" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 7.498304E-33" />
+          <Machining ID="28821075" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="514" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 7.498304E-33" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269427" Name="固隔" Material="RW_ER928_18mm_優質白" Type="1" Length="514" Width="365" CutLength="514" CutWidth="364" Qty="1" MachiningPoint="1" Memo="$2.084555555556$#CNC#" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694275" Face6ID="N022694276" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="" EBW2="" PanelNo="15-10" Info1="01" Info2="PS-EB-DR-B" Info3="1" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28821076" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="9.7" Y="36" Diameter="20" Depth="13.5" ToolName="" ToolOffset="中" MachineDir="0 0 1" />
+          <Machining ID="28821077" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="9.7" Y="329" Diameter="20" Depth="13.5" ToolName="" ToolOffset="中" MachineDir="0 0 1" />
+          <Machining ID="28821078" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="257" Y="37" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 -1" />
+          <Machining ID="28821079" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="257" Y="328" Diameter="5" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 -1" />
+          <Machining ID="28821080" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="504.3" Y="36" Diameter="20" Depth="13.5" ToolName="" ToolOffset="中" MachineDir="0 0 1" />
+          <Machining ID="28821081" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="504.3" Y="329" Diameter="20" Depth="13.5" ToolName="" ToolOffset="中" MachineDir="0 0 1" />
+          <Machining ID="28821082" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="257" Y="69" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 -1" />
+          <Machining ID="28821083" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="257" Y="296" Diameter="7.8" Depth="14" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 -1" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269428" Name="中立板KD右" Material="RW_ER928_18mm_優質白" Type="1" Length="576" Width="365" CutLength="576" CutWidth="364" Qty="1" MachiningPoint="1" Memo="$2.336$#CNC#" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="N022694285" Face6ID="N022694286" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="" EBW2="" HasHorizontalHole="有水平孔" PanelNo="15-11" Info1="01" Info2="PS-EB-DR-B" Info3="1" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <Machines>
+          <Machining ID="28821084" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="46" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821085" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="46" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821086" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="46" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821087" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="46" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821088" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="78" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821089" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="78" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821090" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="110" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821091" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="110" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821092" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="142" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821093" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="142" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821094" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="174" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821095" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="174" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821096" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="206" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821097" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="206" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821098" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="238" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821099" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="238" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821100" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="270" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821101" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="270" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821102" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="302" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821103" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="302" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821104" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="334" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821105" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="334" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821106" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="366" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821107" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="366" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821108" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="398" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821109" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="398" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821110" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="430" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821111" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="430" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821112" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="462" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821113" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="462" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821114" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="494" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821115" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="494" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821116" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="526" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821117" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="526" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="-6.123032E-17 0 -1" />
+          <Machining ID="28821118" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="78" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821119" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="78" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821120" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="110" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821121" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="110" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821122" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="142" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821123" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="142" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821124" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="174" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821125" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="174" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821126" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="206" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821127" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="206" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821128" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="238" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821129" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="238" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821130" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="270" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821131" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="270" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821132" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="302" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821133" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="302" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821134" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="334" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821135" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="334" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821136" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="366" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821137" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="366" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821138" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="398" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821139" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="398" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821140" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="430" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821141" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="430" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821142" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="462" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821143" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="462" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821144" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="494" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821145" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="494" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821146" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="526" Y="36" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821147" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="6" X="526" Y="329" Diameter="3" Depth="11.9" ToolName="" ToolOffset="中" MachineDir="6.123032E-17 -1.224606E-16 1" />
+          <Machining ID="28821148" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="24.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28821149" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821150" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="24.5" Y="328" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28821151" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="328" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821152" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="551.5" Y="37" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28821153" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="576" Y="37" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 0" />
+          <Machining ID="28821154" Type="2" IsArea="false" AreaType="0" IsGenCode="2" Face="5" X="551.5" Y="328" Diameter="15" Depth="14" ToolName="" ToolOffset="中" MachineDir="0 0 -1" />
+          <Machining ID="28821155" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="576" Y="328" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 0" />
+          <Machining ID="28821156" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821157" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="4" X="0" Y="296" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="1 0 0" />
+          <Machining ID="28821158" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="576" Y="69" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 0" />
+          <Machining ID="28821159" Type="1" IsArea="false" AreaType="0" IsGenCode="2" Face="3" X="576" Y="296" Z="9" Diameter="7.8" Depth="20" ToolName="" ToolOffset="中" MachineDir="-1 1.224606E-16 0" />
+        </Machines>
+        <Lamellos />
+        <Bevels />
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269429" Name="活隔" Material="RW_ER928_18mm_優質白" Type="1" Length="247" Width="359" CutLength="246" CutWidth="358" Qty="1" MachiningPoint="1" Memo="$1$" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="" Face6ID="" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="RW_P23_ER928" EBW2="RW_P23_ER928" PanelNo="15-12" Info1="01" Info2="PS-EB-B" Info3="0" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269430" Name="活隔" Material="RW_ER928_18mm_優質白" Type="1" Length="247" Width="359" CutLength="246" CutWidth="358" Qty="1" MachiningPoint="1" Memo="$1$" Grain="N" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="1" ProductionName="高櫃" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="" Face6ID="" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="RW_P23_ER928" EBW2="RW_P23_ER928" PanelNo="15-13" Info1="01" Info2="PS-EB-B" Info3="0" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="false" Thickness="18" ID="02269431" Name="五金配件" Material="STSINK001_18mm_不鏽鋼_桶身" Type="1" Length="888" Width="888" CutLength="888" CutWidth="888" Qty="1" MachiningPoint="1" Memo="$0$" Grain="L" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="2" ProductionName="五金配件" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="" Face6ID="" EBL1="" EBL2="" EBW1="" EBW2="" PanelNo="15-14" Info1="02" Info2="" Info3="0" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+      <Panel IsProduce="true" Thickness="18" ID="02269432" Name="踢腳板" Material="RW_ER928_18mm_優質白" Type="1" Length="1084" Width="100" CutLength="1084" CutWidth="99" Qty="1" MachiningPoint="1" Memo="$1.204444444444$" Grain="L" BatchNo="B261126011" BatchIndex="1-1" OrderNo="RWT-005-202611261435-105602" Dealer="TWN000" ProdutionNo="3" ProductionName="各式板料" OrderDescription="辦公室物品收納櫃" ContractNo="T8M3-RH20261126002" OrderDate="2026-11-26" DeliveryDate="2026-12-03" Customer="正道-系統櫃辦公室" AssembleNo="." AssembleAdress="自取" Designer="RWT-005" Face5ID="" Face6ID="" EBL1="RW_P23_ER928" EBL2="RW_P23_ER928" EBW1="" EBW2="" PanelNo="15-15" Info1="03" Info2="PS-EB-B" Info3="0" Info4="N" Info5="" Info6="" Info7="陳建曆" Info8="樣品" Info9="N" Info10="0" MaterialFlip="false" DoubleSided="false">
+        <EdgeGroup X1="0" Y1="0">
+          <Edge Face="1" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="2" Thickness="0.5" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="3" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+          <Edge Face="4" Thickness="0" Pre_Milling="0" X="0" Y="0" CentralAngle="0" />
+        </EdgeGroup>
+      </Panel>
+    </Panels>
+  </Project>
+</Root>

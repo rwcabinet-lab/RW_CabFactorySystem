@@ -1,0 +1,143 @@
+TPA\ALBATROS\EDICAD\02.00:1311:r0w0h0s1
+::SIDE=1;5;
+::UNm DL=576 DH=365 DS=18
+'tcn version=2.8.9
+'code=unicode
+EXE{
+#0=0
+#1=0
+#2=0
+#3=0
+#4=0
+}EXE
+OFFS{
+#0=0|0
+#1=0|0
+#2=0|0
+#3=0|0
+#4=0|0
+#5=0|0
+#6=0|0
+#7=0|0
+}OFFS
+VARV{
+#0=0|0
+#1=0|0
+#2=0|0
+#3=0|0
+#4=0|0
+#5=0|0
+#6=0|0
+#7=0|0
+}VARV
+VAR{
+}VAR
+SPEC{
+}SPEC
+INFO{
+}INFO
+OPTI{
+:: OPTIMIZE=%;0 SEQSIDE11=%;1 SEQSIDE12=%;3 SEQSIDE13=%;4 SEQSIDE14=%;5 SEQSIDE15=%;6 SEQSIDE16=%;0 SEQCODE11=%;3 SEQCODE12=%;1 SEQCODE13=%;0 SEQCODE14=%;0 MINCHTOOL=%;0 ORDX11=%;0
+}OPTI
+LINK{
+}LINK
+::DX=0 XY=1
+
+SIDE#1{ 
+$=Upper face ID=28633831
+W#81{ ::WTp WS=2  #8015=0 #1=32.00 #2=37.00  #3=-14.00  #1002=15.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633833
+W#81{ ::WTp WS=4  #8015=0 #1=32.00 #2=328.00  #3=-14.00  #1002=15.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633837
+W#81{ ::WTp WS=8  #8015=0 #1=544.00 #2=37.00  #3=-14.00  #1002=15.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633839
+W#81{ ::WTp WS=10  #8015=0 #1=544.00 #2=328.00  #3=-14.00  #1002=15.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633872
+W#81{ ::WTp WS=13  #8015=0 #1=512.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633873
+W#81{ ::WTp WS=14  #8015=0 #1=480.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633874
+W#81{ ::WTp WS=15  #8015=0 #1=448.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633875
+W#81{ ::WTp WS=16  #8015=0 #1=416.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633876
+W#81{ ::WTp WS=17  #8015=0 #1=384.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633877
+W#81{ ::WTp WS=18  #8015=0 #1=352.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633878
+W#81{ ::WTp WS=19  #8015=0 #1=320.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633879
+W#81{ ::WTp WS=20  #8015=0 #1=279.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633880
+W#81{ ::WTp WS=21  #8015=0 #1=238.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633881
+W#81{ ::WTp WS=22  #8015=0 #1=206.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633882
+W#81{ ::WTp WS=23  #8015=0 #1=174.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633883
+W#81{ ::WTp WS=24  #8015=0 #1=142.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633884
+W#81{ ::WTp WS=25  #8015=0 #1=110.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633885
+W#81{ ::WTp WS=26  #8015=0 #1=78.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633886
+W#81{ ::WTp WS=27  #8015=0 #1=46.00 #2=37.00  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633887
+W#81{ ::WTp WS=28  #8015=0 #1=512.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633888
+W#81{ ::WTp WS=29  #8015=0 #1=480.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633889
+W#81{ ::WTp WS=30  #8015=0 #1=448.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633890
+W#81{ ::WTp WS=31  #8015=0 #1=416.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633891
+W#81{ ::WTp WS=32  #8015=0 #1=384.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633892
+W#81{ ::WTp WS=33  #8015=0 #1=352.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633893
+W#81{ ::WTp WS=34  #8015=0 #1=320.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633894
+W#81{ ::WTp WS=35  #8015=0 #1=279.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633895
+W#81{ ::WTp WS=36  #8015=0 #1=238.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633896
+W#81{ ::WTp WS=37  #8015=0 #1=206.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633897
+W#81{ ::WTp WS=38  #8015=0 #1=174.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633898
+W#81{ ::WTp WS=39  #8015=0 #1=142.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633899
+W#81{ ::WTp WS=40  #8015=0 #1=110.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633900
+W#81{ ::WTp WS=41  #8015=0 #1=78.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Upper face ID=28633901
+W#81{ ::WTp WS=42  #8015=0 #1=46.00 #2=326.50  #3=-11.90  #1002=3.00  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+}SIDE
+
+SIDE#5{ 
+}SIDE
+
+SIDE#3{ 
+}SIDE
+
+SIDE#4{ 
+$=Side face ID=28633836
+W#81{ ::WTp WS=7  #8015=0 #1=37.00 #2=9.00  #3=-24.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633838
+W#81{ ::WTp WS=9  #8015=0 #1=328.00 #2=9.00  #3=-24.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633840
+W#81{ ::WTp WS=11  #8015=0 #1=69.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633841
+W#81{ ::WTp WS=12  #8015=0 #1=296.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+}SIDE
+
+SIDE#6{ 
+$=Side face ID=28633830
+W#81{ ::WTp WS=1  #8015=0 #1=37.00 #2=9.00  #3=-24.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633832
+W#81{ ::WTp WS=3  #8015=0 #1=328.00 #2=9.00  #3=-24.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633834
+W#81{ ::WTp WS=5  #8015=0 #1=69.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+$=Side face ID=28633835
+W#81{ ::WTp WS=6  #8015=0 #1=296.00 #2=9.00  #3=-20.00  #1002=7.80  #201=1 #203=ifcase[face;=;1;0;ifcase[face;=;4;ifcase[prgn;=;1;2;1];ifcase[face;=;6;ifcase[prgx;=;1;2;1];0]]] #1001=1 }W
+}SIDE

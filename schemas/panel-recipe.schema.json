@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PanelRecipe",
+  "description": "系統櫃單片板件參數化配方（Web 3D 前端、審單中台、拆單/CNC 引擎共用資料契約）",
+  "type": "object",
+  "required": [
+    "part_id",
+    "part_role",
+    "material_code",
+    "base_shape",
+    "dimensions",
+    "grain",
+    "edge_banding",
+    "features"
+  ],
+  "properties": {
+    "part_id": {
+      "type": "string",
+      "description": "板件唯一識別碼（如 04-1, 17-2）"
+    },
+    "part_name": {
+      "type": "string",
+      "description": "板料名稱（如 DR門板、30MM檯面、頂板、18mm封板）"
+    },
+    "part_role": {
+      "type": "string",
+      "enum": ["carcass", "door", "countertop", "filler", "outsourced", "laminated"],
+      "description": "部位類別：櫃身板 | 門板/抽頭 | 檯面 | 封板/美背/骨料 | 外購品（註：板厚>=25mm 無論類別一律額外進入貼合單）"
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "同規格板件數量"
+    },
+    "material_code": {
+      "type": "string",
+      "description": "板材花色代號（如 ER708, AR1386, ER417, ER928, ER642）"
+    },
+    "base_shape": {
+      "type": "string",
+      "enum": ["rectangle", "circle", "arch", "curved_wall"],
+      "description": "基礎板胚外型"
+    },
+    "dimensions": {
+      "type": "object",
+      "required": ["length", "width", "thickness"],
+      "properties": {
+        "length": { "type": "number", "exclusiveMinimum": 0, "description": "板件局部 Y 軸長度 (mm)；直紋時為順紋長" },
+        "width": { "type": "number", "exclusiveMinimum": 0, "description": "板件局部 X 軸寬度 (mm)；橫紋時為順紋寬" },
+        "thickness": { "type": "number", "exclusiveMinimum": 0, "description": "成品厚度 (mm)，支援 8, 12, 18, 19, 25, 30, 40, 50" }
+      }
+    },
+    "cut_dimensions": {
+      "type": "object",
+      "description": "依封邊扣尺與《提出加大方案》第1頁規則運算後之開料下刀尺寸（不影響表單完成尺寸顯示）",
+      "properties": {
+        "grain_length": { "type": "number", "exclusiveMinimum": 0 },
+        "cross_width": { "type": "number", "exclusiveMinimum": 0 },
+        "is_oversized": { "type": "boolean", "default": false },
+        "oversize_reason": { "type": "string" }
+      }
+    },
+    "grain": {
+      "type": "string",
+      "enum": ["vertical", "horizontal", "none"],
+      "description": "木紋方向（決定表單第一欄順紋尺寸）"
+    },
+    "pattern_match": {
+      "type": "object",
+      "description": "對花設定",
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "group_id": { "type": "string", "description": "同一對花群組 ID，排版時鎖定相鄰" },
+        "sequence": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "edge_banding": {
+      "type": "object",
+      "description": "四邊封邊設定（決定表單外框粗細與開料扣尺）",
+      "required": ["top", "bottom", "left", "right"],
+      "properties": {
+        "top": { "type": "number", "minimum": 0 },
+        "bottom": { "type": "number", "minimum": 0 },
+        "left": { "type": "number", "minimum": 0 },
+        "right": { "type": "number", "minimum": 0 },
+        "post_milling_banding": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否為造型後封P/A（先銑型再手工封邊）"
+        }
+      }
+    },
+    "lamination": {
+      "type": "object",
+      "description": "厚板貼合拆解設定（凡板厚 >= 25mm 一律拆出上下 2 片 8mm 主色子件，備註套板）",
+      "properties": {
+        "is_laminated": { "type": "boolean", "default": false },
+        "face_thickness": { "type": "number", "default": 8 },
+        "face_deduction": { "type": "number", "default": 1, "description": "8mm 子件表單顯示長寬自動扣減量 (mm)" },
+        "cut_allowance": { "type": "number", "default": 20, "description": "貼合套板開料加大餘量 (+20mm)" },
+        "core_source": { "type": "string", "enum": ["offcut_fill", "cut_sheet"], "default": "offcut_fill" }
+      }
+    },
+    "features": {
+      "type": "array",
+      "description": "疊加在板件上的 2D/3D 加工特徵與五金孔位",
+      "items": {
+        "type": "object",
+        "required": ["feature_code", "target", "params"],
+        "properties": {
+          "feature_code": { "type": "string" },
+          "target": {
+            "type": "object",
+            "properties": {
+              "edge": { "type": "string", "enum": ["top", "bottom", "left", "right"] },
+              "corner": { "type": "string", "enum": ["top_left", "top_right", "bottom_left", "bottom_right"] },
+              "face": { "type": "string", "enum": ["front", "back"] }
+            }
+          },
+          "params": { "type": "object" }
+        }
+      }
+    },
+    "remarks": {
+      "type": "object",
+      "description": "系統自動生成備註與審單員人工覆寫分離儲存",
+      "properties": {
+        "auto_remark": { "type": "string" },
+        "manual_override_remark": { "type": "string" }
+      }
+    }
+  }
+}
