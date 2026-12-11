@@ -349,6 +349,11 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
         @page {
           ${printMode === 'roll' ? 'size: 100mm 70mm; margin: 0;' : 'size: A4 portrait; margin: 10mm;'}
         }
+        ${
+          printMode === 'roll'
+            ? `html, body { margin: 0 !important; padding: 0 !important; width: 100mm !important; }`
+            : ''
+        }
         .print-label-card-roll {
           width: 100mm !important;
           height: 70mm !important;
