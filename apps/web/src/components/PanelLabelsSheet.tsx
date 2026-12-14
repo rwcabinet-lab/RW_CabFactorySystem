@@ -353,46 +353,48 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
 
   return (
     <div className="w-full max-w-[1180px] mx-auto print-labels-root">
-      {/* 動態列印 CSS：使用 size: landscape 保留 TSC TE310 Stock 256 (USER 100×70) 並自動切換 dmOrientation=2 (橫向L)，搭配 180° 補償 PDFium 逆時針自動旋轉 */}
+      {/* 動態列印 CSS：不指定 @page size 以保留 TSC TE310 預設 USER(100×70) 縱向(P) 單張進紙，並於 68×98mm 可印區內順時針旋轉 90° 滿版正向輸出 */}
       <style media="print">{`
         @page {
-          size: landscape;
           margin: 0;
         }
         html, body, #root, #root > div, main {
           margin: 0 !important;
           padding: 0 !important;
-          width: 100% !important;
+          width: 68mm !important;
           min-width: 0 !important;
           height: auto !important;
           overflow: visible !important;
         }
         .print-labels-root, .print-labels-list {
-          width: 100% !important;
+          width: 68mm !important;
           max-width: none !important;
           margin: 0 !important;
           padding: 0 !important;
         }
         .print-label-slot {
           display: block !important;
-          width: 100mm !important;
-          height: 69mm !important;
+          width: 68mm !important;
+          height: 98mm !important;
           position: relative !important;
           overflow: hidden !important;
-          margin: 0 auto !important;
+          margin: 0 !important;
           padding: 0 !important;
           box-sizing: border-box !important;
           break-inside: avoid !important;
           page-break-inside: avoid !important;
         }
         .print-label-card-roll {
-          width: 100mm !important;
-          height: 69mm !important;
-          padding: 2mm 3mm 1.5mm 3mm !important;
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: 98mm !important;
+          height: 68mm !important;
+          padding: 2mm 2.5mm 1.5mm 2.5mm !important;
           margin: 0 !important;
           border: none !important;
-          transform-origin: center center !important;
-          transform: rotate(180deg) !important;
+          transform-origin: top left !important;
+          transform: translateX(68mm) rotate(90deg) !important;
         }
         .print-label-break {
           break-after: page !important;
