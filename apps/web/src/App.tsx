@@ -36,7 +36,6 @@ import {
   removePartFromCabinetConfig,
   syncMatingHardwareForCabinet,
 } from './core/cabinetBuilder';
-import { createGoldenQingjinglinOrder } from './core/goldenOrderSeed';
 import { getUnitRawPanels, splitWorkOrder } from './core/orderSplitter';
 import {
   createBlankWorkOrder,
@@ -71,7 +70,7 @@ interface BrowserSaveFileHandle {
 
 export function App() {
   const [order, setOrder] = useState<WorkOrder>(
-    () => loadDraftFromStorage() ?? createGoldenQingjinglinOrder(),
+    () => loadDraftFromStorage() ?? createBlankWorkOrder(),
   );
   const orderRef = useRef<WorkOrder>(order);
   orderRef.current = order;
@@ -1259,22 +1258,6 @@ export function App() {
           onNewProject={handleNewProject}
           onOpenProjectFile={handleOpenProjectFile}
           onSaveProject={handleSaveProject}
-          onLoadGoldenOrder={() => {
-            if (isDirty && !window.confirm('目前專案尚有未儲存變更，確定要載入清景麟基準案嗎？')) {
-              return;
-            }
-            const fresh = createGoldenQingjinglinOrder();
-            setOrder(fresh);
-            resetHistory();
-            setSelectedUnitId('u-01');
-            setSelectedPartId('02-T');
-            setCabinetSceneScope('all_order');
-            setViewMode('cabinet');
-            saveHandleRef.current = null;
-            setActiveFileName(null);
-            setIsDirty(false);
-            setFileNotice('已載入清景麟 20 台基準案');
-          }}
           onOpenFormsPreview={() => setViewMode('forms')}
         />
             <button
