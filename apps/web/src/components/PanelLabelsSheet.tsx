@@ -20,11 +20,16 @@ const LabelDiagramSvg: React.FC<{ label: PanelLabelData }> = ({ label }) => {
   // SVG 画布總寬高 (對應標籤右側約 46mm × 48mm)
   const W = 178;
   const H = 186;
-  // 內框板件矩形
-  const bx = 36;
-  const by = 40;
-  const bw = 96;
-  const bh = 112;
+  // 內框板件矩形（依真實長寬比例縮放，置中於最大可用區域內）
+  const maxBw = 96;
+  const maxBh = 112;
+  const topW = Math.max(1, diagram.topDimMm);
+  const rightH = Math.max(1, diagram.rightDimMm);
+  const scale = Math.min(maxBw / topW, maxBh / rightH);
+  const bw = Math.max(14, Math.round(topW * scale));
+  const bh = Math.max(14, Math.round(rightH * scale));
+  const bx = Math.round(36 + (maxBw - bw) / 2);
+  const by = Math.round(40 + (maxBh - bh) / 2);
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-full select-none overflow-visible">
@@ -165,13 +170,32 @@ const LabelDiagramSvg: React.FC<{ label: PanelLabelData }> = ({ label }) => {
           const dir = h.hingeSide === 'right' ? -1 : 1;
           const edgeX = h.hingeSide === 'right' ? bx + bw : bx;
           return (
-            <polygon
-              key={i}
-              points={`${edgeX},${cy - 3.5} ${edgeX},${cy + 3.5} ${edgeX + dir * 5.5},${cy}`}
-              fill="#ffffff"
-              stroke="#0f172a"
-              strokeWidth="0.9"
-            />
+            <g key={i}>
+              <circle
+                cx={edgeX + dir * 4.5}
+                cy={cy}
+                r={3.2}
+                fill="#ffffff"
+                stroke="#0f172a"
+                strokeWidth="0.9"
+              />
+              <circle
+                cx={edgeX + dir * 2.2}
+                cy={cy - 4.8}
+                r={1.0}
+                fill="#ffffff"
+                stroke="#0f172a"
+                strokeWidth="0.7"
+              />
+              <circle
+                cx={edgeX + dir * 2.2}
+                cy={cy + 4.8}
+                r={1.0}
+                fill="#ffffff"
+                stroke="#0f172a"
+                strokeWidth="0.7"
+              />
+            </g>
           );
         }
         if (h.kind === 'kd_cup') {
@@ -189,18 +213,6 @@ const LabelDiagramSvg: React.FC<{ label: PanelLabelData }> = ({ label }) => {
         }
         return <circle key={i} cx={cx} cy={cy} r={1.1} fill="#0f172a" />;
       })}
-
-      {/* 中央木紋符號（川=直紋 / 三=橫紋） */}
-      <text
-        x={bx + bw / 2}
-        y={by + bh / 2 + 5}
-        textAnchor="middle"
-        fontSize="14"
-        fill="#1e293b"
-        fontFamily="serif"
-      >
-        {diagram.grainMark}
-      </text>
 
       {/* 右下角基準方向 L 型記號 ⌋ */}
       <path
