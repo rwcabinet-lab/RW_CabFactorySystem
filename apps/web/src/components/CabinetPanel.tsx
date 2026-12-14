@@ -36,7 +36,6 @@ import type {
   CabinetCornerJoints,
   CabinetPanelNode,
   CabinetPreset,
-  CabinetShape,
   CabinetZone,
   CabinetZoneBay,
   CarcassAssemblyMode,
@@ -149,13 +148,22 @@ const DimensionControl: React.FC<DimensionControlProps> = ({
   );
 };
 
-function computeZoneLayout(config: CabinetConfig, zones: CabinetZone[]) {
+function computeZoneLayout(
+  config: CabinetConfig,
+  zones: CabinetZone[],
+  panels?: CabinetPanelNode[],
+) {
   const t = config.carcassThicknessMm;
-  const topT = config.topThicknessOverrideMm ?? t;
+  const findT = (partId: string, fallback: number) =>
+    panels?.find((p) => p.recipe.part_id === partId)?.recipe.dimensions.thickness ?? fallback;
+  const leftT = findT('01-L', t);
+  const rightT = findT('01-R', t);
+  const topT = findT('02-T', config.topThicknessOverrideMm ?? t);
+  const bottomT = findT('02-B', t);
   const plinthH = config.isWallHung ? 0 : config.plinthHeightMm;
   const ctT = config.hasCountertop ? config.countertopThicknessMm : 0;
   const bodyH = Math.max(140, config.heightMm - plinthH - ctT);
-  const clearH = Math.max(80, bodyH - topT - t);
+  const clearH = Math.max(80, bodyH - topT - bottomT);
   const dividerTotalT = Math.max(0, zones.length - 1) * t;
   const fixedSum = zones.reduce(
     (sum, item) => sum + (typeof item.heightMm === 'number' ? Math.max(120, item.heightMm) : 0),
@@ -166,7 +174,7 @@ function computeZoneLayout(config: CabinetConfig, zones: CabinetZone[]) {
     autoCount > 0
       ? Math.max(140, Math.round((clearH - dividerTotalT - fixedSum) / autoCount))
       : 0;
-  let cursorY = plinthH + t;
+  let cursorY = plinthH + bottomT;
   const zoneBounds = zones.map((item) => {
     const h =
       typeof item.heightMm === 'number' ? Math.max(120, item.heightMm) : autoHeight;
@@ -174,9 +182,18 @@ function computeZoneLayout(config: CabinetConfig, zones: CabinetZone[]) {
     cursorY += h + t;
     return bound;
   });
-  const innerW = Math.max(40, config.widthMm - 2 * t);
-  const innerD = Math.max(40, config.depthMm);
-  return { t, zoneBounds, innerW, innerD };
+  const innerW = Math.max(40, config.widthMm - leftT - rightT);
+  const innerCenterX = (leftT - rightT) / 2;
+  const backMode = config.backPanelMode ?? (config.hasBackPanel ? 'grooved_8mm' : 'none');
+  const backT = config.backPanelThicknessMm ?? (backMode === 'thick_flush' ? t : 8);
+  const backRearOff = Math.max(
+    0,
+    config.backPanelRearOffsetMm ?? (backMode === 'thick_flush' ? 0 : 18),
+  );
+  const backClearance = backMode === 'none' ? 0 : backRearOff + backT;
+  const innerD = Math.max(40, config.depthMm - backClearance);
+  const centerZ = backClearance / 2;
+  return { t, zoneBounds, innerW, innerCenterX, innerD, centerZ };
 }
 
 export const CabinetPanel: React.FC<CabinetPanelProps> = ({
@@ -249,7 +266,23 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
     onChangeConfig({ ...CABINET_PRESETS[preset].config });
   };
 
-  const zones = config.zones ?? [];
+  const defaultSingleZone: CabinetZone = {
+    id: 'z-default-1',
+    type:
+      config.drawerCount > 0 && config.doorCount === 0
+        ? 'drawers'
+        : config.doorCount === 0
+          ? 'open'
+          : 'doors',
+    heightMm: 'auto',
+    doorCount: config.doorCount === 1 ? 1 : 2,
+    doorStyle: config.doorStyle,
+    drawerCount: config.drawerCount > 0 ? (Math.min(3, config.drawerCount) as 1 | 2 | 3) : 2,
+    shelfCount: config.shelfCount ?? 0,
+    fixedShelfCount: config.fixedShelfCount ?? 0,
+    pinRowMode: config.shelfCount > 0 ? 'per_shelf' : 'zone_fill',
+  };
+  const zones = config.zones && config.zones.length > 0 ? config.zones : [defaultSingleZone];
 
   useEffect(() => {
     if (highlightTarget?.kind !== 'zone') return;
@@ -262,7 +295,11 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
       onSelectHighlight?.(null);
       return;
     }
-    const { t, zoneBounds, innerW, innerD } = computeZoneLayout(config, zones);
+    const { t, zoneBounds, innerW, innerCenterX, innerD, centerZ } = computeZoneLayout(
+      config,
+      zones,
+      panels,
+    );
     const z = zones[zoneIdx];
     const zb = zoneBounds[zoneIdx];
     const divCount =
@@ -274,12 +311,13 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
     const bayW = Math.max(40, (innerW - divCount * t) / bayCount);
     const nextInnerW = bayCount > 1 ? bayW : innerW;
     const centerX =
-      bayCount > 1 ? -innerW / 2 + safeBayIdx * (bayW + t) + bayW / 2 : 0;
+      innerCenterX + (bayCount > 1 ? -innerW / 2 + safeBayIdx * (bayW + t) + bayW / 2 : 0);
 
     const changed =
       highlightTarget.zoneIndex !== zoneIdx ||
       (highlightTarget.bayIndex ?? 0) !== safeBayIdx ||
       Math.abs((highlightTarget.centerX ?? 0) - centerX) > 0.01 ||
+      Math.abs((highlightTarget.centerZ ?? 0) - centerZ) > 0.01 ||
       Math.abs(highlightTarget.bottomY - zb.bottomY) > 0.01 ||
       Math.abs(highlightTarget.height - zb.height) > 0.01 ||
       Math.abs(highlightTarget.innerW - nextInnerW) > 0.01 ||
@@ -291,41 +329,14 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
         zoneIndex: zoneIdx,
         bayIndex: safeBayIdx,
         centerX,
+        centerZ,
         bottomY: zb.bottomY,
         height: zb.height,
         innerW: nextInnerW,
         innerD,
       });
     }
-  }, [config, zones, highlightTarget, onSelectHighlight]);
-
-  const enableZones = () => {
-    onChangeConfig({
-      ...config,
-      zones: [
-        {
-          id: `z-${Date.now().toString(36)}-1`,
-          type: 'doors',
-          heightMm: Math.max(300, Math.round((config.heightMm - config.plinthHeightMm) * 0.5)),
-          doorCount: config.doorCount === 1 ? 1 : 2,
-          doorStyle: config.doorStyle,
-          drawerCount: 2,
-          shelfCount: 1,
-          pinRowMode: 'zone_fill',
-        },
-        {
-          id: `z-${Date.now().toString(36)}-2`,
-          type: 'doors',
-          heightMm: 'auto',
-          doorCount: config.doorCount === 1 ? 1 : 2,
-          doorStyle: 'alu_glass',
-          drawerCount: 1,
-          shelfCount: 1,
-          pinRowMode: 'zone_fill',
-        },
-      ],
-    });
-  };
+  }, [config, zones, panels, highlightTarget, onSelectHighlight]);
 
   const addTopZone = () => {
     const nextZone: CabinetZone = {
@@ -483,11 +494,12 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
   };
 
   const removeZone = (id: string) => {
+    if (zones.length <= 1) return;
     const next = zones.filter((z) => z.id !== id);
     if (highlightTarget?.kind === 'zone' && highlightTarget.zoneId === id) {
       onSelectHighlight?.(null);
     }
-    onChangeConfig({ ...config, zones: next.length > 0 ? next : undefined });
+    onChangeConfig({ ...config, zones: next });
   };
 
   const accessoriesBom = calculateCabinetAccessoriesBom(panels, config);
@@ -756,26 +768,9 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
 
         {/* Structure options */}
         <section className="space-y-3 border-t border-slate-800 pt-4">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-            櫃體結構配置
-          </div>
-
           <div className="grid grid-cols-2 gap-2">
-            <label className="space-y-1">
-              <span className="text-slate-400 block">櫃體幾何型態</span>
-              <select
-                value={config.cabinetShape}
-                onChange={(e) => update('cabinetShape', e.target.value as CabinetShape)}
-                className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5 text-slate-200"
-              >
-                <option value="standard">標準直櫃</option>
-                <option value="l_corner">L 型轉角櫃</option>
-                <option value="diagonal_corner">五角斜角櫃</option>
-              </select>
-            </label>
-
-            {config.cabinetShape !== 'standard' ? (
-              <label className="space-y-1">
+            {config.cabinetShape !== 'standard' && (
+              <label className="col-span-2 space-y-1">
                 <span className="text-slate-400 block">轉角翼深 (mm)</span>
                 <input
                   type="number"
@@ -787,62 +782,9 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                   className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5 font-mono text-slate-200"
                 />
               </label>
-            ) : (
-              <label className="space-y-1">
-                <span className="text-slate-400 block">抽屜組數</span>
-                <select
-                  value={config.drawerCount}
-                  onChange={(e) => update('drawerCount', Number(e.target.value))}
-                  className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5 text-slate-200"
-                >
-                  <option value={0}>無抽屜</option>
-                  <option value={1}>1 抽 (配滑軌)</option>
-                  <option value={2}>2 抽 (配滑軌)</option>
-                  <option value={3}>3 抽 (配滑軌)</option>
-                </select>
-              </label>
             )}
 
-            <label className="space-y-1">
-              <span className="text-slate-400 block">櫃身板厚</span>
-              <select
-                value={config.carcassThicknessMm}
-                onChange={(e) => update('carcassThicknessMm', Number(e.target.value) as 18 | 19 | 25)}
-                className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5 text-slate-200"
-              >
-                <option value={18}>18 mm</option>
-                <option value={19}>19 mm (深壓紋)</option>
-                <option value={25}>25 mm (貼合)</option>
-              </select>
-            </label>
-
-            <label className="space-y-1">
-              <span className="text-slate-400 block">桶身組裝結構</span>
-              <select
-                value={config.assemblyMode ?? 'side_bound'}
-                onChange={(e) => {
-                  const mode = e.target.value as CarcassAssemblyMode;
-                  const cornerMode: CornerJointMode =
-                    mode === 'top_bottom_overlay' ? 'horiz_over' : 'side_over';
-                  onChangeConfig({
-                    ...config,
-                    assemblyMode: mode,
-                    cornerJoints: {
-                      topLeft: cornerMode,
-                      topRight: cornerMode,
-                      bottomLeft: cornerMode,
-                      bottomRight: cornerMode,
-                    },
-                  });
-                }}
-                className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5 text-slate-200"
-              >
-                <option value="side_bound">側蓋頂底 (全4角)</option>
-                <option value="top_bottom_overlay">頂底蓋側 (全4角)</option>
-              </select>
-            </label>
-
-            {/* 2x2 四角落個別蓋法切換 */}
+            {/* 2x2 四角落個別蓋法切換（桶身組裝結構唯一來源） */}
             {(() => {
               const fallback: CornerJointMode =
                 (config.assemblyMode ?? 'side_bound') === 'top_bottom_overlay'
@@ -853,6 +795,28 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 topRight: config.cornerJoints?.topRight ?? fallback,
                 bottomLeft: config.cornerJoints?.bottomLeft ?? fallback,
                 bottomRight: config.cornerJoints?.bottomRight ?? fallback,
+              };
+              const isAllHoriz =
+                cj.topLeft === 'horiz_over' &&
+                cj.topRight === 'horiz_over' &&
+                cj.bottomLeft === 'horiz_over' &&
+                cj.bottomRight === 'horiz_over';
+              const toggleAllCorners = () => {
+                const nextMode: CarcassAssemblyMode = isAllHoriz
+                  ? 'side_bound'
+                  : 'top_bottom_overlay';
+                const nextCornerMode: CornerJointMode =
+                  nextMode === 'top_bottom_overlay' ? 'horiz_over' : 'side_over';
+                onChangeConfig({
+                  ...config,
+                  assemblyMode: nextMode,
+                  cornerJoints: {
+                    topLeft: nextCornerMode,
+                    topRight: nextCornerMode,
+                    bottomLeft: nextCornerMode,
+                    bottomRight: nextCornerMode,
+                  },
+                });
               };
               const toggleCorner = (key: keyof CabinetCornerJoints) => {
                 const nextCorner: CornerJointMode =
@@ -877,7 +841,14 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 <div className="col-span-2 p-2 rounded-md bg-slate-800/50 border border-slate-700/70 space-y-1.5">
                   <div className="flex items-center justify-between text-[10px] text-slate-400">
                     <span>四角個別蓋法 (點擊切換)</span>
-                    <span className="text-sky-400">頂底蓋側 / 側蓋頂底</span>
+                    <button
+                      type="button"
+                      onClick={toggleAllCorners}
+                      className="text-sky-400 hover:text-sky-300 hover:underline font-medium"
+                      title="一鍵切換全 4 角蓋法"
+                    >
+                      {isAllHoriz ? '全切換為側蓋頂底' : '全切換為頂底蓋側'}
+                    </button>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
                     {corners.map((c) => {
@@ -1288,38 +1259,22 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
               <span className="text-[11px] font-medium uppercase tracking-wider text-amber-400">
                 垂直分區堆疊（由上而下）
               </span>
-              {zones.length === 0 ? (
-                <button
-                  type="button"
-                  onClick={enableZones}
-                  className="px-2 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/50 text-sky-200 text-[10px] flex items-center gap-1"
-                >
-                  <Plus className="w-3 h-3" />
-                  啟用上下多區
-                </button>
-              ) : (
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={addTopZone}
-                    className="px-2 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/50 text-sky-200 text-[10px] flex items-center gap-0.5"
-                  >
-                    <Plus className="w-3 h-3" />
-                    加分區
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => update('zones', undefined)}
-                    className="px-1.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-400 text-[10px]"
-                  >
-                    取消
-                  </button>
-                </div>
-              )}
+              <button
+                type="button"
+                onClick={addTopZone}
+                className="px-2 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/50 text-sky-200 text-[10px] flex items-center gap-0.5"
+              >
+                <Plus className="w-3 h-3" />
+                加分區
+              </button>
             </div>
 
-            {zones.length > 0 && (() => {
-              const { t, zoneBounds, innerW, innerD } = computeZoneLayout(config, zones);
+            {(() => {
+              const { t, zoneBounds, innerW, innerCenterX, innerD, centerZ } = computeZoneLayout(
+                config,
+                zones,
+                panels,
+              );
               const totalVisualH = Math.max(1, zoneBounds.reduce((s, b) => s + b.height, 0));
 
               const activeZoneIdx =
@@ -1346,7 +1301,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 const bayCount = divCount + 1;
                 const bayW = Math.max(40, (innerW - divCount * t) / bayCount);
                 const centerX =
-                  bayCount > 1 ? -innerW / 2 + bayIdx * (bayW + t) + bayW / 2 : 0;
+                  innerCenterX + (bayCount > 1 ? -innerW / 2 + bayIdx * (bayW + t) + bayW / 2 : 0);
                 const isSame =
                   highlightTarget?.kind === 'zone' &&
                   highlightTarget.zoneId === z.id &&
@@ -1360,6 +1315,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                         zoneIndex: zoneIdx,
                         bayIndex: bayIdx,
                         centerX,
+                        centerZ,
                         bottomY: zb.bottomY,
                         height: zb.height,
                         innerW: bayCount > 1 ? bayW : innerW,

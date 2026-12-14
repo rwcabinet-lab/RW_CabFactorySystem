@@ -612,10 +612,36 @@ export function App() {
           JSON.stringify(next.hardware_groups ?? []) ||
         JSON.stringify(prevBuilt?.dimensions) !== JSON.stringify(next.dimensions);
 
+      const thicknessChanged =
+        prevBuilt?.dimensions.thickness !== next.dimensions.thickness &&
+        (next.part_id === '01-L' ||
+          next.part_id === '01-R' ||
+          next.part_id === '02-T' ||
+          next.part_id === '02-B');
+
       const nextOverrides: Record<string, PanelRecipe> = {
         ...(u.panelOverrides ?? {}),
         [next.part_id]: next,
       };
+
+      if (thicknessChanged) {
+        for (const k of Object.keys(nextOverrides)) {
+          if (
+            k === '01-L' ||
+            k === '01-R' ||
+            k === '02-T' ||
+            k === '02-B' ||
+            k.startsWith('02-M') ||
+            k.startsWith('02-Z') ||
+            k.startsWith('03-Z')
+          ) {
+            nextOverrides[k] = {
+              ...nextOverrides[k],
+              hardware_groups: undefined,
+            };
+          }
+        }
+      }
 
       if (hwOrSizeChanged && u.cabinetConfig) {
         applyMatingHardwareUpdates(

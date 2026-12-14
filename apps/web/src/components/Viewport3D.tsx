@@ -39,6 +39,7 @@ export type MachiningHighlightTarget =
       zoneIndex: number;
       bayIndex?: number;
       centerX?: number;
+      centerZ?: number;
       bottomY: number;
       height: number;
       innerW: number;
@@ -1888,7 +1889,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
         zMesh.position.set(
           unitCx + (highlightTarget.centerX ?? 0),
           highlightTarget.bottomY + highlightTarget.height / 2,
-          unitCz,
+          unitCz + (highlightTarget.centerZ ?? 0),
         );
         zMesh.renderOrder = 998;
         rootGroup.add(zMesh);

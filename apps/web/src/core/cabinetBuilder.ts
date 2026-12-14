@@ -550,8 +550,11 @@ function mergeExistingFeatures(
       ? base.dimensions
       : prev.custom_dimensions
         ? prev.dimensions
-        : base.dimensions,
+        : prev.custom_thickness
+          ? { ...base.dimensions, thickness: prev.dimensions.thickness }
+          : base.dimensions,
     custom_dimensions: isAuxiliary ? false : prev.custom_dimensions,
+    custom_thickness: isAuxiliary ? false : prev.custom_thickness,
     position_offset_mm: isAuxiliary ? undefined : prev.position_offset_mm,
     features: prev.features,
     groove_code: 'groove_code' in prev ? prev.groove_code : base.groove_code,
@@ -669,11 +672,18 @@ export function buildCabinetPanels(
   const bodyH = Math.max(140, cfg.heightMm - plinthH - ctT);
   const bodyBottomY = plinthH;
 
-  const topT = cfg.topThicknessOverrideMm ?? t;
-  const bottomT = t;
+  const getOverrideThickness = (partId: string, fallback: number): number => {
+    const ov = existingOverrides?.get(partId);
+    return ov?.custom_thickness ? ov.dimensions.thickness : fallback;
+  };
+  const leftT = getOverrideThickness('01-L', t);
+  const rightT = getOverrideThickness('01-R', t);
+  const topT = getOverrideThickness('02-T', cfg.topThicknessOverrideMm ?? t);
+  const bottomT = getOverrideThickness('02-B', t);
   const isOverlay = assemblyMode === 'top_bottom_overlay';
 
-  const innerW = Math.max(40, W - 2 * t);
+  const innerW = Math.max(40, W - leftT - rightT);
+  const innerCenterX = (leftT - rightT) / 2;
   // 頂板與底板正常與左右側板同深 D（不因嵌溝背板而縮短 8mm）
   const innerD = D;
   const bodyCenterZ = 0;
@@ -1320,7 +1330,7 @@ export function buildCabinetPanels(
     part_role: 'carcass',
     material_code: cfg.carcassMaterialCode,
     base_shape: 'rectangle',
-    dimensions: { length: leftSideH, width: leftSideD, thickness: t },
+    dimensions: { length: leftSideH, width: leftSideD, thickness: leftT },
     grain: 'vertical',
     groove_code:
       backMode === 'grooved_8mm' && leftBottomExt === 0 ? '8' : undefined,
@@ -1341,7 +1351,7 @@ export function buildCabinetPanels(
   nodes.push({
     label: '左側板',
     positionMm: [
-      -W / 2 + t / 2,
+      -W / 2 + leftT / 2,
       leftBottomY + leftCoreH / 2 - leftBottomExt / 2,
       -leftRearExt / 2,
     ],
@@ -1364,7 +1374,7 @@ export function buildCabinetPanels(
     part_role: 'carcass',
     material_code: cfg.carcassMaterialCode,
     base_shape: 'rectangle',
-    dimensions: { length: rightSideH, width: rightSideD, thickness: t },
+    dimensions: { length: rightSideH, width: rightSideD, thickness: rightT },
     grain: 'vertical',
     groove_code:
       backMode === 'grooved_8mm' && rightBottomExt === 0 ? '8' : undefined,
@@ -1387,7 +1397,7 @@ export function buildCabinetPanels(
   nodes.push({
     label: isCorner ? '右側板 (轉角翼)' : '右側板',
     positionMm: [
-      W / 2 - t / 2,
+      W / 2 - rightT / 2,
       rightBottomY + rightCoreH / 2 - rightBottomExt / 2,
       isCorner ? -D / 2 + armD / 2 : -rightRearExt / 2,
     ],
@@ -1396,8 +1406,8 @@ export function buildCabinetPanels(
   });
 
   // 3. 底板 & 4. 頂板（支援四角落個別設定 側蓋頂底 / 頂底蓋側）
-  const botLeftX = -W / 2 + (blHoriz ? -(ext.bottomLeft ?? 0) : t);
-  const botRightX = W / 2 + (brHoriz ? (ext.bottomRight ?? 0) : -t);
+  const botLeftX = -W / 2 + (blHoriz ? -(ext.bottomLeft ?? 0) : leftT);
+  const botRightX = W / 2 + (brHoriz ? (ext.bottomRight ?? 0) : -rightT);
   const bottomW = Math.max(40, botRightX - botLeftX);
   const bottomCenterX = (botLeftX + botRightX) / 2;
   const bottomD =
@@ -1441,12 +1451,13 @@ export function buildCabinetPanels(
     extMm: number,
   ): HardwarePlacementGroup => {
     if (isHorizOver) {
+      const sideT = edge === 'left' ? leftT : rightT;
       const grp = applyJointHoleParams(createDefaultHardwareGroup(jointSideKind, base, edge), {
         face,
       });
       return {
         ...grp,
-        params: { ...grp.params, col_x: t / 2 + extMm },
+        params: { ...grp.params, col_x: sideT / 2 + extMm },
       };
     }
     return applyJointHoleParams(createDefaultHardwareGroup(jointHorizKind, base, edge), {
@@ -1528,8 +1539,8 @@ export function buildCabinetPanels(
     recipe: mergeExistingFeatures(bottomBase, existingOverrides),
   });
 
-  const topLeftX = -W / 2 + (tlHoriz ? -(ext.topLeft ?? 0) : t);
-  const topRightX = W / 2 + (trHoriz ? (ext.topRight ?? 0) : -t);
+  const topLeftX = -W / 2 + (tlHoriz ? -(ext.topLeft ?? 0) : leftT);
+  const topRightX = W / 2 + (trHoriz ? (ext.topRight ?? 0) : -rightT);
   const topW = Math.max(40, topRightX - topLeftX);
   const topCenterX = (topLeftX + topRightX) / 2;
   const topD =
@@ -1664,7 +1675,7 @@ export function buildCabinetPanels(
       ];
       nodes.push({
         label: `中橫固定板 #${idx + 1}`,
-        positionMm: [0, bodyBottomY + divLocalY, fixedShelfZ],
+        positionMm: [innerCenterX, bodyBottomY + divLocalY, fixedShelfZ],
         rotationRad: [-Math.PI / 2, 0, 0],
         recipe: mergeExistingFeatures(divBase, existingOverrides),
       });
@@ -1676,7 +1687,7 @@ export function buildCabinetPanels(
       const shelfY = bodyBottomY + bottomT + ((i + 1) * clearH) / (cfg.shelfCount + 1);
       nodes.push({
         label: `活隔 #${i + 1}`,
-        positionMm: [0, shelfY, shelfZ],
+        positionMm: [innerCenterX, shelfY, shelfZ],
         rotationRad: [-Math.PI / 2, 0, 0],
         recipe: mergeExistingFeatures(
           {
@@ -2023,7 +2034,7 @@ export function buildCabinetPanels(
         // (a) 中立板（背面 back 朝 -X 左格、正面 front 朝 +X 右格）
         const vCamFace: 'front' | 'back' = z.dividerCamSide === 'left' ? 'back' : 'front';
         for (let di = 0; di < zDivCount; di++) {
-          const divX = -innerW / 2 + (di + 1) * bayW + di * t + t / 2;
+          const divX = innerCenterX - innerW / 2 + (di + 1) * bayW + di * t + t / 2;
           const vBase: PanelRecipe = {
             part_id: `02-Z${zIdx}-V${di + 1}`,
             part_name:
@@ -2132,7 +2143,7 @@ export function buildCabinetPanels(
 
         // (b) 固隔 & (c) 活隔（依各子格獨立設定）
         resolvedBays.forEach((bay, ci) => {
-          const bayCenterX = -innerW / 2 + ci * (bayW + t) + bayW / 2;
+          const bayCenterX = innerCenterX - innerW / 2 + ci * (bayW + t) + bayW / 2;
           const bPinMode = bay.pinRowMode ?? 'per_shelf';
           const bPinSpec = resolveZonePinSpec(bay, rz.height, jFront, jRear);
           const bFixedCount = Math.max(0, Math.min(5, Math.round(bay.fixedShelfCount ?? 0)));
@@ -2250,11 +2261,11 @@ export function buildCabinetPanels(
         for (let ci = 0; ci < bayCountForDoors; ci++) {
           const bay = resolveZoneBay(z, ci);
           const bayType = bay.type ?? (z.type === 'open' ? 'open' : z.type === 'drawers' ? 'drawers' : 'doors');
-          const bayLeftInnerX = -innerW / 2 + ci * (bayW + t);
+          const bayLeftInnerX = innerCenterX - innerW / 2 + ci * (bayW + t);
           const bayRightInnerX = bayLeftInnerX + bayW;
-          const leftOut = ci === 0 ? (isInset ? -2 : t - outerInset) : (isInset ? -2 : t / 2 - gap / 2);
+          const leftOut = ci === 0 ? (isInset ? -2 : leftT - outerInset) : (isInset ? -2 : t / 2 - gap / 2);
           const rightOut =
-            ci === bayCountForDoors - 1 ? (isInset ? -2 : t - outerInset) : (isInset ? -2 : t / 2 - gap / 2);
+            ci === bayCountForDoors - 1 ? (isInset ? -2 : rightT - outerInset) : (isInset ? -2 : t / 2 - gap / 2);
           const baySpanX = bayW + leftOut + rightOut;
           const baySpanCenterX = (bayLeftInnerX - leftOut + (bayRightInnerX + rightOut)) / 2;
 

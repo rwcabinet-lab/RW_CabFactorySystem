@@ -510,11 +510,17 @@ function computeFrontRearPositions(
   frontOffset: number,
   rearOffset: number,
   dowelSpacing: number,
+  swapDowel = false,
 ): { mainPositions: number[]; dowelPositions: number[] } {
-  const mainFront = frontOffset;
-  const dowelFront = frontOffset + dowelSpacing;
-  const mainRear = spanLen - rearOffset;
-  const dowelRear = spanLen - rearOffset - dowelSpacing;
+  const outerFront = frontOffset;
+  const innerFront = frontOffset + dowelSpacing;
+  const outerRear = spanLen - rearOffset;
+  const innerRear = spanLen - rearOffset - dowelSpacing;
+
+  const mainFront = swapDowel ? innerFront : outerFront;
+  const dowelFront = swapDowel ? outerFront : innerFront;
+  const mainRear = swapDowel ? innerRear : outerRear;
+  const dowelRear = swapDowel ? outerRear : innerRear;
 
   if (spanLen < 180) {
 
@@ -602,6 +608,7 @@ export function expandHardwareHoles(recipe: PanelRecipe): ExpandedDrillHole[] {
           frontOff,
           rearOff,
           spacing,
+          (p.swap_dowel ?? 0) !== 0,
         );
         const enableMain = (p.enable_main ?? 1) !== 0;
         const enableDowel = (p.enable_dowel ?? 1) !== 0;
@@ -715,6 +722,7 @@ export function expandHardwareHoles(recipe: PanelRecipe): ExpandedDrillHole[] {
           frontOff,
           rearOff,
           spacing,
+          (p.swap_dowel ?? 0) !== 0,
         );
         const enableMain = (p.enable_main ?? 1) !== 0;
         const enableDowel = (p.enable_dowel ?? 1) !== 0;

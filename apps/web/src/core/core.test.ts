@@ -1973,4 +1973,52 @@ describe('Phase 2: Virtual Carcass Replacement, B261117024 CNC Rules & Transcode
     expect(dlDoor.diagram.holes.some((h) => h.kind === 'hinge' && h.hingeSide === 'right')).toBe(true);
     expect(drDoor.diagram.holes.some((h) => h.kind === 'hinge' && h.hingeSide === 'left')).toBe(true);
   });
+
+  it('supports per-panel custom_thickness without locking length/width and recalculates inner carcass span', () => {
+    const baseCfg = {
+      ...CABINET_PRESETS.base_double_door.config,
+      widthMm: 800,
+      heightMm: 720,
+      depthMm: 560,
+      carcassThicknessMm: 18 as const,
+      hasCountertop: false,
+      plinthHeightMm: 100,
+    };
+    const basePanels = buildCabinetPanels(baseCfg);
+    const leftBase = basePanels.find((n) => n.recipe.part_id === '01-L')!.recipe;
+    const topBase = basePanels.find((n) => n.recipe.part_id === '02-T')!.recipe;
+
+    const overrides = new Map<string, PanelRecipe>([
+      [
+        '01-L',
+        {
+          ...leftBase,
+          custom_thickness: true,
+          dimensions: { ...leftBase.dimensions, thickness: 25 },
+        },
+      ],
+      [
+        '02-T',
+        {
+          ...topBase,
+          custom_thickness: true,
+          dimensions: { ...topBase.dimensions, thickness: 25 },
+        },
+      ],
+    ]);
+
+    const resizedCfg = { ...baseCfg, widthMm: 900, heightMm: 820 };
+    const nextPanels = buildCabinetPanels(resizedCfg, overrides);
+    const nextLeft = nextPanels.find((n) => n.recipe.part_id === '01-L')!.recipe;
+    const nextTop = nextPanels.find((n) => n.recipe.part_id === '02-T')!.recipe;
+    const nextBottom = nextPanels.find((n) => n.recipe.part_id === '02-B')!.recipe;
+
+    // Thickness override is preserved while length/width track the resized cabinet
+    expect(nextLeft.dimensions.thickness).toBe(25);
+    expect(nextLeft.dimensions.length).toBe(820 - 100);
+    expect(nextTop.dimensions.thickness).toBe(25);
+    // Inner width shrinks by 25 + 18 = 43mm => 900 - 43 = 857mm
+    expect(nextBottom.dimensions.width).toBe(900 - 25 - 18);
+    expect(nextTop.dimensions.width).toBe(900 - 25 - 18);
+  });
 });

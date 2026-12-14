@@ -238,6 +238,7 @@ export interface PanelRecipe {
   exclude_from_door_sheet?: boolean;
   /** 是否由單板模式手動拖曳或輸入覆寫了單板尺寸 */
   custom_dimensions?: boolean;
+  custom_thickness?: boolean;
   /** 單板於 3D 世界座標的手動微調位置偏移量 [dx, dy, dz] (mm，隨專案檔同步保存) */
   position_offset_mm?: [number, number, number];
   grain: GrainDirection;

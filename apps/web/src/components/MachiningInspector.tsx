@@ -956,6 +956,21 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                             />
                             <span>木榫孔</span>
                           </label>
+                          <label className="flex items-center gap-1.5 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={(grp.params.swap_dowel ?? 0) !== 0}
+                              onChange={(e) =>
+                                handleUpdateHardwareParam(
+                                  grp.id,
+                                  'swap_dowel',
+                                  e.target.checked ? 1 : 0,
+                                )
+                              }
+                              className="accent-emerald-500"
+                            />
+                            <span>KD/木榫對調</span>
+                          </label>
                         </div>
                       )}
 
@@ -1252,12 +1267,29 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-slate-400 block">板厚 (mm)</span>
+                  <span className="text-slate-400 flex items-center justify-between">
+                    <span>板厚 (mm)</span>
+                    {recipe.custom_thickness && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onUpdateRecipe({
+                            ...recipe,
+                            custom_thickness: false,
+                          })
+                        }
+                        className="text-[9px] text-sky-400 hover:underline"
+                      >
+                        恢復預設
+                      </button>
+                    )}
+                  </span>
                   <select
                     value={recipe.dimensions.thickness}
                     onChange={(e) =>
                       onUpdateRecipe({
                         ...recipe,
+                        custom_thickness: true,
                         dimensions: {
                           ...recipe.dimensions,
                           thickness: Number(e.target.value),
