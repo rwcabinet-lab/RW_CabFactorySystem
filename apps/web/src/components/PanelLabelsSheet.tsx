@@ -2,7 +2,6 @@ import React, { useEffect, useId, useMemo, useState } from 'react';
 import { CheckSquare, Printer, Square, Tag } from 'lucide-react';
 import {
   buildOrderLabels,
-  type LabelPrintMode,
   type PanelLabelData,
 } from '../core/labelSpec';
 import type { WorkOrder } from '../core/types';
