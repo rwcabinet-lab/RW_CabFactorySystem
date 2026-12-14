@@ -149,6 +149,36 @@ const DimensionControl: React.FC<DimensionControlProps> = ({
   );
 };
 
+function computeZoneLayout(config: CabinetConfig, zones: CabinetZone[]) {
+  const t = config.carcassThicknessMm;
+  const topT = config.topThicknessOverrideMm ?? t;
+  const plinthH = config.isWallHung ? 0 : config.plinthHeightMm;
+  const ctT = config.hasCountertop ? config.countertopThicknessMm : 0;
+  const bodyH = Math.max(140, config.heightMm - plinthH - ctT);
+  const clearH = Math.max(80, bodyH - topT - t);
+  const dividerTotalT = Math.max(0, zones.length - 1) * t;
+  const fixedSum = zones.reduce(
+    (sum, item) => sum + (typeof item.heightMm === 'number' ? Math.max(120, item.heightMm) : 0),
+    0,
+  );
+  const autoCount = zones.filter((item) => item.heightMm === 'auto').length;
+  const autoHeight =
+    autoCount > 0
+      ? Math.max(140, Math.round((clearH - dividerTotalT - fixedSum) / autoCount))
+      : 0;
+  let cursorY = plinthH + t;
+  const zoneBounds = zones.map((item) => {
+    const h =
+      typeof item.heightMm === 'number' ? Math.max(120, item.heightMm) : autoHeight;
+    const bound = { bottomY: cursorY, height: h };
+    cursorY += h + t;
+    return bound;
+  });
+  const innerW = Math.max(40, config.widthMm - 2 * t);
+  const innerD = Math.max(40, config.depthMm);
+  return { t, zoneBounds, innerW, innerD };
+}
+
 export const CabinetPanel: React.FC<CabinetPanelProps> = ({
   config,
   panels,
@@ -220,6 +250,55 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
   };
 
   const zones = config.zones ?? [];
+
+  useEffect(() => {
+    if (highlightTarget?.kind !== 'zone') return;
+    if (config.cabinetShape !== 'standard' || zones.length === 0) {
+      onSelectHighlight?.(null);
+      return;
+    }
+    const zoneIdx = zones.findIndex((z) => z.id === highlightTarget.zoneId);
+    if (zoneIdx < 0) {
+      onSelectHighlight?.(null);
+      return;
+    }
+    const { t, zoneBounds, innerW, innerD } = computeZoneLayout(config, zones);
+    const z = zones[zoneIdx];
+    const zb = zoneBounds[zoneIdx];
+    const divCount =
+      z.type === 'drawers'
+        ? 0
+        : Math.max(0, Math.min(3, Math.round(z.verticalDividerCount ?? 0)));
+    const bayCount = divCount + 1;
+    const safeBayIdx = Math.max(0, Math.min(bayCount - 1, highlightTarget.bayIndex ?? 0));
+    const bayW = Math.max(40, (innerW - divCount * t) / bayCount);
+    const nextInnerW = bayCount > 1 ? bayW : innerW;
+    const centerX =
+      bayCount > 1 ? -innerW / 2 + safeBayIdx * (bayW + t) + bayW / 2 : 0;
+
+    const changed =
+      highlightTarget.zoneIndex !== zoneIdx ||
+      (highlightTarget.bayIndex ?? 0) !== safeBayIdx ||
+      Math.abs((highlightTarget.centerX ?? 0) - centerX) > 0.01 ||
+      Math.abs(highlightTarget.bottomY - zb.bottomY) > 0.01 ||
+      Math.abs(highlightTarget.height - zb.height) > 0.01 ||
+      Math.abs(highlightTarget.innerW - nextInnerW) > 0.01 ||
+      Math.abs(highlightTarget.innerD - innerD) > 0.01;
+
+    if (changed) {
+      onSelectHighlight?.({
+        ...highlightTarget,
+        zoneIndex: zoneIdx,
+        bayIndex: safeBayIdx,
+        centerX,
+        bottomY: zb.bottomY,
+        height: zb.height,
+        innerW: nextInnerW,
+        innerD,
+      });
+    }
+  }, [config, zones, highlightTarget, onSelectHighlight]);
+
   const enableZones = () => {
     onChangeConfig({
       ...config,
@@ -1240,32 +1319,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
             </div>
 
             {zones.length > 0 && (() => {
-              const t = config.carcassThicknessMm;
-              const topT = config.topThicknessOverrideMm ?? t;
-              const plinthH = config.isWallHung ? 0 : config.plinthHeightMm;
-              const ctT = config.hasCountertop ? config.countertopThicknessMm : 0;
-              const bodyH = Math.max(140, config.heightMm - plinthH - ctT);
-              const clearH = Math.max(80, bodyH - topT - t);
-              const dividerTotalT = Math.max(0, zones.length - 1) * t;
-              const fixedSum = zones.reduce(
-                (sum, item) => sum + (typeof item.heightMm === 'number' ? Math.max(120, item.heightMm) : 0),
-                0,
-              );
-              const autoCount = zones.filter((item) => item.heightMm === 'auto').length;
-              const autoHeight =
-                autoCount > 0
-                  ? Math.max(140, Math.round((clearH - dividerTotalT - fixedSum) / autoCount))
-                  : 0;
-              let cursorY = plinthH + t;
-              const zoneBounds = zones.map((item) => {
-                const h =
-                  typeof item.heightMm === 'number' ? Math.max(120, item.heightMm) : autoHeight;
-                const bound = { bottomY: cursorY, height: h };
-                cursorY += h + t;
-                return bound;
-              });
-              const innerW = Math.max(40, config.widthMm - 2 * t);
-              const innerD = Math.max(40, config.depthMm);
+              const { t, zoneBounds, innerW, innerD } = computeZoneLayout(config, zones);
               const totalVisualH = Math.max(1, zoneBounds.reduce((s, b) => s + b.height, 0));
 
               const activeZoneIdx =

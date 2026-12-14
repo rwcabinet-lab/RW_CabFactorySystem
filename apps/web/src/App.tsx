@@ -862,6 +862,8 @@ export function App() {
         nextCfg.heightMm !== prevCfg.heightMm ||
         nextCfg.depthMm !== prevCfg.depthMm ||
         nextCfg.plinthHeightMm !== prevCfg.plinthHeightMm ||
+        nextCfg.carcassThicknessMm !== prevCfg.carcassThicknessMm ||
+        nextCfg.topThicknessOverrideMm !== prevCfg.topThicknessOverrideMm ||
         nextCfg.assemblyMode !== prevCfg.assemblyMode ||
         JSON.stringify(nextCfg.cornerJoints) !== JSON.stringify(prevCfg.cornerJoints) ||
         nextCfg.hasCountertop !== prevCfg.hasCountertop ||
@@ -878,9 +880,10 @@ export function App() {
         const cleaned: Record<string, PanelRecipe> = {};
         for (const [k, v] of Object.entries(nextOverrides)) {
           const isZoneAffectedPart =
-            zonesChanged &&
+            (zonesChanged || structureOrSizeChanged) &&
             (k === '01-L' ||
               k === '01-R' ||
+              k.startsWith('02-M') ||
               k.startsWith('02-Z') ||
               k.startsWith('03-Z') ||
               k.startsWith('06-Z') ||
