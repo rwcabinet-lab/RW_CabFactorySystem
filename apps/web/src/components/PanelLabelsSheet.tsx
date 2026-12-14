@@ -231,15 +231,16 @@ const SinglePanelLabelCard: React.FC<{
   const breakClass = isLast ? '' : 'print-label-break';
 
   return (
-    <div
-      className={`bg-white text-slate-950 border border-slate-400 shadow-md print:shadow-none print:border-slate-800 relative box-border overflow-hidden print-label-card-roll ${breakClass}`}
-      style={{
-        width: '100mm',
-        height: '70mm',
-        padding: '2.5mm 3mm 2mm 3mm',
-        fontFamily: '"Microsoft JhengHei", "PingFang TC", sans-serif',
-      }}
-    >
+    <div className="print-label-slot-70x100">
+      <div
+        className={`bg-white text-slate-950 border border-slate-400 shadow-md print:shadow-none print:border-slate-800 relative box-border overflow-hidden print-label-card-roll ${breakClass}`}
+        style={{
+          width: '100mm',
+          height: '70mm',
+          padding: '2.5mm 3mm 2mm 3mm',
+          fontFamily: '"Microsoft JhengHei", "PingFang TC", sans-serif',
+        }}
+      >
       <div className="w-full h-full flex flex-col justify-between leading-tight">
         {/* 上半部：表頭三行資訊（橫跨整張標籤寬） */}
         <div className="text-[9.5px] leading-[1.32] text-slate-950 space-y-0.5">
@@ -315,6 +316,7 @@ const SinglePanelLabelCard: React.FC<{
         </div>
       </div>
     </div>
+    </div>
   );
 };
 
@@ -351,33 +353,45 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
 
   return (
     <div className="w-full max-w-[1180px] mx-auto print-labels-root">
-      {/* 動態列印 CSS：捲筒 100×70mm (橫向，列印自動旋轉 180°) */}
+      {/* 動態列印 CSS：配合 TSC TE310 預設「縱向(P)」，使用 70×100mm 並自動旋轉 90° */}
       <style media="print">{`
         @page {
-          size: 100mm 70mm;
+          size: 70mm 100mm;
           margin: 0;
         }
         html, body, #root, #root > div, main {
           margin: 0 !important;
           padding: 0 !important;
-          width: 100mm !important;
+          width: 70mm !important;
           min-width: 0 !important;
           height: auto !important;
           overflow: visible !important;
         }
         .print-labels-root, .print-labels-list {
-          width: 100mm !important;
+          width: 70mm !important;
           max-width: none !important;
           margin: 0 !important;
           padding: 0 !important;
         }
+        .print-label-slot-70x100 {
+          width: 70mm !important;
+          height: 100mm !important;
+          position: relative !important;
+          overflow: hidden !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-sizing: border-box !important;
+        }
         .print-label-card-roll {
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
           width: 100mm !important;
           height: 70mm !important;
           margin: 0 !important;
           border: none !important;
-          transform: rotate(180deg) !important;
-          transform-origin: center center !important;
+          transform-origin: top left !important;
+          transform: translateX(70mm) rotate(90deg) !important;
         }
         .print-label-break {
           break-after: page;
