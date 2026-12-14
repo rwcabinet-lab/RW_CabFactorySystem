@@ -1993,7 +1993,7 @@ export function buildCabinetPanels(
     const isInset = overlay === 'inset';
     const outerInset =
       overlay === 'full_overlay_6fen'
-        ? gap
+        ? 1.5
         : overlay === 'half_overlay_3fen'
           ? t / 2 + 1.5
           : t + 2;
@@ -2555,7 +2555,7 @@ export function buildCabinetPanels(
       const isInset = overlay === 'inset';
       const outerInset =
         overlay === 'full_overlay_6fen'
-          ? 3
+          ? 1.5
           : overlay === 'half_overlay_3fen'
             ? t / 2 + 1.5
             : t + 2;
@@ -2586,7 +2586,7 @@ export function buildCabinetPanels(
       const isInset = overlay === 'inset';
       const outerInset =
         overlay === 'full_overlay_6fen'
-          ? gap
+          ? 1.5
           : overlay === 'half_overlay_3fen'
             ? t / 2 + 1.5
             : t + 2;
