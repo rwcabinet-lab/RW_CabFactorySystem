@@ -231,9 +231,9 @@ const SinglePanelLabelCard: React.FC<{
   const breakClass = isLast ? '' : 'print-label-break';
 
   return (
-    <div className="print-label-slot-70x100">
+    <div className={`print-label-slot ${breakClass}`}>
       <div
-        className={`bg-white text-slate-950 border border-slate-400 shadow-md print:shadow-none print:border-slate-800 relative box-border overflow-hidden print-label-card-roll ${breakClass}`}
+        className="bg-white text-slate-950 border border-slate-400 shadow-md print:shadow-none print:border-none relative box-border overflow-hidden print-label-card-roll"
         style={{
           width: '100mm',
           height: '70mm',
@@ -353,49 +353,52 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
 
   return (
     <div className="w-full max-w-[1180px] mx-auto print-labels-root">
-      {/* 動態列印 CSS：配合 TSC TE310 預設「縱向(P)」，使用 70×100mm 並自動旋轉 90° */}
+      {/* 動態列印 CSS：不指定 @page size 以保留 TSC TE310 預設 USER(100×70) 縱向(P) 單張進紙，並於 68×98mm 可印區內順時針旋轉 90° 滿版正向輸出 */}
       <style media="print">{`
         @page {
-          size: 70mm 100mm;
           margin: 0;
         }
         html, body, #root, #root > div, main {
           margin: 0 !important;
           padding: 0 !important;
-          width: 70mm !important;
+          width: 68mm !important;
           min-width: 0 !important;
           height: auto !important;
           overflow: visible !important;
         }
         .print-labels-root, .print-labels-list {
-          width: 70mm !important;
+          width: 68mm !important;
           max-width: none !important;
           margin: 0 !important;
           padding: 0 !important;
         }
-        .print-label-slot-70x100 {
-          width: 70mm !important;
-          height: 100mm !important;
+        .print-label-slot {
+          display: block !important;
+          width: 68mm !important;
+          height: 98mm !important;
           position: relative !important;
           overflow: hidden !important;
           margin: 0 !important;
           padding: 0 !important;
           box-sizing: border-box !important;
+          break-inside: avoid !important;
+          page-break-inside: avoid !important;
         }
         .print-label-card-roll {
           position: absolute !important;
           top: 0 !important;
           left: 0 !important;
-          width: 100mm !important;
-          height: 70mm !important;
+          width: 98mm !important;
+          height: 68mm !important;
+          padding: 2mm 2.5mm 1.5mm 2.5mm !important;
           margin: 0 !important;
           border: none !important;
           transform-origin: top left !important;
-          transform: translateX(70mm) rotate(90deg) !important;
+          transform: translateX(68mm) rotate(90deg) !important;
         }
         .print-label-break {
-          break-after: page;
-          page-break-after: always;
+          break-after: page !important;
+          page-break-after: always !important;
         }
       `}</style>
 
