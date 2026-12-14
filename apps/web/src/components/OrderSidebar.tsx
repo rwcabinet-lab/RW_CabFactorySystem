@@ -11,7 +11,6 @@ import {
   FolderOpen,
   Package,
   Plus,
-  RotateCcw,
   Save,
   ShoppingBag,
   Trash2,
@@ -36,7 +35,6 @@ interface OrderSidebarProps {
   onNewProject: () => void;
   onOpenProjectFile: (file: File) => void;
   onSaveProject: (saveAs?: boolean) => void;
-  onLoadGoldenOrder: () => void;
   onOpenFormsPreview: () => void;
 }
 
@@ -64,7 +62,6 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
   onNewProject,
   onOpenProjectFile,
   onSaveProject,
-  onLoadGoldenOrder,
   onOpenFormsPreview,
 }) => {
   const [showHeaderEdit, setShowHeaderEdit] = useState(false);
@@ -221,15 +218,6 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
               />
             )}
           </div>
-          <button
-            type="button"
-            onClick={onLoadGoldenOrder}
-            title="重新載入清景麟國家公園案 20 台完整實單範本"
-            className="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 flex items-center gap-1 shrink-0"
-          >
-            <RotateCcw className="w-2.5 h-2.5" />
-            載入實單
-          </button>
         </div>
 
         {/* File Operations: New / Open / Save */}
