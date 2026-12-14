@@ -364,12 +364,7 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
   const invertAll = () =>
     setSelectedKeys((prev) => new Set(labels.filter((l) => !prev.has(l.key)).map((l) => l.key)));
 
-  const pageRule =
-    printMode === 'roll_70x100'
-      ? 'size: 70mm 100mm; margin: 0;'
-      : printMode === 'roll'
-        ? 'size: 100mm 70mm; margin: 0;'
-        : 'size: A4 portrait; margin: 10mm;';
+  const pageRule = printMode === 'single_per_page' ? 'margin: 10mm;' : 'margin: 0;';
 
   const rollBodyRule =
     printMode === 'roll_70x100'
