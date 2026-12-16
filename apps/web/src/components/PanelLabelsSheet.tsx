@@ -353,29 +353,30 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
 
   return (
     <div className="w-full max-w-[1180px] mx-auto print-labels-root">
-      {/* 動態列印 CSS：不指定 @page size 以保留 TSC TE310 預設 USER(100×70) 縱向(P) 單張進紙，並於 68×98mm 可印區內順時針旋轉 90° 滿版正向輸出 */}
+      {/* 動態列印 CSS：保留安全邊距 (66×95mm) 與重置外層容器高度，避免 Win11 環境因可印區誤差多印一張空白 */}
       <style media="print">{`
         @page {
           margin: 0;
         }
-        html, body, #root, #root > div, main {
+        html, body, #root, #root > div, main, main > div:not(.no-print), main > div > div:not(.no-print) {
           margin: 0 !important;
           padding: 0 !important;
-          width: 68mm !important;
+          width: 66mm !important;
           min-width: 0 !important;
           height: auto !important;
+          min-height: 0 !important;
           overflow: visible !important;
         }
         .print-labels-root, .print-labels-list {
-          width: 68mm !important;
+          width: 66mm !important;
           max-width: none !important;
           margin: 0 !important;
           padding: 0 !important;
         }
         .print-label-slot {
           display: block !important;
-          width: 68mm !important;
-          height: 98mm !important;
+          width: 66mm !important;
+          height: 95mm !important;
           position: relative !important;
           overflow: hidden !important;
           margin: 0 !important;
@@ -394,7 +395,7 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
           margin: 0 !important;
           border: none !important;
           transform-origin: top left !important;
-          transform: translateX(68mm) rotate(90deg) !important;
+          transform: translateX(66mm) rotate(90deg) scale(0.968) !important;
         }
         .print-label-break {
           break-after: page !important;
