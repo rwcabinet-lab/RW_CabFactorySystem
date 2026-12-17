@@ -1347,7 +1347,7 @@ export function App() {
             type="button"
             onClick={() => setOrderSidebarCollapsed(false)}
             title="展開訂單工作台"
-            className="w-7 shrink-0 bg-slate-900 border-r border-slate-800 hover:bg-slate-800/80 flex flex-col items-center py-3 gap-2 text-slate-400 hover:text-emerald-300 transition"
+            className="no-print w-7 shrink-0 bg-slate-900 border-r border-slate-800 hover:bg-slate-800/80 flex flex-col items-center py-3 gap-2 text-slate-400 hover:text-emerald-300 transition"
           >
             <ChevronRight className="w-4 h-4 shrink-0" />
             <span className="text-[11px] font-medium [writing-mode:vertical-rl] tracking-wider">
@@ -1355,7 +1355,7 @@ export function App() {
             </span>
           </button>
         ) : (
-          <div className="relative flex shrink-0 h-full">
+          <div className="no-print relative flex shrink-0 h-full">
             <OrderSidebar
               order={order}
           totalUnitsCount={splitResult.totalUnitsCount}
@@ -1392,7 +1392,7 @@ export function App() {
               type="button"
               onClick={() => setLeftPanelCollapsed(false)}
               title="展開櫃體結構與五金規格"
-              className="w-7 shrink-0 bg-slate-900 border-r border-slate-800 hover:bg-slate-800/80 flex flex-col items-center py-3 gap-2 text-slate-400 hover:text-sky-300 transition"
+              className="no-print w-7 shrink-0 bg-slate-900 border-r border-slate-800 hover:bg-slate-800/80 flex flex-col items-center py-3 gap-2 text-slate-400 hover:text-sky-300 transition"
             >
               <ChevronRight className="w-4 h-4 shrink-0" />
               <span className="text-[11px] font-medium [writing-mode:vertical-rl] tracking-wider">
@@ -1400,7 +1400,7 @@ export function App() {
               </span>
             </button>
           ) : (
-            <div className="relative flex shrink-0 h-full">
+            <div className="no-print relative flex shrink-0 h-full">
               <CabinetPanel
                 config={activeUnit.cabinetConfig}
                 panels={unitPanelNodes}
@@ -1535,7 +1535,7 @@ export function App() {
               type="button"
               onClick={() => setRightPanelCollapsed(false)}
               title="展開單板造型加工、五金與 DRC"
-              className="w-7 shrink-0 bg-slate-900 border-l border-slate-800 hover:bg-slate-800/80 flex flex-col items-center py-3 gap-2 text-slate-400 hover:text-amber-300 transition"
+              className="no-print w-7 shrink-0 bg-slate-900 border-l border-slate-800 hover:bg-slate-800/80 flex flex-col items-center py-3 gap-2 text-slate-400 hover:text-amber-300 transition"
             >
               <ChevronLeft className="w-4 h-4 shrink-0" />
               <span className="text-[11px] font-medium [writing-mode:vertical-rl] tracking-wider">
@@ -1543,7 +1543,7 @@ export function App() {
               </span>
             </button>
           ) : (
-            <div className="relative flex shrink-0 h-full">
+            <div className="no-print relative flex shrink-0 h-full">
               <button
                 type="button"
                 onClick={() => setRightPanelCollapsed(true)}

@@ -377,7 +377,8 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
           size: 100mm 70mm;
           margin: 0;
         }
-        html, body, #root, #root > div, main, main > div:not(.no-print), main > div > div:not(.no-print) {
+        html, body, #root, #root > div, #root > div > div, main, main > div:not(.no-print), main > div > div:not(.no-print) {
+          display: block !important;
           margin: 0 !important;
           padding: 0 !important;
           width: 100mm !important;
@@ -387,8 +388,11 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
           overflow: visible !important;
         }
         .print-labels-root, .print-labels-list {
+          display: block !important;
           width: 100mm !important;
           max-width: none !important;
+          height: auto !important;
+          min-height: 0 !important;
           margin: 0 !important;
           padding: 0 !important;
         }
@@ -423,7 +427,8 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
           size: 70mm 100mm;
           margin: 0;
         }
-        html, body, #root, #root > div, main, main > div:not(.no-print), main > div > div:not(.no-print) {
+        html, body, #root, #root > div, #root > div > div, main, main > div:not(.no-print), main > div > div:not(.no-print) {
+          display: block !important;
           margin: 0 !important;
           padding: 0 !important;
           width: 70mm !important;
@@ -433,8 +438,11 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
           overflow: visible !important;
         }
         .print-labels-root, .print-labels-list {
+          display: block !important;
           width: 70mm !important;
           max-width: none !important;
+          height: auto !important;
+          min-height: 0 !important;
           margin: 0 !important;
           padding: 0 !important;
         }
