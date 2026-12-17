@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { CheckSquare, Printer, Square, Tag } from 'lucide-react';
 import {
   buildOrderLabels,
@@ -324,6 +324,7 @@ type LabelPrintLayoutMode = '100x70' | '70x100_rot90';
 
 export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => {
   const labels = useMemo(() => buildOrderLabels(order), [order]);
+  const labelsListRef = useRef<HTMLDivElement | null>(null);
   const [printLayoutMode, setPrintLayoutMode] = useState<LabelPrintLayoutMode>(() => {
     try {
       const saved = window.localStorage.getItem('rw_label_print_layout_v1');
@@ -476,6 +477,98 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
         }
       `;
 
+  const handlePrintLabels = () => {
+    const listEl = labelsListRef.current;
+    if (!listEl || activeLabels.length === 0) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    iframe.style.visibility = 'hidden';
+    document.body.appendChild(iframe);
+
+    const doc = iframe.contentDocument;
+    const win = iframe.contentWindow;
+    if (!doc || !win) {
+      iframe.remove();
+      window.print();
+      return;
+    }
+
+    const headStyles = Array.from(document.querySelectorAll('link[rel="stylesheet"], style'))
+      .filter((el) => el.getAttribute('media') !== 'print')
+      .map((el) => el.outerHTML)
+      .join('\n');
+
+    doc.open();
+    doc.write(`<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>板件標籤列印</title>
+  ${headStyles}
+  <style>
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+      background: #ffffff !important;
+    }
+    ${pageCss}
+  </style>
+</head>
+<body>
+  <div class="print-labels-list">${listEl.innerHTML}</div>
+</body>
+</html>`);
+    doc.close();
+
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      iframe.remove();
+    };
+    win.addEventListener('afterprint', cleanup, { once: true });
+
+    const triggerPrint = () => {
+      win.focus();
+      win.print();
+      setTimeout(cleanup, 60_000);
+    };
+
+    const links = Array.from(doc.querySelectorAll('link[rel="stylesheet"]'));
+    if (links.length === 0) {
+      setTimeout(triggerPrint, 60);
+    } else {
+      let pending = links.length;
+      let fired = false;
+      const onDone = () => {
+        pending -= 1;
+        if (pending <= 0 && !fired) {
+          fired = true;
+          setTimeout(triggerPrint, 60);
+        }
+      };
+      links.forEach((lnk) => {
+        lnk.addEventListener('load', onDone, { once: true });
+        lnk.addEventListener('error', onDone, { once: true });
+      });
+      setTimeout(() => {
+        if (!fired) {
+          fired = true;
+          triggerPrint();
+        }
+      }, 800);
+    }
+  };
+
   return (
     <div className="w-full max-w-[1180px] mx-auto print-labels-root">
       {/* 動態列印 CSS：明確指定 @page 尺寸（100×70mm 或 70×100mm），避免瀏覽器誤套 A4 造成方向須手動切換 */}
@@ -507,7 +600,7 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
 
         <button
           type="button"
-          onClick={() => window.print()}
+          onClick={handlePrintLabels}
           disabled={activeLabels.length === 0}
           className="px-3.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold flex items-center gap-1.5 transition"
         >
@@ -596,7 +689,10 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
         </aside>
 
         {/* 右側 / 列印本體：標籤預覽與輸出區 */}
-        <div className="lg:col-span-7 print:col-span-12 print-labels-list flex flex-col items-center gap-2 print:block print:gap-0">
+        <div
+          ref={labelsListRef}
+          className="lg:col-span-7 print:col-span-12 print-labels-list flex flex-col items-center gap-2 print:block print:gap-0"
+        >
           {activeLabels.length === 0 ? (
             <div className="no-print w-full py-16 text-center rounded-lg border border-dashed border-slate-700 text-slate-400 text-xs">
               請於左側勾選至少一張板件標籤以進行預覽與列印
