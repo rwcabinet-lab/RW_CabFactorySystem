@@ -35,3 +35,13 @@
   - 當 `zones` 變更時，須同步清除 `01-L`、`01-R` 及 `02-Z*` / `03-Z*` / `06-Z*` / `08-Z*` 的舊 `panelOverrides.hardware_groups` 快照，確保門片鉸鍊方向與排孔設定即時反映於 3D 與鑽孔表。
 - **結合五金單一編輯入口原則（關聯板件孔位唯讀）**：
   - 由來源板件結合五金自動產生的關聯板件結合孔圖卡（`mate-*` 與 `joint_*_side`）一律鎖定為唯讀；僅保留來源板件（如橫板／中立板 `joint_*_horiz`、門板 `hinge_cup` 等）作為單一編輯入口，修改後自動同步更新關聯板材孔位。
+
+## 5. 板件標籤列印與 TSC TE310 規範
+- **隔離 `<iframe>` 列印機制（禁止對主頁直接 `window.print()`）**：
+  - [PanelLabelsSheet.tsx](apps/web/src/components/PanelLabelsSheet.tsx) 必須將已勾選標籤複製到獨立隱藏 `<iframe>` 後再觸發列印，避免主畫面 `h-screen` / `flex` 外層容器在 Win11 Chrome 撐出多餘空白頁（確保勾選 N 張即輸出 N 頁）。
+- **明確指定 `@page` 尺寸**：
+  - 依排版模式於列印 CSS 明確指定 `@page { size: 100mm 70mm; margin: 0; }`（或 `70mm 100mm`），避免被全域 [index.css](apps/web/src/index.css) 的 `A4 portrait` 覆蓋。
+- **標籤圖示繪製規範**：
+  - 右側板件矩形須依真實長寬比例（`topDimMm` × `rightDimMm`）等比縮放，不可使用固定正方形；矩形中央維持空白（不印 `川` / `三` 木紋字）；鉸鍊符號採用「杯孔大圓 + 上下兩顆螺絲小圓」。
+- **TSC TE310 驅動永久設定（Win10 / Win11）**：
+  - 印表機紙張設為 `USER (100.0 × 70.0 mm)`、方向設為 `橫向(L)`；在 Win11 須同時於「列印喜好設定」與「印表機內容 → 進階 → 列印預設值」兩處設定 `橫向(L)` 才會永久生效。
