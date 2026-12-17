@@ -320,8 +320,18 @@ const SinglePanelLabelCard: React.FC<{
   );
 };
 
+type LabelPrintLayoutMode = '100x70' | '70x100_rot90';
+
 export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => {
   const labels = useMemo(() => buildOrderLabels(order), [order]);
+  const [printLayoutMode, setPrintLayoutMode] = useState<LabelPrintLayoutMode>(() => {
+    try {
+      const saved = window.localStorage.getItem('rw_label_print_layout_v1');
+      return saved === '70x100_rot90' ? '70x100_rot90' : '100x70';
+    } catch {
+      return '100x70';
+    }
+  });
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(
     () => new Set(labels.map((l) => l.key)),
   );
@@ -346,37 +356,92 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
     });
   };
 
+  const handleChangeLayoutMode = (mode: LabelPrintLayoutMode) => {
+    setPrintLayoutMode(mode);
+    try {
+      window.localStorage.setItem('rw_label_print_layout_v1', mode);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
   const selectAll = () => setSelectedKeys(new Set(labels.map((l) => l.key)));
   const clearAll = () => setSelectedKeys(new Set());
   const invertAll = () =>
     setSelectedKeys((prev) => new Set(labels.filter((l) => !prev.has(l.key)).map((l) => l.key)));
 
-  return (
-    <div className="w-full max-w-[1180px] mx-auto print-labels-root">
-      {/* 動態列印 CSS：保留安全邊距 (66×95mm) 與重置外層容器高度，避免 Win11 環境因可印區誤差多印一張空白 */}
-      <style media="print">{`
+  const pageCss =
+    printLayoutMode === '100x70'
+      ? `
         @page {
+          size: 100mm 70mm;
           margin: 0;
         }
         html, body, #root, #root > div, main, main > div:not(.no-print), main > div > div:not(.no-print) {
           margin: 0 !important;
           padding: 0 !important;
-          width: 66mm !important;
+          width: 100mm !important;
           min-width: 0 !important;
           height: auto !important;
           min-height: 0 !important;
           overflow: visible !important;
         }
         .print-labels-root, .print-labels-list {
-          width: 66mm !important;
+          width: 100mm !important;
           max-width: none !important;
           margin: 0 !important;
           padding: 0 !important;
         }
         .print-label-slot {
           display: block !important;
-          width: 66mm !important;
-          height: 95mm !important;
+          width: 100mm !important;
+          height: 69mm !important;
+          position: relative !important;
+          overflow: hidden !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-sizing: border-box !important;
+          break-inside: avoid !important;
+          page-break-inside: avoid !important;
+        }
+        .print-label-card-roll {
+          position: relative !important;
+          width: 100mm !important;
+          height: 69mm !important;
+          padding: 2mm 2.5mm 1.5mm 2.5mm !important;
+          margin: 0 !important;
+          border: none !important;
+          transform: none !important;
+        }
+        .print-label-break {
+          break-after: page !important;
+          page-break-after: always !important;
+        }
+      `
+      : `
+        @page {
+          size: 70mm 100mm;
+          margin: 0;
+        }
+        html, body, #root, #root > div, main, main > div:not(.no-print), main > div > div:not(.no-print) {
+          margin: 0 !important;
+          padding: 0 !important;
+          width: 70mm !important;
+          min-width: 0 !important;
+          height: auto !important;
+          min-height: 0 !important;
+          overflow: visible !important;
+        }
+        .print-labels-root, .print-labels-list {
+          width: 70mm !important;
+          max-width: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        .print-label-slot {
+          display: block !important;
+          width: 70mm !important;
+          height: 98mm !important;
           position: relative !important;
           overflow: hidden !important;
           margin: 0 !important;
@@ -395,21 +460,36 @@ export const PanelLabelsSheet: React.FC<PanelLabelsSheetProps> = ({ order }) => 
           margin: 0 !important;
           border: none !important;
           transform-origin: top left !important;
-          transform: translateX(66mm) rotate(90deg) scale(0.968) !important;
+          transform: translateX(68mm) rotate(90deg) !important;
         }
         .print-label-break {
           break-after: page !important;
           page-break-after: always !important;
         }
-      `}</style>
+      `;
+
+  return (
+    <div className="w-full max-w-[1180px] mx-auto print-labels-root">
+      {/* 動態列印 CSS：明確指定 @page 尺寸（100×70mm 或 70×100mm），避免瀏覽器誤套 A4 造成方向須手動切換 */}
+      <style media="print">{pageCss}</style>
 
       {/* 列印控制列 */}
       <div className="no-print mb-4 p-3 rounded-lg bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-200">
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-1.5 text-amber-300 font-semibold">
             <Tag className="w-4 h-4" />
-            板件標籤列印（100×70mm 捲筒）
+            板件標籤列印（100×70mm）
           </div>
+
+          <select
+            value={printLayoutMode}
+            onChange={(e) => handleChangeLayoutMode(e.target.value as LabelPrintLayoutMode)}
+            title="依條碼機卷紙設定選擇對應排版"
+            className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[11px] text-slate-200"
+          >
+            <option value="100x70">紙張 100×70mm（配合驅動 100×70 縱向）</option>
+            <option value="70x100_rot90">紙張 70×100mm 旋轉90°（配合驅動 70×100 縱向）</option>
+          </select>
 
           <span className="text-[11px] text-slate-400">
             已勾選 <span className="font-mono text-emerald-300 font-semibold">{activeLabels.length}</span> /{' '}
