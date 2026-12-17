@@ -35,13 +35,16 @@ import type {
   PanelFeature,
   PanelRecipe,
 } from '../core/types';
+import { MaterialPicker } from './MaterialPicker';
 import type { HotspotSelection, MachiningHighlightTarget } from './Viewport3D';
+import { EnterCommitInput } from './EnterCommitInput';
 
 interface MachiningInspectorProps {
   recipe: PanelRecipe;
   hotspot: HotspotSelection;
   onSelectHotspot: (hs: HotspotSelection) => void;
   onUpdateRecipe: (next: PanelRecipe) => void;
+  cabinetDefaultMaterialCode?: string;
   highlightTarget?: MachiningHighlightTarget;
   onSelectHighlight?: (target: MachiningHighlightTarget) => void;
   isAuxiliary?: boolean;
@@ -94,6 +97,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
   hotspot,
   onSelectHotspot,
   onUpdateRecipe,
+  cabinetDefaultMaterialCode,
   highlightTarget = null,
   onSelectHighlight,
   isAuxiliary = false,
@@ -454,7 +458,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
         </label>
         <label className="space-y-0.5">
           <span className="text-[10px] text-slate-400 block">距邊距離 (mm)</span>
-          <input
+          <EnterCommitInput
             type="number"
             min={0}
             max={500}
@@ -465,7 +469,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
         </label>
         <label className="space-y-0.5">
           <span className="text-[10px] text-slate-400 block">槽寬 W (mm)</span>
-          <input
+          <EnterCommitInput
             type="number"
             min={3}
             max={40}
@@ -476,7 +480,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
         </label>
         <label className="space-y-0.5 col-span-2">
           <span className="text-[10px] text-slate-400 block">槽深 D (mm)</span>
-          <input
+          <EnterCommitInput
             type="number"
             min={1}
             max={Math.max(1, recipe.dimensions.thickness - 1)}
@@ -618,7 +622,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                   新增結合五金至板件
                 </span>
                 <label className="flex items-center gap-1.5 text-[11px] text-amber-300 cursor-pointer">
-                  <input
+                  <EnterCommitInput
                     type="checkbox"
                     checked={allowSizingEdit}
                     onChange={(e) => setAllowSizingEdit(e.target.checked)}
@@ -927,7 +931,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                         grp.kind === 'joint_k3_side') && (
                         <div className="flex items-center gap-4 pt-1 border-t border-slate-700/50 text-[11px] text-slate-200">
                           <label className="flex items-center gap-1.5 cursor-pointer">
-                            <input
+                            <EnterCommitInput
                               type="checkbox"
                               checked={(grp.params.enable_main ?? 1) !== 0}
                               onChange={(e) =>
@@ -942,7 +946,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                             <span>{grp.kind.includes('k1') ? 'KD 孔' : '主螺絲孔'}</span>
                           </label>
                           <label className="flex items-center gap-1.5 cursor-pointer">
-                            <input
+                            <EnterCommitInput
                               type="checkbox"
                               checked={(grp.params.enable_dowel ?? 1) !== 0}
                               onChange={(e) =>
@@ -957,7 +961,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                             <span>木榫孔</span>
                           </label>
                           <label className="flex items-center gap-1.5 cursor-pointer">
-                            <input
+                            <EnterCommitInput
                               type="checkbox"
                               checked={(grp.params.swap_dowel ?? 0) !== 0}
                               onChange={(e) =>
@@ -1020,7 +1024,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                                       </div>
                                     )}
                                   </div>
-                                  <input
+                                  <EnterCommitInput
                                     type="number"
                                     step={f.step ?? 1}
                                     min={f.min}
@@ -1075,7 +1079,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                                 <span className="text-[10px] text-slate-400 block">
                                   {f.label}
                                 </span>
-                                <input
+                                <EnterCommitInput
                                   type="number"
                                   step={f.step ?? 0.5}
                                   min={f.min}
@@ -1175,7 +1179,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                   <div className="grid grid-cols-3 gap-2">
                     <label className="space-y-0.5">
                       <span className="text-[10px] text-slate-400 block">A 寬 (mm)</span>
-                      <input
+                      <EnterCommitInput
                         type="number"
                         value={recipe.curved_wall_spec?.wing_a ?? 150}
                         onChange={(e) =>
@@ -1193,7 +1197,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                     </label>
                     <label className="space-y-0.5">
                       <span className="text-[10px] text-slate-400 block">B 深 (mm)</span>
-                      <input
+                      <EnterCommitInput
                         type="number"
                         value={recipe.curved_wall_spec?.wing_b ?? 306}
                         onChange={(e) =>
@@ -1211,7 +1215,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                     </label>
                     <label className="space-y-0.5">
                       <span className="text-[10px] text-slate-400 block">外弧 R (mm)</span>
-                      <input
+                      <EnterCommitInput
                         type="number"
                         value={recipe.curved_wall_spec?.outer_radius ?? 100}
                         onChange={(e) =>
@@ -1234,7 +1238,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
               <div className="grid grid-cols-3 gap-2">
                 <label className="space-y-1">
                   <span className="text-slate-400 block">長/高 (mm)</span>
-                  <input
+                  <EnterCommitInput
                     type="number"
                     min={100}
                     max={2500}
@@ -1251,7 +1255,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                 </label>
                 <label className="space-y-1">
                   <span className="text-slate-400 block">寬/深 (mm)</span>
-                  <input
+                  <EnterCommitInput
                     type="number"
                     min={100}
                     max={2500}
@@ -1305,6 +1309,51 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                     ))}
                   </select>
                 </label>
+              </div>
+
+              {/* Tier 3: 各板個別板材花色覆寫 */}
+              <div className="space-y-1 pt-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] text-slate-400">
+                    板材花色 (Tier 3 各板)
+                  </span>
+                  {recipe.custom_material ? (
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300">
+                        已單板覆寫
+                      </span>
+                      {cabinetDefaultMaterialCode && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onUpdateRecipe({
+                              ...recipe,
+                              material_code: cabinetDefaultMaterialCode,
+                              custom_material: false,
+                            })
+                          }
+                          className="text-[9px] text-sky-400 hover:underline"
+                        >
+                          恢復全櫃預設 ({cabinetDefaultMaterialCode})
+                        </button>
+                      )}
+                    </div>
+                  ) : (
+                    <span className="text-[9px] text-slate-500">繼承全櫃設定</span>
+                  )}
+                </div>
+                <MaterialPicker
+                  value={recipe.material_code}
+                  requiredThicknessMm={recipe.dimensions.thickness}
+                  title={`選擇單板 [${recipe.part_name}] 花色 (Tier 3)`}
+                  onChange={(code) =>
+                    onUpdateRecipe({
+                      ...recipe,
+                      material_code: code,
+                      custom_material: true,
+                    })
+                  }
+                />
               </div>
 
               {/* Four-Edge Banding Codes (封P / 封A / 不封) + Post-Milling + Full Wrap */}
@@ -1380,7 +1429,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
 
               <div className="flex items-center justify-between pt-1">
                 <label className="flex items-center gap-1.5 text-slate-300 cursor-pointer">
-                  <input
+                  <EnterCommitInput
                     type="checkbox"
                     checked={Boolean(recipe.edge_banding.post_milling_banding)}
                     onChange={(e) =>
@@ -1397,7 +1446,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                   <span>造型後封P</span>
                 </label>
                 <label className="flex items-center gap-1.5 text-slate-300 cursor-pointer">
-                  <input
+                  <EnterCommitInput
                     type="checkbox"
                     checked={Boolean(recipe.full_wrap_notice)}
                     onChange={(e) =>
@@ -1667,7 +1716,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
                           {def.ui_params.map((p) => (
                             <label key={p.key} className="space-y-0.5">
                               <span className="text-[10px] text-slate-400 block">{p.label}</span>
-                              <input
+                              <EnterCommitInput
                                 type="number"
                                 value={feat.params[p.key] ?? p.default}
                                 onChange={(e) =>
@@ -1729,7 +1778,7 @@ export const MachiningInspector: React.FC<MachiningInspectorProps> = ({
 
                         {feat.feature_code === 'CORNER_NOTCH_RECT' && (
                           <label className="flex items-center gap-1 text-amber-300 cursor-pointer">
-                            <input
+                            <EnterCommitInput
                               type="checkbox"
                               checked={Boolean(feat.sharp_inner_corner)}
                               onChange={(e) =>

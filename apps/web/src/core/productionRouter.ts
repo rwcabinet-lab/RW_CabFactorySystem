@@ -1,4 +1,5 @@
 import { MATERIAL_PALETTE } from './catalog';
+import { getFactoryConfig, getMaterialConfig } from './factoryConfig';
 import {
   computeLaminatedChildSpecs,
   evaluateOversizeCutRule,
@@ -336,12 +337,13 @@ export function routeWorkOrderToProductionBatch(
   }
 
   // 統計《領料單 標準》彙總（按產線 × 材質 × 厚度）
-  const sheetAreaM2 = (2800 * 2070) / 1_000_000; // 5.796 m²
+  const sawParams = getFactoryConfig().machining.sawOptimization;
   const pickMap = new Map<
     string,
     {
       productionLine: ProductionLineCode;
       materialFullCode: string;
+      materialCode: string;
       materialDisplayName: string;
       thickness: number;
       panelCount: number;
@@ -360,6 +362,7 @@ export function routeWorkOrderToProductionBatch(
       pickMap.set(key, {
         productionLine: inst.productionLine,
         materialFullCode: inst.materialFullCode,
+        materialCode: inst.recipe.material_code,
         materialDisplayName: inst.materialDisplayName,
         thickness: inst.thickness,
         panelCount: 1,
@@ -369,14 +372,25 @@ export function routeWorkOrderToProductionBatch(
   }
 
   const pickingSummary: PickingSummaryLine[] = Array.from(pickMap.values()).map((p) => {
-    const effectiveAreaPerSheet = sheetAreaM2 * 0.78;
+    const matCfg = getMaterialConfig(p.materialCode);
+    const sheetL = matCfg?.sheetLengthMm ?? 2800;
+    const sheetW = matCfg?.sheetWidthMm ?? 2070;
+    const trim = sawParams.defaultTrimMm;
+    const usableAreaM2 = (Math.max(100, sheetL - trim * 2) * Math.max(100, sheetW - trim * 2)) / 1_000_000;
+    const rawSheetAreaM2 = (sheetL * sheetW) / 1_000_000;
+    const utilRate = Math.max(0.1, Math.min(0.99, sawParams.estimatedUtilizationRate));
+    const effectiveAreaPerSheet = usableAreaM2 * utilRate;
     const estimatedSheets = Math.max(1, Math.ceil(p.totalAreaM2 / effectiveAreaPerSheet));
     const util = Math.min(
       99.9,
-      Math.round((p.totalAreaM2 / (estimatedSheets * sheetAreaM2)) * 1000) / 10,
+      Math.round((p.totalAreaM2 / (estimatedSheets * rawSheetAreaM2)) * 1000) / 10,
     );
     return {
-      ...p,
+      productionLine: p.productionLine,
+      materialFullCode: p.materialFullCode,
+      materialDisplayName: p.materialDisplayName,
+      thickness: p.thickness,
+      panelCount: p.panelCount,
       totalAreaM2: Math.round(p.totalAreaM2 * 100) / 100,
       estimatedSheets,
       utilizationPct: util,

@@ -14,9 +14,11 @@ import {
   Layers,
   Redo2,
   Ruler,
+  Settings,
   Undo2,
 } from 'lucide-react';
 import { CabinetPanel } from './components/CabinetPanel';
+import { FactorySettingsView } from './components/FactorySettingsView';
 import { LoosePartsTableEditor } from './components/LoosePartsTableEditor';
 import { MachiningInspector } from './components/MachiningInspector';
 import { OrderFormsPreview } from './components/OrderFormsPreview';
@@ -36,6 +38,19 @@ import {
   removePartFromCabinetConfig,
   syncMatingHardwareForCabinet,
 } from './core/cabinetBuilder';
+import {
+  fetchFactoryConfigFromApi,
+  fetchMaterialTexturesFromApi,
+  getFactoryConfig,
+  subscribeFactoryConfig,
+  type FactoryConfig,
+} from './core/factoryConfig';
+import {
+  applyOrderMaterialCascade,
+  applyUnitMaterialChange,
+  isDoorOrCountertopRole,
+  resolveOrderMaterialCodes,
+} from './core/materialCascade';
 import { getUnitRawPanels, splitWorkOrder } from './core/orderSplitter';
 import {
   createBlankWorkOrder,
@@ -55,7 +70,7 @@ import type {
   WorkOrderHeader,
 } from './core/types';
 
-type WorkspaceViewMode = 'cabinet' | 'table' | 'panel' | 'drawing2d' | 'forms';
+type WorkspaceViewMode = 'cabinet' | 'table' | 'panel' | 'drawing2d' | 'forms' | 'settings';
 type CabinetSceneScope = 'all_order' | 'single_unit';
 
 interface BrowserFileWritable {
@@ -135,6 +150,28 @@ export function App() {
     }
   });
 
+  const [factoryConfig, setFactoryConfigState] = useState<FactoryConfig>(() => getFactoryConfig());
+  const [backendOnline, setBackendOnline] = useState<boolean>(false);
+
+  const refreshFactoryConfig = useCallback(async () => {
+    try {
+      const [cfg] = await Promise.all([
+        fetchFactoryConfigFromApi(),
+        fetchMaterialTexturesFromApi().catch(() => ({})),
+      ]);
+      setFactoryConfigState(cfg);
+      setBackendOnline(true);
+    } catch {
+      setBackendOnline(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const unsub = subscribeFactoryConfig((next) => setFactoryConfigState(next));
+    void refreshFactoryConfig();
+    return unsub;
+  }, [refreshFactoryConfig]);
+
   useEffect(() => {
     setHighlightTarget(null);
   }, [selectedPartId, selectedUnitId]);
@@ -149,7 +186,7 @@ export function App() {
     return () => window.clearTimeout(t);
   }, [fileNotice]);
 
-  const splitResult = useMemo(() => splitWorkOrder(order), [order]);
+  const splitResult = useMemo(() => splitWorkOrder(order), [order, factoryConfig]);
 
   const activeUnit =
     order.units.find((u) => u.id === selectedUnitId) ?? order.units[0];
@@ -371,6 +408,14 @@ export function App() {
 
   const handleUpdateHeader = (header: WorkOrderHeader) => {
     mutateOrder((prev) => ({ ...prev, header }));
+  };
+
+  const handleApplyOrderMaterial = (opts: {
+    carcassMaterialCode?: string;
+    doorMaterialCode?: string;
+    mode: 'inherit_only' | 'override_all';
+  }) => {
+    mutateOrder((prev) => applyOrderMaterialCascade(prev, opts));
   };
 
   const handleAddUnit = (newUnit: OrderUnit) => {
@@ -945,6 +990,32 @@ export function App() {
         nextOverrides = Object.keys(cleaned).length > 0 ? cleaned : undefined;
       }
 
+      const matChanged =
+        Boolean(prevCfg) &&
+        (nextCfg.carcassMaterialCode !== prevCfg!.carcassMaterialCode ||
+          nextCfg.doorMaterialCode !== prevCfg!.doorMaterialCode);
+
+      if (matChanged) {
+        const updatedUnit = applyUnitMaterialChange(
+          {
+            ...u,
+            cabinetConfig: nextCfg,
+            panelOverrides: nextOverrides,
+          },
+          {
+            carcassMaterialCode: nextCfg.carcassMaterialCode,
+            doorMaterialCode: nextCfg.doorMaterialCode,
+          },
+        );
+        return {
+          ...updatedUnit,
+          widthMm: nextCfg.widthMm,
+          depthMm: nextCfg.depthMm,
+          heightMm: nextCfg.heightMm,
+          directPanels: undefined,
+        };
+      }
+
       return {
         ...u,
         widthMm: nextCfg.widthMm,
@@ -1107,6 +1178,19 @@ export function App() {
             >
               <FileText className="w-3.5 h-3.5" />
               2D 加工圖
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setViewMode('settings')}
+              className={`px-3 py-1 rounded transition flex items-center gap-1.5 ${
+                viewMode === 'settings'
+                  ? 'bg-indigo-500 text-white font-semibold'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Settings className="w-3.5 h-3.5" />
+              參數設定
             </button>
           </div>
 
@@ -1288,6 +1372,7 @@ export function App() {
           onOpenProjectFile={handleOpenProjectFile}
           onSaveProject={handleSaveProject}
           onOpenFormsPreview={() => setViewMode('forms')}
+          onApplyOrderMaterial={handleApplyOrderMaterial}
         />
             <button
               type="button"
@@ -1328,6 +1413,24 @@ export function App() {
                 onSetAsDefault={handleSetCurrentAsDefault}
                 hasCustomDefault={Boolean(defaultCabinetTemplate)}
                 onResetDefault={handleResetDefaultTemplate}
+                unitCustomMaterial={Boolean(activeUnit.customMaterial)}
+                hasPanelMaterialOverrides={Boolean(
+                  activeUnit.panelOverrides &&
+                    Object.values(activeUnit.panelOverrides).some((p) => p.custom_material),
+                )}
+                orderMaterialDefaults={resolveOrderMaterialCodes(order.header)}
+                onResetUnitMaterialToOrder={() =>
+                  updateUnitById(activeUnit.id, (u) =>
+                    applyUnitMaterialChange(u, {
+                      resetToOrderDefaults: resolveOrderMaterialCodes(order.header),
+                    }),
+                  )
+                }
+                onClearPanelMaterialOverrides={() =>
+                  updateUnitById(activeUnit.id, (u) =>
+                    applyUnitMaterialChange(u, { clearPanelOverrides: true }),
+                  )
+                }
               />
               <button
                 type="button"
@@ -1343,7 +1446,14 @@ export function App() {
 
         {/* Center Main Stage */}
         <main className="flex-1 relative min-w-0">
-          {viewMode === 'forms' ? (
+          {viewMode === 'settings' ? (
+            <FactorySettingsView
+              config={factoryConfig}
+              backendOnline={backendOnline}
+              currentOrder={order}
+              onRefreshFromBackend={refreshFactoryConfig}
+            />
+          ) : viewMode === 'forms' ? (
             <OrderFormsPreview
               result={splitResult}
               onSelectUnitAndPanel={handleSelectUnitAndPanelFromForm}
@@ -1447,6 +1557,16 @@ export function App() {
             hotspot={hotspot}
             onSelectHotspot={setHotspot}
             onUpdateRecipe={handleUpdateRecipe}
+            cabinetDefaultMaterialCode={(() => {
+              const ordMats = resolveOrderMaterialCodes(order.header);
+              return isDoorOrCountertopRole(selectedNode.recipe.part_role)
+                ? activeUnit?.cabinetConfig?.doorMaterialCode ??
+                    activeUnit?.doorMaterialCode ??
+                    ordMats.doorMaterialCode
+                : activeUnit?.cabinetConfig?.carcassMaterialCode ??
+                    activeUnit?.carcassMaterialCode ??
+                    ordMats.carcassMaterialCode;
+            })()}
             highlightTarget={highlightTarget}
             onSelectHighlight={setHighlightTarget}
             isAuxiliary={Boolean(

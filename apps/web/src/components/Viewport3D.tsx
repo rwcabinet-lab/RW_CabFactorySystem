@@ -1,8 +1,26 @@
+import { EnterCommitInput } from './EnterCommitInput';
 import React, { useEffect, useRef, useState } from 'react';
 import { GripVertical } from 'lucide-react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { MATERIAL_PALETTE } from '../core/catalog';
+import { getMaterialTextureUrl, subscribeFactoryConfig } from '../core/factoryConfig';
+
+const materialImageTextureCache = new Map<string, THREE.Texture>();
+
+function getOrLoadMaterialTexture(url: string): THREE.Texture {
+  let tex = materialImageTextureCache.get(url);
+  if (!tex) {
+    tex = new THREE.TextureLoader().load(url);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    // ExtrudeGeometry UV 座標單位為 mm，設定 1/600 讓每張貼圖對應 600mm×600mm 實體比例
+    tex.repeat.set(1 / 600, 1 / 600);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    materialImageTextureCache.set(url, tex);
+  }
+  return tex;
+}
 import { expandHardwareHoles } from '../core/hardware';
 import type { CabinetPanelNode, CornerPos, EdgeSide, FaceSide, PanelRecipe } from '../core/types';
 import {
@@ -182,6 +200,14 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
   onDragEnd,
   onExitMeasureMode,
 }) => {
+  const [textureMapVersion, setTextureMapVersion] = useState(0);
+
+  useEffect(() => {
+    return subscribeFactoryConfig(() => {
+      setTextureMapVersion((v) => v + 1);
+    });
+  }, []);
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -1811,7 +1837,14 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
           node.recipe.part_id === selectedPartId &&
           (!node.unitId || !selectedUnitId || node.unitId === selectedUnitId);
         const isGhost = node.recipe.is_produce === false;
-        const matSpec = MATERIAL_PALETTE[node.recipe.material_code] ?? MATERIAL_PALETTE.ER708;
+        const fallbackMat = Object.values(MATERIAL_PALETTE)[0] ?? {
+          colorHex: '#d7b892',
+          grainColorHex: '#b99368',
+          hasGrain: true,
+        };
+        const matSpec =
+          MATERIAL_PALETTE[node.recipe.material_code] ?? MATERIAL_PALETTE.ER708 ?? fallbackMat;
+        const texUrl = getMaterialTextureUrl(node.recipe.material_code);
         const mat = isGhost
           ? new THREE.MeshStandardMaterial({
               color: isSel ? '#38bdf8' : '#94a3b8',
@@ -1820,14 +1853,24 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               depthWrite: false,
               roughness: 0.85,
             })
-          : createPanelMaterial(
-              matSpec.colorHex,
-              matSpec.grainColorHex,
-              matSpec.hasGrain,
-              node.recipe.grain,
-              isSel,
-              isXray,
-            );
+          : texUrl
+            ? new THREE.MeshStandardMaterial({
+                map: getOrLoadMaterialTexture(texUrl),
+                color: isSel ? '#bae6fd' : '#ffffff',
+                roughness: 0.72,
+                metalness: 0.04,
+                transparent: isXray,
+                opacity: isXray ? 0.34 : 1,
+                depthWrite: !isXray,
+              })
+            : createPanelMaterial(
+                matSpec.colorHex,
+                matSpec.grainColorHex,
+                matSpec.hasGrain,
+                node.recipe.grain,
+                isSel,
+                isXray,
+              );
         const panelGrp = buildPanelGroup(
           node.recipe,
           mat,
@@ -1979,15 +2022,32 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       const isXray = effectiveRenderMode === 'xray';
       const showWireframe =
         effectiveRenderMode === 'solid_wireframe' || effectiveRenderMode === 'xray';
-      const matSpec = MATERIAL_PALETTE[recipe.material_code] ?? MATERIAL_PALETTE.ER708;
-      const mat = createPanelMaterial(
-        matSpec.colorHex,
-        matSpec.grainColorHex,
-        matSpec.hasGrain,
-        recipe.grain,
-        false,
-        isXray,
-      );
+      const fallbackMat = Object.values(MATERIAL_PALETTE)[0] ?? {
+        colorHex: '#d7b892',
+        grainColorHex: '#b99368',
+        hasGrain: true,
+      };
+      const matSpec =
+        MATERIAL_PALETTE[recipe.material_code] ?? MATERIAL_PALETTE.ER708 ?? fallbackMat;
+      const texUrl = getMaterialTextureUrl(recipe.material_code);
+      const mat = texUrl
+        ? new THREE.MeshStandardMaterial({
+            map: getOrLoadMaterialTexture(texUrl),
+            color: '#ffffff',
+            roughness: 0.72,
+            metalness: 0.04,
+            transparent: isXray,
+            opacity: isXray ? 0.34 : 1,
+            depthWrite: !isXray,
+          })
+        : createPanelMaterial(
+            matSpec.colorHex,
+            matSpec.grainColorHex,
+            matSpec.hasGrain,
+            recipe.grain,
+            false,
+            isXray,
+          );
 
       const panelGrp = buildPanelGroup(recipe, mat, true, isXray, showWireframe);
       panelGrp.userData.partId = recipe.part_id;
@@ -2019,7 +2079,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
       lastViewModeRef.current = 'panel';
       lastFocusPartRef.current = recipe.part_id;
     }
-  }, [panels, viewMode, selectedPartId, selectedUnitId, cameraFitKey, explodedFactor, xrayMode, renderMode, hideDoors, hotspot, highlightTarget, activeEdge, isDraggingEdge, showFloatingBox]);
+  }, [panels, viewMode, selectedPartId, selectedUnitId, cameraFitKey, explodedFactor, xrayMode, renderMode, hideDoors, hotspot, highlightTarget, activeEdge, isDraggingEdge, showFloatingBox, textureMapVersion]);
 
   useEffect(() => {
     if (!measureMode) {
@@ -2155,7 +2215,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               >
                 {moveFloatingBox.label}移動
               </span>
-              <input
+              <EnterCommitInput
                 type="number"
                 step={0.5}
                 value={moveInputDraft}
@@ -2200,7 +2260,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
             </>
           ) : (
             <>
-              <input
+              <EnterCommitInput
                 type="number"
                 min={40}
                 max={isLengthEdge ? 2400 : 1500}
@@ -2286,7 +2346,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
             <div className="flex items-center flex-wrap justify-end gap-1.5">
               <label className="flex items-center gap-1 text-[10px] text-slate-300 bg-slate-800/80 border border-slate-700 rounded px-1.5 py-0.5" title="鎖點顯示大小 (px)">
                 <span>鎖點</span>
-                <input
+                <EnterCommitInput
                   type="number"
                   min={4}
                   max={32}
@@ -2312,7 +2372,7 @@ export const Viewport3D: React.FC<Viewport3DProps> = ({
               </label>
               <label className="flex items-center gap-1 text-[10px] text-slate-300 bg-slate-800/80 border border-slate-700 rounded px-1.5 py-0.5" title="鎖點吸附距離 (mm)">
                 <span>距離</span>
-                <input
+                <EnterCommitInput
                   type="number"
                   min={1}
                   max={200}

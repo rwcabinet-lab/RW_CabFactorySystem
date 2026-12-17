@@ -1,4 +1,5 @@
 import { resolveRectHoleBounds } from './drc';
+import { getEdgeBandRule } from './factoryConfig';
 import { expandHardwareHoles } from './hardware';
 import { getEdgeBandMaterialCode } from './oversizeRules';
 import type { RoutedPanelInstance } from './productionRouter';
@@ -299,7 +300,10 @@ export function buildCamPanelIr(
       const cxLocal = feat.params.cx ?? recipe.dimensions.width / 2;
       const cyLocal = feat.params.cy ?? recipe.dimensions.length / 2;
       const dia = feat.params.diameter ?? 300;
-      const bandAllowance = feat.cut_banding === 'A' ? 1 : feat.cut_banding === 'P' ? 0.5 : 0;
+      const bandAllowance =
+        feat.cut_banding && feat.cut_banding !== 'none'
+          ? getEdgeBandRule(feat.cut_banding)?.thicknessMm ?? (feat.cut_banding === 'A' ? 1 : 0.5)
+          : 0;
       const r = dia / 2 + bandAllowance;
       const center = mapLocalPointToCamXY(recipe, cxLocal, cyLocal);
       const zCut = -(thicknessMm + 1);

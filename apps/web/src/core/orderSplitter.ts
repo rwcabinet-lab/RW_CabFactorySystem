@@ -1,5 +1,6 @@
 import { MATERIAL_PALETTE } from './catalog';
 import { buildCabinetPanels } from './cabinetBuilder';
+import { getAccessoryRule } from './factoryConfig';
 import { calculateCabinetAccessoriesBom } from './hardware';
 import {
   computeLaminatedChildSpecs,
@@ -580,7 +581,9 @@ function aggregateOrderAccessories(
   }
 
   return Array.from(accMap.values()).map((item) => {
-    const spareQty = item.hasSpare ? Math.floor(item.baseQty * 0.1) : 0;
+    const rule = getAccessoryRule(item.code);
+    const rate = rule ? rule.spareRate : item.hasSpare ? 0.1 : 0;
+    const spareQty = rate > 0 ? Math.floor(item.baseQty * rate) : 0;
     const totalQty = item.baseQty + spareQty;
     return {
       code: item.code,
@@ -588,8 +591,8 @@ function aggregateOrderAccessories(
       baseQty: item.baseQty,
       spareQty,
       totalQty,
-      displayFormula: item.hasSpare ? `${item.baseQty}+${spareQty}=${totalQty}` : `${totalQty}`,
-      remark: item.remark,
+      displayFormula: rate > 0 ? `${item.baseQty}+${spareQty}=${totalQty}` : `${totalQty}`,
+      remark: item.remark ?? rule?.remark,
     };
   });
 }

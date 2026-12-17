@@ -1,4 +1,5 @@
 import { MATERIAL_PALETTE } from './catalog';
+import { getAccessoryRule, getFactoryConfig } from './factoryConfig';
 import type {
   AccessoryBomLine,
   CabinetConfig,
@@ -369,20 +370,21 @@ export function createDefaultHardwareGroup(
   const L = recipe.dimensions.length;
   const T = recipe.dimensions.thickness;
 
+  const dd = getFactoryConfig().hardware.drillingDefaults;
   const baseParams: Record<string, number> = {
-    front_offset: 37,
-    rear_offset: 37,
-    dowel_spacing: 32,
+    front_offset: dd.jointFrontOffsetMm,
+    rear_offset: dd.jointRearOffsetMm,
+    dowel_spacing: dd.jointDowelSpacingMm,
     mate_offset_x: 0,
     mate_offset_y: 0,
-    backset: 32,
-    cam_dia: 15,
-    cam_depth: 14,
-    bolt_side_dia: kind === 'joint_k2_horiz' ? 3 : 8,
-    bolt_side_depth: kind === 'joint_k3_horiz' ? 32 : kind === 'joint_k2_horiz' ? 20 : 24,
-    dowel_dia: 8,
-    dowel_side_depth: 20,
-    dowel_face_depth: 14,
+    backset: dd.kdBacksetMm,
+    cam_dia: dd.kdCamDiaMm,
+    cam_depth: dd.kdCamDepthMm,
+    bolt_side_dia: kind === 'joint_k2_horiz' ? 3 : dd.kdBoltDiaMm,
+    bolt_side_depth: kind === 'joint_k3_horiz' ? 32 : kind === 'joint_k2_horiz' ? 20 : dd.kdBoltDepthMm,
+    dowel_dia: dd.dowelDiaMm,
+    dowel_side_depth: dd.dowelSideDepthMm,
+    dowel_face_depth: dd.dowelFaceDepthMm,
     side_main_dia: kind === 'joint_k2_side' ? 3 : kind === 'joint_k3_side' ? 8 : 5,
     side_main_depth: kind === 'joint_k2_side' ? T : 14,
     eq_count: 3,
@@ -404,13 +406,13 @@ export function createDefaultHardwareGroup(
       params: {
         hinge_anchor: anchor,
         hinge_offset_from_end: offset,
-        edge_margin: 5.5,
-        cup_dia: 35,
-        cup_depth: T <= 12 ? 10 : 13.1,
+        edge_margin: dd.hingeEdgeMarginMm,
+        cup_dia: dd.hingeCupDiaMm,
+        cup_depth: T <= 12 ? 10 : dd.hingeCupDepthMm,
         pitch_b: brand === 'BLUM_45' ? 45 : 52,
         small_offset_x: brand === 'BLUM_45' ? 9.5 : 6,
         small_dia: dowelOpt === 'doweled_10' ? 10 : dowelOpt === 'screw_3' ? 3 : 0,
-        small_depth: T <= 12 ? 10 : 12.1,
+        small_depth: T <= 12 ? 10 : dd.hingeSmallDepthMm,
       },
     };
   }
@@ -425,12 +427,12 @@ export function createDefaultHardwareGroup(
       face: 'front',
       params: {
         row_y: opts?.rowY ?? Math.round(L / 2),
-        front_offset: 37,
-        rear_offset: 37,
-        pin_pitch: 32,
+        front_offset: dd.zonePinFrontOffsetMm,
+        rear_offset: dd.zonePinRearOffsetMm,
+        pin_pitch: dd.zonePinPitchMm,
         pin_count: 3,
-        pin_dia: 5,
-        pin_depth: 12,
+        pin_dia: dd.zonePinDiaMm,
+        pin_depth: dd.zonePinDepthMm,
       },
     };
   }
@@ -445,17 +447,17 @@ export function createDefaultHardwareGroup(
       params: {
         zone_start_y: 18,
         zone_height: Math.max(40, L - 36),
-        top_offset: 64,
-        bottom_offset: 64,
-        pin_pitch: 32,
+        top_offset: dd.zonePinTopOffsetMm,
+        bottom_offset: dd.zonePinBottomOffsetMm,
+        pin_pitch: dd.zonePinPitchMm,
         mid_threshold: 64,
         min_pair_gap: 32,
         row_count: 2,
-        front_offset: 37,
-        rear_offset: 37,
+        front_offset: dd.zonePinFrontOffsetMm,
+        rear_offset: dd.zonePinRearOffsetMm,
         single_row_end: 0,
-        pin_dia: 5,
-        pin_depth: 12,
+        pin_dia: dd.zonePinDiaMm,
+        pin_depth: dd.zonePinDepthMm,
       },
     };
   }
@@ -1140,16 +1142,18 @@ export function calculateCabinetAccessoriesBom(
     remark?: string,
   ) => {
     if (baseQty <= 0) return;
-    const spareQty = with10PercentFloorSpare ? Math.floor(baseQty * 0.1) : 0;
+    const rule = getAccessoryRule(code);
+    const rate = rule ? rule.spareRate : with10PercentFloorSpare ? 0.1 : 0;
+    const spareQty = rate > 0 ? Math.floor(baseQty * rate) : 0;
     const totalQty = baseQty + spareQty;
     lines.push({
       code,
-      name,
+      name: rule?.name && !code.startsWith('H02RW_') && !code.startsWith('H42RW_order') ? rule.name : name,
       baseQty,
       spareQty,
       totalQty,
-      displayFormula: with10PercentFloorSpare ? `${baseQty}+${spareQty}=${totalQty}` : `${totalQty}`,
-      remark,
+      displayFormula: rate > 0 ? `${baseQty}+${spareQty}=${totalQty}` : `${totalQty}`,
+      remark: remark ?? rule?.remark,
     });
   };
 

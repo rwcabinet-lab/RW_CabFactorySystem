@@ -1,3 +1,4 @@
+import { EnterCommitInput } from './EnterCommitInput';
 import React, { useEffect, useState } from 'react';
 import {
   Box,
@@ -10,7 +11,6 @@ import {
   Trash2,
   Wrench,
 } from 'lucide-react';
-import { MATERIAL_PALETTE } from '../core/catalog';
 import {
   AUXILIARY_PANEL_PRESETS,
   CABINET_PRESETS,
@@ -22,6 +22,7 @@ import {
   restorePartInCabinetConfig,
 } from '../core/cabinetBuilder';
 import { calculateCabinetAccessoriesBom } from '../core/hardware';
+import { MaterialPicker } from './MaterialPicker';
 import type { MachiningHighlightTarget } from './Viewport3D';
 import type {
   AuxiliaryPanelOrientation,
@@ -64,6 +65,11 @@ interface CabinetPanelProps {
   onSetAsDefault?: () => void;
   hasCustomDefault?: boolean;
   onResetDefault?: () => void;
+  unitCustomMaterial?: boolean;
+  hasPanelMaterialOverrides?: boolean;
+  orderMaterialDefaults?: { carcassMaterialCode: string; doorMaterialCode: string };
+  onResetUnitMaterialToOrder?: () => void;
+  onClearPanelMaterialOverrides?: () => void;
 }
 
 interface DimensionControlProps {
@@ -109,7 +115,7 @@ const DimensionControl: React.FC<DimensionControlProps> = ({
       <div className="flex items-center justify-between gap-2 text-slate-300">
         <span>{label}</span>
         <div className="flex items-center gap-1">
-          <input
+          <EnterCommitInput
             type="number"
             min={hardMin}
             max={hardMax}
@@ -135,7 +141,7 @@ const DimensionControl: React.FC<DimensionControlProps> = ({
           <span className="font-mono text-slate-400 text-[11px]">mm</span>
         </div>
       </div>
-      <input
+      <EnterCommitInput
         type="range"
         min={sliderMin}
         max={sliderMax}
@@ -208,6 +214,11 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
   onSetAsDefault,
   hasCustomDefault = false,
   onResetDefault,
+  unitCustomMaterial = false,
+  hasPanelMaterialOverrides = false,
+  orderMaterialDefaults,
+  onResetUnitMaterialToOrder,
+  onClearPanelMaterialOverrides,
 }) => {
   const [savedDefaultToast, setSavedDefaultToast] = useState(false);
   const [showAddAuxMenu, setShowAddAuxMenu] = useState(false);
@@ -620,7 +631,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
               <div className="grid grid-cols-4 gap-1.5 text-[10px]">
                 <label className="space-y-0.5">
                   <span className="text-slate-400 block">前緣距</span>
-                  <input
+                  <EnterCommitInput
                     type="number"
                     min={15}
                     max={150}
@@ -636,7 +647,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 </label>
                 <label className="space-y-0.5">
                   <span className="text-slate-400 block">後緣距</span>
-                  <input
+                  <EnterCommitInput
                     type="number"
                     min={15}
                     max={150}
@@ -652,7 +663,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 </label>
                 <label className="space-y-0.5">
                   <span className="text-slate-400 block">孔間距</span>
-                  <input
+                  <EnterCommitInput
                     type="number"
                     min={15}
                     max={128}
@@ -668,7 +679,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 </label>
                 <label className="space-y-0.5">
                   <span className="text-slate-400 block">偏心距端</span>
-                  <input
+                  <EnterCommitInput
                     type="number"
                     min={15}
                     max={60}
@@ -684,7 +695,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 </label>
               </div>
               <label className="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
-                <input
+                <EnterCommitInput
                   type="checkbox"
                   checked={Boolean(config.hideBottomCamDown)}
                   onChange={(e) => update('hideBottomCamDown', e.target.checked)}
@@ -772,7 +783,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
             {config.cabinetShape !== 'standard' && (
               <label className="col-span-2 space-y-1">
                 <span className="text-slate-400 block">轉角翼深 (mm)</span>
-                <input
+                <EnterCommitInput
                   type="number"
                   min={280}
                   max={650}
@@ -928,7 +939,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
 
                 <label className="space-y-1">
                   <span className="text-slate-400 block">背板離後緣 (mm)</span>
-                  <input
+                  <EnterCommitInput
                     type="number"
                     min={0}
                     max={300}
@@ -1039,7 +1050,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
             {config.plinthHeightMm > 0 && !config.isWallHung && (
               <div className="col-span-2 flex flex-wrap items-center justify-between gap-2 px-2 py-1.5 rounded bg-slate-800/50 border border-slate-700/70">
                 <label className="flex items-center gap-2 text-slate-300 cursor-pointer">
-                  <input
+                  <EnterCommitInput
                     type="checkbox"
                     checked={config.includePlinthInCabinet ?? true}
                     onChange={(e) => {
@@ -1120,7 +1131,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
 
               {config.doorCount === 2 && (
                 <label className="flex items-center gap-2 pt-5 text-slate-300 cursor-pointer">
-                  <input
+                  <EnterCommitInput
                     type="checkbox"
                     checked={config.patternMatchDoors}
                     onChange={(e) => update('patternMatchDoors', e.target.checked)}
@@ -1135,7 +1146,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
           <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between">
               <label className="flex items-center gap-2 text-slate-300 cursor-pointer">
-                <input
+                <EnterCommitInput
                   type="checkbox"
                   checked={config.hasCountertop}
                   onChange={(e) => update('hasCountertop', e.target.checked)}
@@ -1144,7 +1155,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 <span>加裝頂部檯面</span>
               </label>
               <label className="flex items-center gap-2 text-slate-300 cursor-pointer">
-                <input
+                <EnterCommitInput
                   type="checkbox"
                   checked={config.hasBackPanel}
                   onChange={(e) => update('hasBackPanel', e.target.checked)}
@@ -1156,7 +1167,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
 
             <div className="flex flex-col gap-1.5 pt-1">
               <label className="flex items-center gap-2 text-slate-300 cursor-pointer">
-                <input
+                <EnterCommitInput
                   type="checkbox"
                   checked={Boolean(config.isWallHung)}
                   onChange={(e) => update('isWallHung', e.target.checked)}
@@ -1165,7 +1176,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 <span>設為壁掛吊櫃 (免踢腳 + 自動配梅花釘×2組)</span>
               </label>
               <label className="flex items-center gap-2 text-slate-300 cursor-pointer">
-                <input
+                <EnterCommitInput
                   type="checkbox"
                   checked={Boolean(config.golaCutoutEnabled)}
                   onChange={(e) => update('golaCutoutEnabled', e.target.checked)}
@@ -1174,7 +1185,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 <span>免把手橫貫凹槽 (側板同步切 19×61 不封)</span>
               </label>
               <label className="flex items-center gap-2 text-slate-300 cursor-pointer">
-                <input
+                <EnterCommitInput
                   type="checkbox"
                   checked={Boolean(config.hasCurvedWallPanel)}
                   onChange={(e) => update('hasCurvedWallPanel', e.target.checked)}
@@ -1207,7 +1218,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 </label>
                 <label className="space-y-1">
                   <span className="text-slate-400 block">檯面懸伸</span>
-                  <input
+                  <EnterCommitInput
                     type="number"
                     min={0}
                     max={30}
@@ -1220,35 +1231,57 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2 pt-1">
-            <label className="space-y-1">
-              <span className="text-slate-400 block">櫃身花色</span>
-              <select
-                value={config.carcassMaterialCode}
-                onChange={(e) => update('carcassMaterialCode', e.target.value)}
-                className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5 text-slate-200"
-              >
-                {Object.values(MATERIAL_PALETTE).map((m) => (
-                  <option key={m.code} value={m.code}>
-                    {m.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="space-y-1">
-              <span className="text-slate-400 block">門板/檯面花色</span>
-              <select
-                value={config.doorMaterialCode}
-                onChange={(e) => update('doorMaterialCode', e.target.value)}
-                className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5 text-slate-200"
-              >
-                {Object.values(MATERIAL_PALETTE).map((m) => (
-                  <option key={m.code} value={m.code}>
-                    {m.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+          <div className="space-y-2 pt-2 border-t border-slate-800/80">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[11px] font-medium text-sky-300">
+                全櫃板色設定 (Tier 2)
+              </span>
+              <div className="flex items-center gap-1.5">
+                {unitCustomMaterial && onResetUnitMaterialToOrder && orderMaterialDefaults ? (
+                  <button
+                    type="button"
+                    onClick={onResetUnitMaterialToOrder}
+                    title={`恢復全案預設（桶身 ${orderMaterialDefaults.carcassMaterialCode} / 門板 ${orderMaterialDefaults.doorMaterialCode}）`}
+                    className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25"
+                  >
+                    恢復全案預設
+                  </button>
+                ) : (
+                  <span className="text-[10px] text-slate-500">繼承全案</span>
+                )}
+                {hasPanelMaterialOverrides && onClearPanelMaterialOverrides && (
+                  <button
+                    type="button"
+                    onClick={onClearPanelMaterialOverrides}
+                    title="清除本櫃所有單板的個別板色覆寫"
+                    className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 hover:border-sky-500"
+                  >
+                    清除單板覆寫
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div className="space-y-1">
+                <span className="text-slate-400 block">櫃身花色</span>
+                <MaterialPicker
+                  value={config.carcassMaterialCode}
+                  requiredThicknessMm={config.carcassThicknessMm}
+                  title="選擇全櫃櫃身花色 (Tier 2)"
+                  onChange={(code) => update('carcassMaterialCode', code)}
+                />
+              </div>
+              <div className="space-y-1">
+                <span className="text-slate-400 block">門板/檯面花色</span>
+                <MaterialPicker
+                  value={config.doorMaterialCode}
+                  requiredThicknessMm={config.doorThicknessMm}
+                  title="選擇全櫃門板/檯面花色 (Tier 2)"
+                  onChange={(code) => update('doorMaterialCode', code)}
+                />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1520,7 +1553,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                               Auto ({Math.round(zb.height)})
                             </div>
                           ) : (
-                            <input
+                            <EnterCommitInput
                               type="number"
                               min={120}
                               max={2000}
@@ -1764,7 +1797,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                               <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded bg-slate-900/70 border border-emerald-500/20">
                                 <label className="space-y-0.5">
                                   <span className="text-[9px] text-slate-400 block">上緣首孔</span>
-                                  <input
+                                  <EnterCommitInput
                                     type="number"
                                     min={8}
                                     max={300}
@@ -1779,7 +1812,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                                 </label>
                                 <label className="space-y-0.5">
                                   <span className="text-[9px] text-slate-400 block">下緣首孔</span>
-                                  <input
+                                  <EnterCommitInput
                                     type="number"
                                     min={8}
                                     max={300}
@@ -1794,7 +1827,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                                 </label>
                                 <label className="space-y-0.5">
                                   <span className="text-[9px] text-slate-400 block">步進距</span>
-                                  <input
+                                  <EnterCommitInput
                                     type="number"
                                     min={8}
                                     max={128}
@@ -1809,7 +1842,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                                 </label>
                                 <label className="space-y-0.5">
                                   <span className="text-[9px] text-slate-400 block">補孔閾值</span>
-                                  <input
+                                  <EnterCommitInput
                                     type="number"
                                     min={16}
                                     max={200}
@@ -1824,7 +1857,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                                 </label>
                                 <label className="space-y-0.5">
                                   <span className="text-[9px] text-slate-400 block">新孔最小距</span>
-                                  <input
+                                  <EnterCommitInput
                                     type="number"
                                     min={8}
                                     max={128}
@@ -1839,7 +1872,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                                 </label>
                                 <label className="space-y-0.5">
                                   <span className="text-[9px] text-slate-400 block">排數 (≥1)</span>
-                                  <input
+                                  <EnterCommitInput
                                     type="number"
                                     min={1}
                                     max={5}
@@ -1854,7 +1887,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                                 </label>
                                 <label className="space-y-0.5">
                                   <span className="text-[9px] text-slate-400 block">距前緣</span>
-                                  <input
+                                  <EnterCommitInput
                                     type="number"
                                     min={15}
                                     max={300}
@@ -1873,7 +1906,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                                 </label>
                                 <label className="space-y-0.5">
                                   <span className="text-[9px] text-slate-400 block">距後緣</span>
-                                  <input
+                                  <EnterCommitInput
                                     type="number"
                                     min={15}
                                     max={300}
@@ -1982,7 +2015,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
               <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                 <label className="space-y-0.5">
                   <span className="text-[10px] text-slate-400 block">板料名稱</span>
-                  <input
+                  <EnterCommitInput
                     type="text"
                     value={selectedAuxSpec.partName}
                     onChange={(e) =>
@@ -2046,7 +2079,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                 {selectedAuxSpec.widthMode === 'fixed' && (
                   <label className="space-y-0.5">
                     <span className="text-[10px] text-slate-400 block">固定寬度 (mm)</span>
-                    <input
+                    <EnterCommitInput
                       type="number"
                       min={40}
                       max={2400}
@@ -2065,7 +2098,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                   <span className="text-[10px] text-slate-400 block">
                     {selectedAuxSpec.orientation === 'horizontal' ? '深度 (mm)' : '高度 (mm)'}
                   </span>
-                  <input
+                  <EnterCommitInput
                     type="number"
                     min={40}
                     max={2400}
@@ -2174,7 +2207,7 @@ export const CabinetPanel: React.FC<CabinetPanelProps> = ({
                   selectedAuxSpec.orientation === 'horizontal') && (
                   <div className="space-y-1.5 pt-1">
                     <label className="flex items-center gap-2 text-[11px] text-slate-200 cursor-pointer">
-                      <input
+                      <EnterCommitInput
                         type="checkbox"
                         checked={Boolean(selectedAuxSpec.joinToSides)}
                         onChange={(e) =>

@@ -1,3 +1,4 @@
+import { EnterCommitInput } from './EnterCommitInput';
 import React from 'react';
 import {
   Expand,
@@ -9,8 +10,10 @@ import {
   Trash2,
   Wrench,
 } from 'lucide-react';
-import { MATERIAL_PALETTE, OUTSOURCED_VENDOR_PRESETS, THICKNESS_OPTIONS } from '../core/catalog';
+import { OUTSOURCED_VENDOR_PRESETS, THICKNESS_OPTIONS } from '../core/catalog';
+import { applyUnitMaterialChange } from '../core/materialCascade';
 import { applyHardwareQuickPreset } from '../core/hardware';
+import { MaterialPicker } from './MaterialPicker';
 import {
   evaluateOversizeCutRule,
   getFormGrainDimensions,
@@ -99,7 +102,10 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
       part_name: defaultRole === 'door' ? 'DR門板' : '18mm封板',
       part_role: defaultRole,
       quantity: 1,
-      material_code: 'ER708',
+      material_code:
+        defaultRole === 'door'
+          ? unit.doorMaterialCode ?? panels[0]?.material_code ?? 'ER708'
+          : unit.carcassMaterialCode ?? panels[0]?.material_code ?? 'ER708',
       base_shape: 'rectangle',
       dimensions: { length: 600, width: 120, thickness: 18 },
       grain: 'vertical',
@@ -208,7 +214,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                 <tr key={`${item.code}-${idx}`} className="hover:bg-slate-800/40">
                   <td className="py-2 px-3 font-mono text-slate-400">{idx + 1}</td>
                   <td className="py-2 px-3">
-                    <input
+                    <EnterCommitInput
                       type="text"
                       value={item.code}
                       onChange={(e) => handleEditAcc(idx, { code: e.target.value })}
@@ -216,7 +222,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     />
                   </td>
                   <td className="py-2 px-3">
-                    <input
+                    <EnterCommitInput
                       type="text"
                       value={item.name}
                       onChange={(e) => handleEditAcc(idx, { name: e.target.value })}
@@ -224,7 +230,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     />
                   </td>
                   <td className="py-2 px-3">
-                    <input
+                    <EnterCommitInput
                       type="number"
                       min={0}
                       value={item.baseQty}
@@ -236,7 +242,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     {item.displayFormula}
                   </td>
                   <td className="py-2 px-3">
-                    <input
+                    <EnterCommitInput
                       type="text"
                       value={item.remark ?? ''}
                       onChange={(e) => handleEditAcc(idx, { remark: e.target.value })}
@@ -339,7 +345,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
               {outItems.map((it, idx) => (
                 <tr key={`${it.code}-${idx}`} className="hover:bg-slate-800/40">
                   <td className="py-2 px-3">
-                    <input
+                    <EnterCommitInput
                       type="text"
                       value={it.code}
                       onChange={(e) => updateOutAt(idx, { code: e.target.value })}
@@ -347,7 +353,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     />
                   </td>
                   <td className="py-2 px-3">
-                    <input
+                    <EnterCommitInput
                       type="text"
                       value={it.name}
                       onChange={(e) => updateOutAt(idx, { name: e.target.value })}
@@ -355,7 +361,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     />
                   </td>
                   <td className="py-2 px-3">
-                    <input
+                    <EnterCommitInput
                       type="number"
                       min={1}
                       value={it.qty}
@@ -364,7 +370,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     />
                   </td>
                   <td className="py-2 px-3">
-                    <input
+                    <EnterCommitInput
                       type="text"
                       value={it.remark}
                       onChange={(e) => updateOutAt(idx, { remark: e.target.value })}
@@ -407,7 +413,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
           </span>
           <label className="flex items-center gap-1.5">
             <span className="text-slate-400">名稱</span>
-            <input
+            <EnterCommitInput
               type="text"
               value={unit.title}
               onChange={(e) => updateMeta('title', e.target.value)}
@@ -416,7 +422,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
           </label>
           <label className="flex items-center gap-1">
             <span className="text-slate-400">W</span>
-            <input
+            <EnterCommitInput
               type="number"
               value={unit.widthMm}
               onChange={(e) => updateMeta('widthMm', Number(e.target.value))}
@@ -425,7 +431,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
           </label>
           <label className="flex items-center gap-1">
             <span className="text-slate-400">D</span>
-            <input
+            <EnterCommitInput
               type="number"
               value={unit.depthMm}
               onChange={(e) => updateMeta('depthMm', Number(e.target.value))}
@@ -434,7 +440,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
           </label>
           <label className="flex items-center gap-1">
             <span className="text-slate-400">H</span>
-            <input
+            <EnterCommitInput
               type="number"
               value={unit.heightMm}
               onChange={(e) => updateMeta('heightMm', Number(e.target.value))}
@@ -443,7 +449,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
           </label>
           <label className="flex items-center gap-1">
             <span className="text-slate-400">台數</span>
-            <input
+            <EnterCommitInput
               type="number"
               min={1}
               value={unit.unitQty}
@@ -474,6 +480,56 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
             新增板件列
           </button>
         </div>
+      </div>
+
+      {/* Tier 2: 非參數化櫃體/容器 全櫃批次板色設定 */}
+      <div className="flex flex-wrap items-center gap-3 bg-slate-900/60 border border-slate-800 rounded-lg px-3.5 py-2 text-xs">
+        <span className="font-semibold text-sky-300 shrink-0">全櫃板色批次套用 (Tier 2)：</span>
+        <div className="flex items-center gap-1.5 min-w-[200px]">
+          <span className="text-slate-400 shrink-0">桶身/板料</span>
+          <MaterialPicker
+            value={unit.carcassMaterialCode ?? panels[0]?.material_code ?? 'ER708'}
+            title="設定本櫃桶身/一般板件花色 (Tier 2)"
+            onChange={(code) =>
+              onUpdateUnit(
+                applyUnitMaterialChange(unit, {
+                  carcassMaterialCode: code,
+                }),
+              )
+            }
+          />
+        </div>
+        <div className="flex items-center gap-1.5 min-w-[200px]">
+          <span className="text-slate-400 shrink-0">門板/檯面</span>
+          <MaterialPicker
+            value={unit.doorMaterialCode ?? panels[0]?.material_code ?? 'ER708'}
+            title="設定本櫃門板/檯面花色 (Tier 2)"
+            onChange={(code) =>
+              onUpdateUnit(
+                applyUnitMaterialChange(unit, {
+                  doorMaterialCode: code,
+                }),
+              )
+            }
+          />
+        </div>
+        <button
+          type="button"
+          onClick={() =>
+            onUpdateUnit(
+              applyUnitMaterialChange(unit, {
+                carcassMaterialCode:
+                  unit.carcassMaterialCode ?? panels[0]?.material_code ?? 'ER708',
+                doorMaterialCode:
+                  unit.doorMaterialCode ?? panels[0]?.material_code ?? 'ER708',
+                clearPanelOverrides: true,
+              }),
+            )
+          }
+          className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px]"
+        >
+          強制覆寫本櫃所有板列
+        </button>
       </div>
 
       {/* Fast Entry Spreadsheet Table */}
@@ -507,7 +563,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                 <tr key={p.part_id} className={`hover:bg-slate-800/40 ${!isProduce ? 'opacity-55 bg-slate-950/60' : ''}`}>
                   <td className="py-1.5 px-2 font-mono text-slate-500 text-center">
                     <label className="inline-flex items-center gap-1 cursor-pointer" title="勾選投產；取消為 3D 幽靈參照，不進拆單表與 CNC">
-                      <input
+                      <EnterCommitInput
                         type="checkbox"
                         checked={isProduce}
                         onChange={(e) => updatePanelAt(idx, { ...p, is_produce: e.target.checked })}
@@ -518,7 +574,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                   </td>
                   <td className="py-1.5 px-2.5">
                     <div className="flex items-center gap-1">
-                      <input
+                      <EnterCommitInput
                         type="text"
                         value={p.part_name}
                         onChange={(e) => updatePanelAt(idx, { ...p, part_name: e.target.value })}
@@ -565,7 +621,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     </select>
                   </td>
                   <td className="py-1.5 px-2.5">
-                    <input
+                    <EnterCommitInput
                       type="number"
                       min={1}
                       value={grainLen}
@@ -576,7 +632,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     />
                   </td>
                   <td className="py-1.5 px-2.5">
-                    <input
+                    <EnterCommitInput
                       type="number"
                       min={1}
                       value={crossWid}
@@ -616,7 +672,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     </select>
                   </td>
                   <td className="py-1.5 px-2.5">
-                    <input
+                    <EnterCommitInput
                       type="number"
                       min={1}
                       value={p.quantity ?? 1}
@@ -626,18 +682,28 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                       className="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 font-mono text-slate-200"
                     />
                   </td>
-                  <td className="py-1.5 px-2.5">
-                    <select
-                      value={p.material_code}
-                      onChange={(e) => updatePanelAt(idx, { ...p, material_code: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 font-mono text-slate-200"
-                    >
-                      {Object.keys(MATERIAL_PALETTE).map((code) => (
-                        <option key={code} value={code}>
-                          {code}
-                        </option>
-                      ))}
-                    </select>
+                  <td className="py-1.5 px-2.5 min-w-[120px]">
+                    <div className="flex items-center gap-1">
+                      <MaterialPicker
+                        compact
+                        value={p.material_code}
+                        requiredThicknessMm={p.dimensions.thickness}
+                        title={`選擇 [${p.part_name}] 板色 (Tier 3 各板)`}
+                        onChange={(code) =>
+                          updatePanelAt(idx, {
+                            ...p,
+                            material_code: code,
+                            custom_material: true,
+                          })
+                        }
+                      />
+                      {p.custom_material && (
+                        <span
+                          title="已單板個別指定板色"
+                          className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"
+                        />
+                      )}
+                    </div>
                   </td>
                   <td className="py-1.5 px-2.5">
                     <div className="flex items-center gap-1">
@@ -684,7 +750,7 @@ export const LoosePartsTableEditor: React.FC<LoosePartsTableEditorProps> = ({
                     )}
                   </td>
                   <td className="py-1.5 px-2.5">
-                    <input
+                    <EnterCommitInput
                       type="text"
                       placeholder={effRemark || '輸入人工備註...'}
                       value={p.remarks?.manual_override_remark ?? p.remarks?.auto_remark ?? ''}

@@ -1,0 +1,5 @@
+node_modules
+dist
+apps/api/data/*.sqlite
+apps/api/data/*.sqlite.tmp
+*.local

@@ -10,6 +10,7 @@ import {
   FolderKanban,
   FolderOpen,
   Package,
+  Palette,
   Plus,
   Save,
   ShoppingBag,
@@ -17,8 +18,11 @@ import {
   Wrench,
 } from 'lucide-react';
 import { CABINET_PRESETS } from '../core/cabinetBuilder';
+import { resolveOrderMaterialCodes } from '../core/materialCascade';
 import { makeBandSpec } from '../core/orderSplitter';
 import type { OrderUnit, OrderUnitKind, WorkOrder, WorkOrderHeader } from '../core/types';
+import { MaterialPicker } from './MaterialPicker';
+import { EnterCommitInput } from './EnterCommitInput';
 
 interface OrderSidebarProps {
   order: WorkOrder;
@@ -36,6 +40,11 @@ interface OrderSidebarProps {
   onOpenProjectFile: (file: File) => void;
   onSaveProject: (saveAs?: boolean) => void;
   onOpenFormsPreview: () => void;
+  onApplyOrderMaterial: (opts: {
+    carcassMaterialCode?: string;
+    doorMaterialCode?: string;
+    mode: 'inherit_only' | 'override_all';
+  }) => void;
 }
 
 const KIND_BADGE: Record<OrderUnitKind, { label: string; cls: string }> = {
@@ -63,16 +72,22 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
   onOpenProjectFile,
   onSaveProject,
   onOpenFormsPreview,
+  onApplyOrderMaterial,
 }) => {
   const [showHeaderEdit, setShowHeaderEdit] = useState(false);
+  const [showOrderMaterials, setShowOrderMaterials] = useState(true);
   const [showAddMenu, setShowAddMenu] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const nextIndexStr = String(order.units.length + 1).padStart(2, '0');
+  const orderMats = resolveOrderMaterialCodes(order.header);
 
   const handleCreateUnit = (kind: OrderUnitKind) => {
     const id = `u-${Date.now().toString(36)}`;
     if (kind === 'parametric_cabinet') {
+      const cfg = structuredClone(CABINET_PRESETS.base_double_door.config);
+      cfg.carcassMaterialCode = orderMats.carcassMaterialCode;
+      cfg.doorMaterialCode = orderMats.doorMaterialCode;
       onAddUnit({
         id,
         unitIndex: nextIndexStr,
@@ -82,7 +97,9 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
         depthMm: 560,
         heightMm: 720,
         unitQty: 1,
-        cabinetConfig: structuredClone(CABINET_PRESETS.base_double_door.config),
+        carcassMaterialCode: orderMats.carcassMaterialCode,
+        doorMaterialCode: orderMats.doorMaterialCode,
+        cabinetConfig: cfg,
       });
     } else if (kind === 'loose_panels') {
       onAddUnit({
@@ -94,13 +111,15 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
         depthMm: 888,
         heightMm: 888,
         unitQty: 1,
+        carcassMaterialCode: orderMats.carcassMaterialCode,
+        doorMaterialCode: orderMats.doorMaterialCode,
         directPanels: [
           {
             part_id: `${nextIndexStr}-1`,
             part_name: '18mm封板',
             part_role: 'filler',
             quantity: 1,
-            material_code: 'ER708',
+            material_code: orderMats.carcassMaterialCode,
             base_shape: 'rectangle',
             dimensions: { length: 600, width: 100, thickness: 18 },
             grain: 'vertical',
@@ -120,13 +139,15 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
         depthMm: 560,
         heightMm: 720,
         unitQty: 1,
+        carcassMaterialCode: orderMats.carcassMaterialCode,
+        doorMaterialCode: orderMats.doorMaterialCode,
         directPanels: [
           {
             part_id: `${nextIndexStr}-1`,
             part_name: '30MM檯面',
             part_role: 'countertop',
             quantity: 1,
-            material_code: 'AR1386',
+            material_code: orderMats.doorMaterialCode,
             base_shape: 'rectangle',
             dimensions: { length: 300, width: 900, thickness: 30 },
             grain: 'horizontal',
@@ -153,13 +174,15 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
         depthMm: 18,
         heightMm: 2100,
         unitQty: 1,
+        carcassMaterialCode: orderMats.carcassMaterialCode,
+        doorMaterialCode: orderMats.doorMaterialCode,
         directPanels: [
           {
             part_id: `${nextIndexStr}-1`,
             part_name: 'DR門板',
             part_role: 'door',
             quantity: 1,
-            material_code: 'ER708',
+            material_code: orderMats.doorMaterialCode,
             base_shape: 'rectangle',
             dimensions: { length: 2096, width: 596, thickness: 18 },
             grain: 'vertical',
@@ -253,7 +276,7 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
             <Save className="w-3 h-3 text-emerald-400" />
             <span>存檔</span>
           </button>
-          <input
+          <EnterCommitInput
             ref={fileInputRef}
             type="file"
             accept=".json,.rwproj.json,application/json"
@@ -283,6 +306,70 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
             <span className="font-mono text-emerald-300">{totalCai.toFixed(2)} 材</span>
             <span className="font-mono text-amber-300">{totalWeightKg.toFixed(1)} KG</span>
           </div>
+        </div>
+
+        {/* Tier 1: 全案板色批次設定 */}
+        <div className="rounded bg-slate-950/90 border border-slate-800 p-2 space-y-1.5">
+          <button
+            type="button"
+            onClick={() => setShowOrderMaterials((v) => !v)}
+            className="w-full flex items-center justify-between text-[11px] font-medium text-sky-300"
+          >
+            <span className="flex items-center gap-1.5">
+              <Palette className="w-3.5 h-3.5" />
+              全案預設板色 (Tier 1)
+            </span>
+            {showOrderMaterials ? (
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+            ) : (
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+            )}
+          </button>
+
+          {showOrderMaterials && (
+            <div className="space-y-1.5 pt-1 border-t border-slate-800/80">
+              <div className="space-y-0.5">
+                <span className="text-[10px] text-slate-400 block">全案桶身花色</span>
+                <MaterialPicker
+                  value={orderMats.carcassMaterialCode}
+                  title="選擇全案桶身花色 (Tier 1)"
+                  onChange={(code) =>
+                    onApplyOrderMaterial({
+                      carcassMaterialCode: code,
+                      mode: 'inherit_only',
+                    })
+                  }
+                />
+              </div>
+              <div className="space-y-0.5">
+                <span className="text-[10px] text-slate-400 block">全案門板 / 檯面花色</span>
+                <MaterialPicker
+                  value={orderMats.doorMaterialCode}
+                  title="選擇全案門板/檯面花色 (Tier 1)"
+                  onChange={(code) =>
+                    onApplyOrderMaterial({
+                      doorMaterialCode: code,
+                      mode: 'inherit_only',
+                    })
+                  }
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  onApplyOrderMaterial({
+                    carcassMaterialCode: orderMats.carcassMaterialCode,
+                    doorMaterialCode: orderMats.doorMaterialCode,
+                    mode: 'override_all',
+                  })
+                }
+                title="將全案桶身/門板花色強制套用到所有櫃體與所有單板（清除個別櫃/板覆寫）"
+                className="w-full px-2 py-1 rounded bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 text-[10px] font-medium transition"
+              >
+                強制套用全案所有櫃體與單板
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="flex gap-1.5">
@@ -320,7 +407,7 @@ export const OrderSidebar: React.FC<OrderSidebarProps> = ({
             ].map((f) => (
               <label key={f.key} className="block space-y-0.5">
                 <span className="text-[10px] text-slate-400">{f.label}</span>
-                <input
+                <EnterCommitInput
                   type="text"
                   value={h[f.key]}
                   onChange={(e) => setH(f.key, e.target.value)}

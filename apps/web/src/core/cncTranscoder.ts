@@ -1,4 +1,5 @@
 import { buildCamPanelIr, type CamHoleOp, type CamMillOp, type CamPanelIr, type CamSlotOp } from './camIr';
+import { getFactoryConfig } from './factoryConfig';
 import {
   PRODUCTION_LINE_LABELS,
   routeWorkOrderToProductionBatch,
@@ -70,6 +71,9 @@ function fmt2(n: number): string {
 
 function fmtEdgeThickness(edgeCode: string): number {
   if (!edgeCode) return 0;
+  const rules = getFactoryConfig().edgeBanding.rules;
+  const matched = rules.find((r) => edgeCode.includes(`_${r.materialPrefix}_`));
+  if (matched) return matched.thicknessMm;
   if (edgeCode.includes('_A')) return 1;
   return 0.5;
 }

@@ -555,6 +555,8 @@ function mergeExistingFeatures(
           : base.dimensions,
     custom_dimensions: isAuxiliary ? false : prev.custom_dimensions,
     custom_thickness: isAuxiliary ? false : prev.custom_thickness,
+    material_code: prev.custom_material ? prev.material_code : base.material_code,
+    custom_material: prev.custom_material,
     position_offset_mm: isAuxiliary ? undefined : prev.position_offset_mm,
     features: prev.features,
     groove_code: 'groove_code' in prev ? prev.groove_code : base.groove_code,

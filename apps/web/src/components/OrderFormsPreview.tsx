@@ -8,6 +8,7 @@ import {
   Printer,
 } from 'lucide-react';
 import { buildCompleteCncPackage } from '../core/cncTranscoder';
+import { calculateOrderConsumption } from '../core/consumption';
 import {
   exportOrderCutListCsv,
   exportWorkOrderJson,
@@ -21,6 +22,7 @@ import { buildZipArchive } from '../core/zipBuilder';
 import { PanelLabelsSheet } from './PanelLabelsSheet';
 import { QrCodeSvg } from './QrCodeSvg';
 import { ShopDrawingSvgSheet } from './ShopDrawing2D';
+import { EnterCommitInput } from './EnterCommitInput';
 
 type FormTabId =
   | 'cabinet_details'
@@ -32,6 +34,7 @@ type FormTabId =
   | 'shop_drawings'
   | 'labels'
   | 'cnc_export'
+  | 'consumption'
   | 'all_bundle';
 
 interface OrderFormsPreviewProps {
@@ -150,6 +153,11 @@ export const OrderFormsPreview: React.FC<OrderFormsPreviewProps> = ({
     [activeTab, result.order],
   );
 
+  const consumptionReport = useMemo(
+    () => (activeTab === 'consumption' ? calculateOrderConsumption(result.order) : null),
+    [activeTab, result],
+  );
+
   const handleDownloadBlob = (data: BlobPart, filename: string, mimeType: string) => {
     const blob = new Blob([data], { type: mimeType });
     const url = URL.createObjectURL(blob);
@@ -261,11 +269,13 @@ export const OrderFormsPreview: React.FC<OrderFormsPreviewProps> = ({
     { id: 'shop_drawings', label: '加工附圖 (如圖1~N)', badge: result.shopDrawings.length },
     { id: 'labels', label: '板件標籤 (70×100)' },
     { id: 'cnc_export', label: '可加工檔 (TCN/MPR/XML/CSV)' },
+    { id: 'consumption', label: '原物料與加工耗用' },
     { id: 'all_bundle', label: '全套列印總覽' },
   ];
 
-  const showSection = (id: Exclude<FormTabId, 'all_bundle' | 'cnc_export' | 'labels'>) =>
-    activeTab === 'all_bundle' || activeTab === id;
+  const showSection = (
+    id: Exclude<FormTabId, 'all_bundle' | 'cnc_export' | 'labels' | 'consumption'>,
+  ) => activeTab === 'all_bundle' || activeTab === id;
 
   return (
     <div className="w-full h-full bg-slate-900 overflow-y-auto flex flex-col">
@@ -441,7 +451,7 @@ export const OrderFormsPreview: React.FC<OrderFormsPreviewProps> = ({
                             <td className="py-1.5 px-1 text-center">{r.shapingFlag}</td>
                             <td className="py-1.5 px-2">
                               <div className="flex items-center gap-1">
-                                <input
+                                <EnterCommitInput
                                   type="text"
                                   value={r.remark}
                                   onChange={(e) =>
@@ -869,6 +879,276 @@ export const OrderFormsPreview: React.FC<OrderFormsPreviewProps> = ({
                       : cncBundle.masterCsvText.slice(0, 12000)}
               </pre>
             </section>
+          </div>
+        )}
+
+        {/* 9. 原物料、封邊、五金與加工耗用精算表 */}
+        {activeTab === 'consumption' && consumptionReport && (
+          <div className="max-w-[1060px] mx-auto space-y-5 text-slate-100">
+            {/* Summary KPIs */}
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+              <div className="p-4 rounded-lg bg-slate-950 border border-slate-800">
+                <div className="text-[11px] text-slate-400">板材開料才數 / 張數</div>
+                <div className="text-lg font-mono font-bold text-sky-300 mt-1">
+                  {consumptionReport.totals.totalCutCai} 才 /{' '}
+                  {consumptionReport.totals.totalSheetsEstimated} 張
+                </div>
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">
+                  成品 {consumptionReport.totals.totalFinishedCai} 才 · $
+                  {consumptionReport.totals.totalMaterialCost.toLocaleString()}
+                </div>
+              </div>
+              <div className="p-4 rounded-lg bg-slate-950 border border-slate-800">
+                <div className="text-[11px] text-slate-400">封邊帶耗用總長</div>
+                <div className="text-lg font-mono font-bold text-amber-300 mt-1">
+                  {consumptionReport.totals.totalEdgeMeters} m
+                </div>
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">
+                  共 {consumptionReport.edgeBandingLines.length} 種封邊料號 · $
+                  {consumptionReport.totals.totalEdgeBandingCost.toLocaleString()}
+                </div>
+              </div>
+              <div className="p-4 rounded-lg bg-slate-950 border border-slate-800">
+                <div className="text-[11px] text-slate-400">五金 & 外購成本</div>
+                <div className="text-lg font-mono font-bold text-indigo-300 mt-1">
+                  $
+                  {(
+                    consumptionReport.totals.totalHardwareCost +
+                    consumptionReport.totals.totalOutsourcedCost
+                  ).toLocaleString()}
+                </div>
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">
+                  五金 ${consumptionReport.totals.totalHardwareCost.toLocaleString()} · 外購 $
+                  {consumptionReport.totals.totalOutsourcedCost.toLocaleString()}
+                </div>
+              </div>
+              <div className="p-4 rounded-lg bg-slate-950 border border-slate-800">
+                <div className="text-[11px] text-slate-400">CNC 鑽孔 / 造型加工</div>
+                <div className="text-lg font-mono font-bold text-purple-300 mt-1">
+                  {consumptionReport.totals.totalDrillHoles} 孔 /{' '}
+                  {consumptionReport.machiningSummary.totalGrooveMeters}m 溝
+                </div>
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">
+                  造型加工費 ${consumptionReport.totals.totalMachiningCost.toLocaleString()}
+                </div>
+              </div>
+              <div className="p-4 rounded-lg bg-emerald-950/30 border border-emerald-500/40">
+                <div className="text-[11px] text-emerald-300">原物料＋加工總計</div>
+                <div className="text-xl font-mono font-bold text-emerald-300 mt-1">
+                  ${consumptionReport.totals.grandTotalCost.toLocaleString()}
+                </div>
+                <div className="text-[11px] text-slate-400 font-mono mt-0.5">
+                  參數主檔 v{consumptionReport.configVersion}
+                </div>
+              </div>
+            </div>
+
+            {/* 1. 板材原物料耗用 */}
+            <section className="rounded-lg bg-slate-950 border border-slate-800 overflow-hidden">
+              <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-semibold text-sky-300">
+                1. 板材原物料耗用明細（含 8mm 貼合套板展開與加大方案實切面積）
+              </div>
+              <table className="w-full text-xs border-collapse">
+                <thead>
+                  <tr className="bg-slate-900/60 text-slate-400 border-b border-slate-800 text-left">
+                    <th className="py-2 px-3">料號</th>
+                    <th className="py-2 px-3">板色名稱</th>
+                    <th className="py-2 px-3">厚度</th>
+                    <th className="py-2 px-3">大板規格</th>
+                    <th className="py-2 px-3 text-right">片數</th>
+                    <th className="py-2 px-3 text-right">成品才</th>
+                    <th className="py-2 px-3 text-right">開料才</th>
+                    <th className="py-2 px-3 text-right">預估張數</th>
+                    <th className="py-2 px-3 text-right">利用率</th>
+                    <th className="py-2 px-3 text-right">$/才</th>
+                    <th className="py-2 px-3 text-right">小計</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {consumptionReport.materialLines.map((m) => (
+                    <tr key={`${m.materialFullCode}-${m.thickness}`} className="hover:bg-slate-900/50">
+                      <td className="py-2 px-3 font-mono text-sky-300">{m.materialFullCode}</td>
+                      <td className="py-2 px-3">{m.materialName}</td>
+                      <td className="py-2 px-3 font-mono">{m.thickness}mm</td>
+                      <td className="py-2 px-3 font-mono text-slate-400">{m.sheetSpecText}</td>
+                      <td className="py-2 px-3 font-mono text-right">{m.panelCount}</td>
+                      <td className="py-2 px-3 font-mono text-right">{m.finishedCai}</td>
+                      <td className="py-2 px-3 font-mono text-right text-amber-300">{m.cutCai}</td>
+                      <td className="py-2 px-3 font-mono text-right font-semibold">
+                        {m.estimatedSheets}
+                      </td>
+                      <td className="py-2 px-3 font-mono text-right text-emerald-300">
+                        {m.estimatedUtilizationPct}%
+                      </td>
+                      <td className="py-2 px-3 font-mono text-right">{m.unitPricePerCai}</td>
+                      <td className="py-2 px-3 font-mono text-right text-emerald-300">
+                        ${m.totalCost.toLocaleString()}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+
+            {/* 2. 封邊帶耗用明細 */}
+            <section className="rounded-lg bg-slate-950 border border-slate-800 overflow-hidden">
+              <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-semibold text-amber-300">
+                2. 封邊帶耗用明細（含四邊封邊、異形切口封邊與頭尾截斷損耗）
+              </div>
+              <table className="w-full text-xs border-collapse">
+                <thead>
+                  <tr className="bg-slate-900/60 text-slate-400 border-b border-slate-800 text-left">
+                    <th className="py-2 px-3">封邊料號</th>
+                    <th className="py-2 px-3">規格</th>
+                    <th className="py-2 px-3 text-right">邊數</th>
+                    <th className="py-2 px-3 text-right">淨封邊長 (m)</th>
+                    <th className="py-2 px-3 text-right">損耗 (m)</th>
+                    <th className="py-2 px-3 text-right">總耗用 (m)</th>
+                    <th className="py-2 px-3 text-right">捲長 (m)</th>
+                    <th className="py-2 px-3 text-right">預估捲數</th>
+                    <th className="py-2 px-3 text-right">$/m</th>
+                    <th className="py-2 px-3 text-right">小計</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {consumptionReport.edgeBandingLines.map((eb) => (
+                    <tr key={eb.edgeMaterialCode} className="hover:bg-slate-900/50">
+                      <td className="py-2 px-3 font-mono text-amber-300">{eb.edgeMaterialCode}</td>
+                      <td className="py-2 px-3 font-mono">
+                        {eb.ruleCode} ({eb.thicknessMm}mm)
+                      </td>
+                      <td className="py-2 px-3 font-mono text-right">{eb.edgeCount}</td>
+                      <td className="py-2 px-3 font-mono text-right">{eb.netLengthM}</td>
+                      <td className="py-2 px-3 font-mono text-right text-slate-400">
+                        {eb.wasteLengthM}
+                      </td>
+                      <td className="py-2 px-3 font-mono text-right font-semibold text-sky-300">
+                        {eb.totalLengthM}
+                      </td>
+                      <td className="py-2 px-3 font-mono text-right text-slate-400">
+                        {eb.rollLengthM}
+                      </td>
+                      <td className="py-2 px-3 font-mono text-right">{eb.estimatedRolls}</td>
+                      <td className="py-2 px-3 font-mono text-right">{eb.pricePerMeter}</td>
+                      <td className="py-2 px-3 font-mono text-right text-emerald-300">
+                        ${eb.totalCost.toLocaleString()}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+
+            {/* 3. 五金 & 加工統計雙欄 */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <section className="rounded-lg bg-slate-950 border border-slate-800 overflow-hidden">
+                <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-semibold text-indigo-300">
+                  3. 五金零配件耗用與成本明細
+                </div>
+                <table className="w-full text-xs border-collapse">
+                  <thead>
+                    <tr className="bg-slate-900/60 text-slate-400 border-b border-slate-800 text-left">
+                      <th className="py-2 px-2.5">品名</th>
+                      <th className="py-2 px-2.5 text-right">基本</th>
+                      <th className="py-2 px-2.5 text-right">備品</th>
+                      <th className="py-2 px-2.5 text-right">總計</th>
+                      <th className="py-2 px-2.5 text-right">單價</th>
+                      <th className="py-2 px-2.5 text-right">小計</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/80">
+                    {consumptionReport.hardwareLines.map((h) => (
+                      <tr key={h.code} className="hover:bg-slate-900/50">
+                        <td className="py-1.5 px-2.5">
+                          <div>{h.name}</div>
+                          <div className="text-[10px] font-mono text-slate-500">{h.code}</div>
+                        </td>
+                        <td className="py-1.5 px-2.5 font-mono text-right">{h.baseQty}</td>
+                        <td className="py-1.5 px-2.5 font-mono text-right text-amber-300">
+                          {h.spareQty}
+                        </td>
+                        <td className="py-1.5 px-2.5 font-mono text-right font-semibold">
+                          {h.totalQty}
+                        </td>
+                        <td className="py-1.5 px-2.5 font-mono text-right">{h.unitPrice}</td>
+                        <td className="py-1.5 px-2.5 font-mono text-right text-emerald-300">
+                          ${h.totalCost.toLocaleString()}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+
+              <section className="rounded-lg bg-slate-950 border border-slate-800 overflow-hidden">
+                <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-semibold text-purple-300">
+                  4. 加工造型計價 & 六面鑽孔統計
+                </div>
+                <div className="p-3 space-y-4">
+                  <div>
+                    <div className="text-[11px] font-semibold text-slate-300 mb-1.5">
+                      造型加工計價明細（觸發加大剖再封件：
+                      {consumptionReport.machiningSummary.oversizedPanelsCount} 片）
+                    </div>
+                    {consumptionReport.machiningSummary.featureLines.length === 0 ? (
+                      <div className="text-xs text-slate-500 py-2">無額外客製造型加價</div>
+                    ) : (
+                      <table className="w-full text-xs border-collapse">
+                        <thead>
+                          <tr className="text-slate-400 border-b border-slate-800 text-left">
+                            <th className="py-1">加工項目</th>
+                            <th className="py-1">模式</th>
+                            <th className="py-1 text-right">片數</th>
+                            <th className="py-1 text-right">金額</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800/80">
+                          {consumptionReport.machiningSummary.featureLines.map((fl) => (
+                            <tr key={fl.featureCode}>
+                              <td className="py-1.5">{fl.label}</td>
+                              <td className="py-1.5 text-slate-400">{fl.mode}</td>
+                              <td className="py-1.5 font-mono text-right">{fl.panelCount}</td>
+                              <td className="py-1.5 font-mono text-right text-emerald-300">
+                                ${fl.totalAmount.toLocaleString()}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                  </div>
+
+                  <div>
+                    <div className="text-[11px] font-semibold text-slate-300 mb-1.5">
+                      CNC 鑽孔規格彙總（合計 {consumptionReport.machiningSummary.totalDrillHoles}{' '}
+                      孔 · 洗溝 {consumptionReport.machiningSummary.totalGrooveMeters} m）
+                    </div>
+                    <table className="w-full text-xs border-collapse">
+                      <thead>
+                        <tr className="text-slate-400 border-b border-slate-800 text-left">
+                          <th className="py-1">鑽孔方向</th>
+                          <th className="py-1 text-right">孔徑 Ø (mm)</th>
+                          <th className="py-1 text-right">總孔數</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/80">
+                        {consumptionReport.machiningSummary.drillHoleStats.map((ds) => (
+                          <tr key={`${ds.direction}-${ds.diameterMm}`}>
+                            <td className="py-1.5">{ds.direction}</td>
+                            <td className="py-1.5 font-mono text-right text-sky-300">
+                              Ø{ds.diameterMm}
+                            </td>
+                            <td className="py-1.5 font-mono text-right font-semibold">
+                              {ds.holeCount}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
           </div>
         )}
       </div>

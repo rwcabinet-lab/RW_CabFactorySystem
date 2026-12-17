@@ -239,6 +239,8 @@ export interface PanelRecipe {
   /** 是否由單板模式手動拖曳或輸入覆寫了單板尺寸 */
   custom_dimensions?: boolean;
   custom_thickness?: boolean;
+  /** 是否由單板模式個別覆寫了板材花色（true = 不隨全櫃/全案批次設色連動） */
+  custom_material?: boolean;
   /** 單板於 3D 世界座標的手動微調位置偏移量 [dx, dy, dz] (mm，隨專案檔同步保存) */
   position_offset_mm?: [number, number, number];
   grain: GrainDirection;
@@ -523,6 +525,8 @@ export interface MaterialSpec {
   colorHex: string;
   grainColorHex: string;
   hasGrain: boolean;
+  imageUrl?: string;
+  supportedThicknesses?: number[];
 }
 
 export interface AccessoryBomLine {
@@ -564,8 +568,12 @@ export interface WorkOrderHeader {
   customerName: string;
   orderType: string;
   defaultDoorMaterial: string;
+  /** 全案預設門板/檯面花色代號（Tier 1 繼承來源） */
+  doorMaterialCode?: string;
   dueDate: string;
   defaultCarcassMaterial: string;
+  /** 全案預設桶身花色代號（Tier 1 繼承來源） */
+  carcassMaterialCode?: string;
   shipmentStage: string;
   defaultJointMethod: CarcassJointMethod;
   deliveryAddress: string;
@@ -587,6 +595,11 @@ export interface OrderUnit {
   heightMm: number;
   unitQty: number;
   unitRemark?: string;
+  /** Tier 2 全櫃是否已個別調整過板色（供全案批次套用選擇保留已調櫃體） */
+  customMaterial?: boolean;
+  /** 非標準容器之全櫃預設桶身/門板花色 */
+  carcassMaterialCode?: string;
+  doorMaterialCode?: string;
   /** 若 kind === 'parametric_cabinet'，儲存其 3D 櫃體參數與單板覆寫 */
   cabinetConfig?: CabinetConfig;
   panelOverrides?: Record<string, PanelRecipe>;

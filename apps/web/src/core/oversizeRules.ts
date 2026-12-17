@@ -1,3 +1,4 @@
+import { getEdgeBandRule, getFactoryConfig } from './factoryConfig';
 import type { CutDimensionsSpec, EdgeBandCode, EdgeSide, PanelRecipe } from './types';
 
 /**
@@ -55,13 +56,16 @@ export function hasAnyEdgeBanding(recipe: PanelRecipe): boolean {
 }
 
 /**
- * 依據《B261117024》實機 CSV/XML 驗證結果：
- * P23 與 A23 皆在該邊扣 0.5mm（對稱雙邊封邊總扣 1mm）
+ * 依據《B261117024》實機 CSV/XML 驗證結果與廠內封邊設定：
+ * 預設 P23 與 A23 皆在該邊扣 0.5mm（可於封邊參數設定介面調整）
  */
 function getEdgeDeductionMm(code: EdgeBandCode | undefined, numericVal: number): number {
-  if (code === 'A' || code === 'P') return 0.5;
   if (code === 'none') return 0;
-  if (numericVal > 0) return 0.5;
+  if (code === 'A' || code === 'P') {
+    return getEdgeBandRule(code)?.deductionMm ?? 0.5;
+  }
+  if (numericVal >= 2) return getEdgeBandRule('A')?.deductionMm ?? 0.5;
+  if (numericVal > 0) return getEdgeBandRule('P')?.deductionMm ?? 0.5;
   return 0;
 }
 
@@ -78,17 +82,20 @@ export function getEdgeBandMaterialCode(recipe: PanelRecipe, side: EdgeSide): st
     recipe.is_bevel_handle &&
     recipe.features.some((f) => f.feature_code === 'EDGE_BEVEL_45' && f.target.edge === side);
   if (isBevelEdge) {
-    return `RW_A29_${mat}`;
+    const prefix = getEdgeBandRule('A29')?.materialPrefix ?? 'A29';
+    return `RW_${prefix}_${mat}`;
   }
 
   const isJEdge =
     isJHandleDoor(recipe) &&
     recipe.features.some((f) => f.feature_code === 'EDGE_J_HANDLE_FULL' && f.target.edge === side);
   if (isJEdge) {
-    return `RW_P55_${mat}`;
+    const prefix = getEdgeBandRule('P55')?.materialPrefix ?? 'P55';
+    return `RW_${prefix}_${mat}`;
   }
 
-  const thickPrefix = code === 'A' ? 'A23' : 'P23';
+  const thickPrefix =
+    getEdgeBandRule(code)?.materialPrefix ?? (code === 'A' ? 'A23' : 'P23');
   return `RW_${thickPrefix}_${mat}`;
 }
 
@@ -136,14 +143,17 @@ export function evaluateOversizeCutRule(recipe: PanelRecipe): CutDimensionsSpec 
     };
   }
 
+  const rules = getFactoryConfig().machining.oversizeRules;
+
   const isLaminatedParent =
     recipe.dimensions.thickness >= 25 || Boolean(recipe.lamination?.is_laminated);
   if (isLaminatedParent) {
+    const allowance = recipe.lamination?.cut_allowance ?? rules.laminationCutAllowanceMm;
     return {
-      grain_length: grainLen + 20,
-      cross_width: crossWid + 20,
+      grain_length: grainLen + allowance,
+      cross_width: crossWid + allowance,
       is_oversized: false,
-      oversize_reason: '貼合母件（由8mm套板高寬+20開料壓合後修邊）',
+      oversize_reason: `貼合母件（由${rules.laminationFaceThicknessMm}mm套板高寬+${allowance}開料壓合後修邊）`,
     };
   }
 
@@ -162,14 +172,14 @@ export function evaluateOversizeCutRule(recipe: PanelRecipe): CutDimensionsSpec 
   const reasons: string[] = [];
 
   if (isJHandleDoor(recipe)) {
-    targetGrain = grainLen + 30 - deductGrain;
-    targetCross = crossWid + 30 - deductCross;
-    reasons.push('J型把手門板開料長寬+30');
+    targetGrain = grainLen + rules.jHandleAddMm - deductGrain;
+    targetCross = crossWid + rules.jHandleAddMm - deductCross;
+    reasons.push(`J型把手門板開料長寬+${rules.jHandleAddMm}`);
   }
 
   if (recipe.is_divider) {
-    targetGrain = Math.max(targetGrain, grainLen + 70);
-    reasons.push('分隔板高+70');
+    targetGrain = Math.max(targetGrain, grainLen + rules.dividerHeightAddMm);
+    reasons.push(`分隔板高+${rules.dividerHeightAddMm}`);
   }
 
   const hasBevelOrChamfer =
@@ -178,13 +188,13 @@ export function evaluateOversizeCutRule(recipe: PanelRecipe): CutDimensionsSpec 
       (f) => f.feature_code === 'EDGE_CHAMFER_FULL' || f.feature_code === 'EDGE_BEVEL_45',
     );
   if (hasBevelOrChamfer) {
-    if (grainLen < 100) {
-      targetGrain = Math.max(targetGrain, 120 - deductGrain);
-      reasons.push('斜背順紋向<100加大至120');
+    if (grainLen < rules.slantedThresholdMm) {
+      targetGrain = Math.max(targetGrain, rules.slantedEnlargeToMm - deductGrain);
+      reasons.push(`斜背順紋向<${rules.slantedThresholdMm}加大至${rules.slantedEnlargeToMm}`);
     }
-    if (crossWid < 100) {
-      targetCross = Math.max(targetCross, 120 - deductCross);
-      reasons.push('斜背另一向<100加大至120');
+    if (crossWid < rules.slantedThresholdMm) {
+      targetCross = Math.max(targetCross, rules.slantedEnlargeToMm - deductCross);
+      reasons.push(`斜背另一向<${rules.slantedThresholdMm}加大至${rules.slantedEnlargeToMm}`);
     }
   }
 
@@ -198,21 +208,21 @@ export function evaluateOversizeCutRule(recipe: PanelRecipe): CutDimensionsSpec 
 
   if (shaped) {
     const grainIsShort = grainLen <= crossWid;
-    const minGrain = grainIsShort ? 150 : 350;
-    const minCross = grainIsShort ? 350 : 150;
+    const minGrain = grainIsShort ? rules.shapedMinShortMm : rules.shapedMinLongMm;
+    const minCross = grainIsShort ? rules.shapedMinLongMm : rules.shapedMinShortMm;
     if (grainLen < minGrain || crossWid < minCross) {
       targetGrain = Math.max(targetGrain, minGrain);
       targetCross = Math.max(targetCross, minCross);
-      reasons.push('造型Y補至350×150');
+      reasons.push(`造型Y補至${rules.shapedMinLongMm}×${rules.shapedMinShortMm}`);
     }
   } else if (needsMachiningOrBanding) {
-    if (grainLen < 60) {
-      targetGrain = Math.max(targetGrain, 120);
-      reasons.push('無造型順紋邊<60加大至120');
+    if (grainLen < rules.nonShapedThresholdMm) {
+      targetGrain = Math.max(targetGrain, rules.nonShapedEnlargeToMm);
+      reasons.push(`無造型順紋邊<${rules.nonShapedThresholdMm}加大至${rules.nonShapedEnlargeToMm}`);
     }
-    if (crossWid < 60) {
-      targetCross = Math.max(targetCross, 120);
-      reasons.push('無造型逆紋邊<60加大至120');
+    if (crossWid < rules.nonShapedThresholdMm) {
+      targetCross = Math.max(targetCross, rules.nonShapedEnlargeToMm);
+      reasons.push(`無造型逆紋邊<${rules.nonShapedThresholdMm}加大至${rules.nonShapedEnlargeToMm}`);
     }
   }
 
@@ -243,9 +253,10 @@ export function computeLaminatedChildSpecs(parent: PanelRecipe): {
   scrapCoreMaterial: string;
   scrapCoreQtyPerParent: number;
 } {
+  const rules = getFactoryConfig().machining.oversizeRules;
   const { grainLen, crossWid } = getFormGrainDimensions(parent);
-  const deduction = parent.lamination?.face_deduction ?? 1;
-  const allowance = parent.lamination?.cut_allowance ?? 20;
+  const deduction = parent.lamination?.face_deduction ?? rules.laminationFaceDeductionMm;
+  const allowance = parent.lamination?.cut_allowance ?? rules.laminationCutAllowanceMm;
 
   let childName = 'N封板';
   if (parent.part_role === 'countertop' || parent.part_name.includes('檯面')) {
@@ -266,7 +277,7 @@ export function computeLaminatedChildSpecs(parent: PanelRecipe): {
     formCrossWid: Math.max(1, crossWid - deduction),
     cutGrainLen: grainLen + allowance,
     cutCrossWid: crossWid + allowance,
-    thickness: parent.lamination?.face_thickness ?? 8,
+    thickness: parent.lamination?.face_thickness ?? rules.laminationFaceThicknessMm,
     qtyPerParent: 2,
     remark: '套板',
     needsScrapCore,
